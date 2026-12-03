@@ -86,9 +86,11 @@ if (fs.existsSync(IMG)) for (const f of fs.readdirSync(IMG, { recursive:true }))
 // ── Контекст языка ──────────────────────────────────────────────────
 // Номер для подписи: +998 99 050 50 70 (Узбекистан), остальные — +код и группы по 3
 const phoneFmt = n => { const d = String(n).replace(/\D/g, ''); return d.startsWith('998') && d.length === 12 ? `+998 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}` : '+' + d.replace(/(\d{3})(?=\d)/g, '$1 '); };
-function messengers(L){
+// Telegram: имя бота (без @) или номер с +. Боту ссылка передаёт язык страницы (?start=ru): он поздоровается на нём,
+// а сотрудники в группе заявок увидят, с какой языковой версии пришёл человек.
+function messengers(L, code){
   const c = SITE.contacts, M = {
-    telegram: c.telegram && { icon:'tg', label:'Telegram', sub:c.telegram.startsWith('+') ? phoneFmt(c.telegram) : '@' + c.telegram, href:`https://t.me/${c.telegram}` },
+    telegram: c.telegram && { icon:'tg', label:'Telegram', sub:c.telegram.startsWith('+') ? phoneFmt(c.telegram) : '@' + c.telegram, href:`https://t.me/${c.telegram}${c.telegram.startsWith('+') ? '' : '?start=' + code}` },
     whatsapp: c.whatsapp && { icon:'wa', label:'WhatsApp', sub:phoneFmt(c.whatsapp), href:`https://wa.me/${c.whatsapp}` },
     wechat: c.wechat && { icon:'wechat', label:'WeChat', sub:c.wechat, href:`weixin://dl/chat?${c.wechat}` }
   };
@@ -102,7 +104,7 @@ function makeContext(code){
   C.path = key => route(code, key);
   C.pathIn = (c, key) => route(c, key);
   C.asset = name => name === 'data' ? ASSETS['data:' + code] : ASSETS[name];
-  C.messengers = messengers(L);
+  C.messengers = messengers(L, code);
   C.fontPreload = (L.meta.preload || []).map(fontFile);
   const need = (obj, id, what) => { if (!obj || !obj[id]) throw new Error(`[${code}] нет текста ${what}: ${id}`); return obj[id]; };
 

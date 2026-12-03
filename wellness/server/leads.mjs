@@ -3,11 +3,21 @@
 //          STATIC_DIR=. node server/leads.mjs    (локально: API + статика сайта)
 // CLI:     node server/leads.mjs list [n]        последние заявки
 //          node server/leads.mjs tg-test          тестовое сообщение в группу заявок
+//          node server/leads.mjs tg-info          имя бота, привязанная группа и код для /setup
+//          node server/leads.mjs tg-resend        отправить в группу новые заявки, которые туда не попали
 //          node server/leads.mjs status <id> <new|contacted|quoted|deposit|done|lost> [заметка]
 //          node server/leads.mjs stats            воронка, источники, языки за 30 дней
 //          node server/leads.mjs export [дней] > leads.csv   выгрузка в CSV (по умолчанию 90 дней)
 // Переменные: PORT, DATA_DIR, STATIC_DIR, TELEGRAM_BOT_TOKEN, LEADS_TG_CHAT, ALLOWED_ORIGIN,
-//             STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SITE_ORIGIN (по умолчанию https://erkak.com)
+//             STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SITE_ORIGIN (по умолчанию https://erkak.com),
+//             TG_HUB_KEY (общий ключ с магазином), REMIND_MIN (15), DIGEST_HOUR (9, время Ташкента), TELEGRAM_API
+//
+// Единая группа заявок. Один бот собирает в одну Telegram-группу три потока, каждый в свою тему:
+//   «Заявки сайта»     — формы сайта; под карточкой кнопки статусов, напоминание, если заявку никто не взял;
+//   «Сообщения боту»   — всё, что клиенты пишут боту в личку; ответ на сообщение в теме уходит клиенту от имени бота;
+//   «Заказы магазина»  — магазин (apps/shop) ходит в Telegram через этот сервис: /tg/bot<TG_HUB_KEY>/<метод>.
+// Привязка: добавить бота в группу администратором и написать там «/setup <код>» (код печатает tg-info).
+// Группа и номера тем хранятся в базе, поэтому после привязки настройки на сервере менять не нужно.
 // Оплата: POST /api/checkout — предоплата 30% за тур через Stripe Checkout; POST /api/stripe — вебхук Stripe.
 // Цены берутся только из prices.json (его пишет build.mjs), а не из запроса браузера.
 import http from 'node:http';
@@ -33,10 +43,17 @@ create table if not exists leads (
   answers text, summary text, page text, utm text, ref text, ip text, ua text,
   status text not null default 'new', note text, updated_at text
 );
-create index if not exists leads_created on leads(created_at desc);`);
-// Миграции: колонки, появившиеся с многоязычным сайтом
+create index if not exists leads_created on leads(created_at desc);
+create table if not exists meta (key text primary key, value text);
+create table if not exists tg_clients (
+  chat_id integer primary key, name text, username text, lang text, source text,
+  first_at text not null default (strftime('%Y-%m-%dT%H:%M:%fZ','now')), last_in text, last_out text, lead_id integer
+);
+create table if not exists tg_map (msg_id integer primary key, chat_id integer not null);`);
+// Миграции: колонки, появившиеся с многоязычным сайтом и с единой группой заявок
+// (tg_msg — номер карточки в группе, card — её текст, owner — кто взял, reminded_at — когда напомнили)
 const cols = new Set(db.prepare('pragma table_info(leads)').all().map(c => c.name));
-for (const [c, def] of [['lang', 'text'], ['currency', 'text']]) if (!cols.has(c)) db.exec(`alter table leads add column ${c} ${def}`);
+for (const [c, def] of [['lang', 'text'], ['currency', 'text'], ['tg_msg', 'integer'], ['card', 'text'], ['owner', 'text'], ['reminded_at', 'text']]) if (!cols.has(c)) db.exec(`alter table leads add column ${c} ${def}`);
 const q = {
   insert: db.prepare(`insert into leads (type,tour,name,contact,channel,date,guests,answers,summary,page,utm,ref,ip,ua,lang,currency) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`),
   last: db.prepare(`select id,created_at,lang,type,tour,name,contact,date,status from leads order by id desc limit ?`),
@@ -45,9 +62,29 @@ const q = {
   setStatus: db.prepare(`update leads set status = ?, note = coalesce(?, note), updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') where id = ?`),
   funnel: db.prepare(`select status, count(*) n from leads where created_at > datetime('now','-30 days') group by status`),
   sources: db.prepare(`select coalesce(json_extract(utm,'$.utm_source'), case when ref = '' then 'direct' else 'referral' end) src, count(*) n from leads where created_at > datetime('now','-30 days') group by src order by n desc`),
-  tours: db.prepare(`select tour, count(*) n from leads where created_at > datetime('now','-30 days') group by tour order by n desc`)
+  tours: db.prepare(`select tour, count(*) n from leads where created_at > datetime('now','-30 days') group by tour order by n desc`),
+  byId: db.prepare('select * from leads where id = ?'),
+  setCard: db.prepare('update leads set tg_msg = ?, card = ? where id = ?'),
+  setOwner: db.prepare(`update leads set status = ?, owner = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') where id = ?`),
+  unsent: db.prepare(`select * from leads where status = 'new' and tg_msg is null and type != 'chat' and created_at > datetime('now','-90 days') order by id`),
+  // created_at хранится как 2026-10-07T12:49:44.379Z, поэтому границы строятся в том же виде: с datetime() («2026-10-07 12:49:44») сравнение внутри суток врёт
+  stale: db.prepare(`select * from leads where status = 'new' and reminded_at is null and created_at < strftime('%Y-%m-%dT%H:%M:%fZ','now', ?) and created_at > strftime('%Y-%m-%dT%H:%M:%fZ','now','-2 days') order by id`),
+  reminded: db.prepare(`update leads set reminded_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') where id = ?`),
+  open: db.prepare(`select status, count(*) n from leads where status in ('new','contacted','quoted','deposit') and created_at > datetime('now','-90 days') group by status`),
+  metaGet: db.prepare('select value from meta where key = ?'),
+  metaSet: db.prepare('insert into meta (key, value) values (?, ?) on conflict(key) do update set value = excluded.value'),
+  metaDel: db.prepare('delete from meta where key = ?'),
+  client: db.prepare('select * from tg_clients where chat_id = ?'),
+  clientUpsert: db.prepare(`insert into tg_clients (chat_id, name, username, lang, source) values (?,?,?,?,?)
+    on conflict(chat_id) do update set name = excluded.name, username = excluded.username, lang = coalesce(excluded.lang, lang), source = coalesce(excluded.source, source)`),
+  clientIn: db.prepare(`update tg_clients set last_in = strftime('%Y-%m-%dT%H:%M:%fZ','now'), lead_id = coalesce(?, lead_id) where chat_id = ?`),
+  clientOut: db.prepare(`update tg_clients set last_out = strftime('%Y-%m-%dT%H:%M:%fZ','now') where chat_id = ?`),
+  mapSet: db.prepare('insert or replace into tg_map (msg_id, chat_id) values (?, ?)'),
+  mapGet: db.prepare('select chat_id from tg_map where msg_id = ?'),
+  mapClear: db.prepare('delete from tg_map')
 };
 
+const BRAND = 'ERKAK';
 const TYPES = new Set(['quiz','tour','guide','eco','waitlist','plan','private']);
 const LANGS = new Set(['ru','en','de','ar','zh','ja','ko','th','uz']);
 const STATUSES = ['new','contacted','quoted','deposit','done','lost'];
@@ -56,20 +93,48 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const rate = new Map();
 const limited = ip => { const now = Date.now(); const a = (rate.get(ip) || []).filter(t => now - t < 3_600_000); a.push(now); rate.set(ip, a); return a.length > 8; };
 
-// Отправка в Telegram-группу заявок. Возвращает ответ API, чтобы tg-test мог показать ошибку.
-async function tg(text){
-  const token = ENV.TELEGRAM_BOT_TOKEN, chat = ENV.LEADS_TG_CHAT;
-  if (!token || !chat) return { ok:false, description:'TELEGRAM_BOT_TOKEN или LEADS_TG_CHAT не заданы' };
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ chat_id:chat, text, parse_mode:'HTML', disable_web_page_preview:true }) });
-    const j = await r.json(); if (!j.ok) console.error('telegram:', j.description); return j;
-  } catch (e) { console.error('telegram:', e.message); return { ok:false, description:e.message }; }
-}
+// ── Telegram: единая группа заявок ──────────────────────────────────
+const TG = { token: ENV.TELEGRAM_BOT_TOKEN || '', api: (ENV.TELEGRAM_API || 'https://api.telegram.org').replace(/\/$/, ''), hubKey: ENV.TG_HUB_KEY || '' };
+const REMIND_MIN = Math.max(1, +(ENV.REMIND_MIN || 15)), DIGEST_HOUR = +(ENV.DIGEST_HOUR || 9);
+const meta = { get: k => q.metaGet.get(k)?.value ?? '', set: (k, v) => q.metaSet.run(k, String(v)), del: k => q.metaDel.run(k) };
+const TOPICS = [['thread_leads', 'Заявки сайта'], ['thread_inbox', 'Сообщения боту'], ['thread_shop', 'Заказы магазина']];
+// Группа: привязанная командой /setup, иначе LEADS_TG_CHAT из настроек (тогда без тем, одним потоком).
+const group = () => ({ chat: meta.get('chat') || ENV.LEADS_TG_CHAT || '', leads: +meta.get('thread_leads') || 0, inbox: +meta.get('thread_inbox') || 0, shop: +meta.get('thread_shop') || 0 });
+// Код привязки выводится из токена: его знает только тот, у кого есть доступ к серверу.
+const setupCode = () => TG.token ? String(parseInt(crypto.createHmac('sha256', TG.token).update('erkak-setup').digest('hex').slice(0, 8), 16) % 1_000_000).padStart(6, '0') : '';
+const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const whoOf = u => u?.username ? '@' + u.username : [u?.first_name, u?.last_name].filter(Boolean).join(' ') || String(u?.id || '?');
 
-async function notify(lead, id){
+// Возвращает ответ API, чтобы tg-test мог показать ошибку. Токен в журнал не попадает.
+async function tgCall(method, payload, ms = 15_000){
+  if (!TG.token) return { ok:false, description:'TELEGRAM_BOT_TOKEN не задан' };
+  try {
+    const r = await fetch(`${TG.api}/bot${TG.token}/${method}`, { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify(payload || {}), signal:AbortSignal.timeout(ms) });
+    const j = await r.json(); if (!j.ok && method !== 'getUpdates') console.error(`telegram ${method}:`, j.description); return j;
+  } catch (e) { if (method !== 'getUpdates') console.error(`telegram ${method}:`, e.name); return { ok:false, description:'Telegram не ответил' }; }
+}
+// Сообщение в тему группы: 'leads' | 'inbox' | 'shop'. Без тем всё идёт в общий поток.
+function toGroup(topic, text, extra = {}){
+  const g = group(); if (!g.chat) return Promise.resolve({ ok:false, description:'группа заявок не привязана: «/setup <код>» в группе или LEADS_TG_CHAT' });
+  return tgCall('sendMessage', { chat_id:g.chat, ...(g[topic] ? { message_thread_id:g[topic] } : {}), text, parse_mode:'HTML', disable_web_page_preview:true, ...extra });
+}
+const tg = (text, extra) => toGroup('leads', text, extra);
+
+// ── Карточка заявки и кнопки статусов ───────────────────────────────
+const STATUS_RU = { new:'новая', contacted:'в работе', quoted:'предложение отправлено', deposit:'предоплата получена', done:'закрыта', lost:'отказ' };
+const BUTTONS = { contacted:'🙋 Взял в работу', quoted:'📄 Отправил предложение', deposit:'💳 Предоплата', done:'✅ Закрыта', lost:'✖️ Отказ' };
+function leadButtons(id, status){
+  const b = s => ({ text:BUTTONS[s], callback_data:`L:${id}:${s}` });
+  if (status === 'done' || status === 'lost') return [[{ text:'↩️ Вернуть в работу', callback_data:`L:${id}:contacted` }]];
+  const rest = Object.keys(BUTTONS).filter(s => s !== status);
+  return [rest.slice(0, 2).map(b), rest.slice(2).map(b)];
+}
+function leadCard(lead, id){
   const u = lead.utm || {};
-  const text = [
+  return [
     `${({ waitlist:'📝', eco:'🧭', plan:'🗺', private:'💎' })[lead.type] || '🎣'} <b>Заявка #${id}</b> · ${esc(lead.type)} · ${esc((lead.lang || '?').toUpperCase())}`,
+    lead.received && `Получена: ${esc(lead.received)}`,
     lead.tourTitle && `Программа: <b>${esc(lead.tourTitle)}</b>`,
     lead.name && `Имя: ${esc(lead.name)}`,
     `Контакт: <code>${esc(lead.contact)}</code>${lead.channel ? ' · ' + esc(lead.channel) : ''}`,
@@ -79,9 +144,200 @@ async function notify(lead, id){
     lead.summary && `Квиз: ${esc(lead.summary)}`,
     lead.guide && 'Хочет гайд по Андаману',
     (u.utm_source || u.ref) && `Источник: ${esc([u.utm_source, u.utm_campaign, u.ref].filter(Boolean).join(' / '))}`,
-    '⏱ Ответить в течение 15 минут'
+    lead.page && `Страница: ${esc(lead.page)}`
   ].filter(Boolean).join('\n');
-  await tg(text);
+}
+// Карточка для заявки, у которой текст не сохранён (пришла до единой группы): собирается из строки базы.
+function cardFromRow(row){
+  let utm = {}; try { utm = JSON.parse(row.utm || '{}'); } catch {}
+  return leadCard({ ...row, tourTitle:row.tour, utm, received:String(row.created_at || '').slice(0, 16).replace('T', ' ') + ' UTC' }, row.id);
+}
+const render = (card, row) => row.status === 'new' ? `${card}\n⏱ Ответить в течение 15 минут` : `${card}\n\n<b>Статус:</b> ${STATUS_RU[row.status] || esc(row.status)}${row.owner ? ' · ' + esc(row.owner) : ''}`;
+
+async function notify(lead, id){
+  const card = leadCard(lead, id);
+  const r = await tg(render(card, { status:'new' }), { reply_markup:{ inline_keyboard:leadButtons(id, 'new') } });
+  q.setCard.run(r.ok ? r.result.message_id : null, card, id);
+  return r;
+}
+// Новые заявки, которые в группу не попали (бот не был настроен или Telegram не ответил).
+async function resend(){
+  let n = 0;
+  for (const row of q.unsent.all()) {
+    // У заявки, пролежавшей больше часа, в карточке видно, когда она на самом деле пришла.
+    const when = `Получена: ${String(row.created_at).slice(0, 16).replace('T', ' ')} UTC`, late = Date.now() - Date.parse(row.created_at) > 3_600_000;
+    const card = !row.card ? cardFromRow(row) : late && !row.card.includes('\nПолучена: ') ? row.card.replace('\n', `\n${when}\n`) : row.card;
+    const r = await tg(render(card, row), { reply_markup:{ inline_keyboard:leadButtons(row.id, 'new') } });
+    if (!r.ok) break;
+    q.setCard.run(r.result.message_id, card, row.id); n++; await sleep(+(ENV.TG_PAUSE_MS || 400));
+  }
+  return n;
+}
+async function leadCallback(cb){
+  const answer = text => tgCall('answerCallbackQuery', { callback_query_id:cb.id, text });
+  const g = group(), [, id, status] = String(cb.data).split(':');
+  if (!g.chat || String(cb.message?.chat?.id) !== String(g.chat)) return answer('Нет доступа');
+  const row = q.byId.get(+id);
+  if (!row || !BUTTONS[status]) return answer('Заявка не найдена');
+  q.setOwner.run(status, whoOf(cb.from), row.id);
+  const now = q.byId.get(row.id);
+  await tgCall('editMessageText', { chat_id:g.chat, message_id:cb.message.message_id, text:render(now.card || cardFromRow(now), now), parse_mode:'HTML', disable_web_page_preview:true, reply_markup:{ inline_keyboard:leadButtons(row.id, status) } });
+  return answer(`#${row.id} → ${STATUS_RU[status]}`);
+}
+
+// ── Личные сообщения боту ↔ тема «Сообщения боту» ───────────────────
+// Сообщение клиента копируется в тему; ответ сотрудника на него (reply) копируется клиенту от имени бота.
+const HELLO = {
+  ru: `Здравствуйте! Это ${BRAND}. Напишите, что вас интересует: направление, даты, сколько человек. Отвечает человек, не бот — прямо в этом чате.`,
+  en: `Hello! This is ${BRAND}. Tell us what you are looking for: destination, dates, number of guests. A person, not a bot, will reply right here in this chat.`,
+  de: `Guten Tag! Hier ist ${BRAND}. Schreiben Sie uns, was Sie interessiert: Reiseziel, Termine, Anzahl der Gäste. Es antwortet ein Mensch, kein Bot – direkt in diesem Chat.`,
+  ar: `مرحباً! معكم ${BRAND}. اكتبوا لنا ما يهمّكم: الوجهة، التواريخ، عدد الضيوف. سيردّ عليكم موظف حقيقي وليس روبوتاً، هنا في هذه المحادثة.`,
+  zh: `您好！这里是 ${BRAND}。请告诉我们您感兴趣的内容：目的地、日期、人数。我们的工作人员（不是机器人）会在此对话中回复您。`,
+  ja: `こんにちは。${BRAND}です。ご希望の行き先・日程・人数をお知らせください。ボットではなく担当者がこのチャットで直接お返事します。`,
+  ko: `안녕하세요, ${BRAND}입니다. 원하시는 여행지, 일정, 인원을 알려 주세요. 봇이 아닌 담당자가 이 채팅에서 직접 답변드립니다.`,
+  th: `สวัสดีครับ ที่นี่คือ ${BRAND} กรุณาแจ้งสิ่งที่คุณสนใจ: จุดหมาย วันที่ และจำนวนผู้เดินทาง เจ้าหน้าที่ของเรา (ไม่ใช่บอท) จะตอบกลับในแชตนี้`,
+  uz: `Assalomu alaykum! Bu ${BRAND}. Sizni nima qiziqtirayotganini yozing: yoʻnalish, sanalar, necha kishi. Shu chatda bot emas, jonli xodim javob beradi.`
+};
+const nameOf = u => [u?.first_name, u?.last_name].filter(Boolean).join(' ').slice(0, 80) || 'Без имени';
+const flood = new Map();
+// Чьё сообщение в теме последнее: шапка с именем нужна только при смене собеседника или после паузы.
+let lastInbox = { chat:0, at:0 };
+
+async function fromClient(msg){
+  const chat = msg.chat.id, u = msg.from || {}, text = String(msg.text || '');
+  if (u.is_bot) return;
+  // Ссылка с сайта: t.me/<бот>?start=<язык>[_<страница>]
+  const pl = /^([a-z]{2})(?:_([\w-]{1,50}))?$/.exec(/^\/start(?:@\w+)?\s+(\S+)/.exec(text)?.[1] || '');
+  const tgLang = String(u.language_code || '').slice(0, 2), known = q.client.get(chat);
+  const lang = (pl && LANGS.has(pl[1]) && pl[1]) || known?.lang || (LANGS.has(tgLang) ? tgLang : 'en');
+  q.clientUpsert.run(chat, nameOf(u), u.username || null, lang, pl?.[2] || null);
+  if (text.startsWith('/')) return tgCall('sendMessage', { chat_id:chat, text:HELLO[lang] });
+  const now = Date.now(), recent = (flood.get(chat) || []).filter(t => now - t < 600_000); recent.push(now); flood.set(chat, recent);
+  if (recent.length > 40) return;
+  const g = group(); if (!g.chat) { console.error('telegram: сообщение клиента некуда переслать — группа заявок не привязана'); return; }
+  const c = q.client.get(chat);
+  // Первое сообщение (или первое после недели молчания) считается заявкой: попадает в базу, статистику и напоминания.
+  let leadId = null;
+  if (!c.last_in || now - Date.parse(c.last_in) > 7 * 864e5) {
+    leadId = Number(q.insert.run('chat', c.source || '', c.name, c.username ? '@' + c.username : `tg:${chat}`, 'telegram', '', '', '{}', clip(text || '[вложение]', 400), '', '{}', '', '', '', c.lang, '').lastInsertRowid);
+  }
+  if (lastInbox.chat !== chat || now - lastInbox.at > 600_000) {
+    const head = await toGroup('inbox', `💬 <b>${esc(c.name)}</b>${c.username ? ' · @' + esc(c.username) : ''} · ${esc((c.lang || '?').toUpperCase())}${c.source ? ' · со страницы: ' + esc(c.source) : ''}${leadId ? ` · заявка #${leadId}` : ''}\n<i>Чтобы ответить клиенту, ответьте на его сообщение ниже.</i>`);
+    if (head.ok) q.mapSet.run(head.result.message_id, chat);
+  }
+  const r = await tgCall('copyMessage', { chat_id:g.chat, ...(g.inbox ? { message_thread_id:g.inbox } : {}), from_chat_id:chat, message_id:msg.message_id });
+  if (r.ok) { q.mapSet.run(r.result.message_id, chat); lastInbox = { chat, at:now }; }
+  q.clientIn.run(leadId, chat);
+}
+
+const setupTries = new Map();
+async function setupGroup(msg, code){
+  const chat = msg.chat, say = text => tgCall('sendMessage', { chat_id:chat.id, ...(msg.message_thread_id ? { message_thread_id:msg.message_thread_id } : {}), text, parse_mode:'HTML' });
+  const now = Date.now(), tries = (setupTries.get(chat.id) || []).filter(t => now - t < 3_600_000);
+  if (tries.length >= 5) return;
+  if (!code || !safeEq(code, setupCode())) { tries.push(now); setupTries.set(chat.id, tries); return say('Код не подошёл.'); }
+  tgCall('deleteMessage', { chat_id:chat.id, message_id:msg.message_id });
+  meta.set('chat', chat.id);
+  if (meta.get('forum') !== String(chat.id)) { for (const [key] of TOPICS) meta.del(key); meta.set('forum', chat.is_forum ? chat.id : ''); }
+  if (!chat.is_forum) {
+    await say(`✅ Группа привязана к ${BRAND}. Темы в группе не включены, поэтому заявки, сообщения и заказы идут одним потоком.\nЧтобы разложить по темам: включите «Темы» в настройках группы, дайте боту права администратора с «Управлением темами» и повторите /setup с тем же кодом.`);
+  } else {
+    for (const [key, name] of TOPICS) {
+      if (+meta.get(key)) continue;
+      const r = await tgCall('createForumTopic', { chat_id:chat.id, name });
+      if (!r.ok) return say(`Группа привязана, но тему «${name}» создать не удалось: ${esc(r.description || '')}.\nСделайте бота администратором с правом «Управление темами» и повторите /setup с тем же кодом.`);
+      meta.set(key, r.result.message_thread_id);
+    }
+    await say(`✅ Группа привязана к ${BRAND}. Темы: «Заявки сайта», «Сообщения боту», «Заказы магазина».`);
+  }
+  const n = await resend();
+  const word = n % 10 === 1 && n % 100 !== 11 ? 'заявка' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'заявки' : 'заявок';
+  if (n) await tg(`☝️ Выше ${n} ${word} с сайта, которые не дошли раньше.`);
+}
+
+async function fromGroup(u){
+  const msg = u.message, setup = /^\/setup(?:@\w+)?(?:\s+(\S+))?/.exec(String(msg.text || ''));
+  if (setup) return setupGroup(msg, setup[1] || '');
+  const g = group();
+  if (!g.chat || String(msg.chat.id) !== String(g.chat)) return;
+  // Группа стала супергруппой (так бывает при включении тем): её номер меняется, темы создаст повторный /setup.
+  if (msg.migrate_to_chat_id) { meta.set('chat', msg.migrate_to_chat_id); return; }
+  if (msg.from?.is_bot) return;
+  const to = msg.reply_to_message && q.mapGet.get(msg.reply_to_message.message_id)?.chat_id;
+  if (to) {
+    const r = await tgCall('copyMessage', { chat_id:to, from_chat_id:g.chat, message_id:msg.message_id });
+    if (!r.ok) return tgCall('sendMessage', { chat_id:g.chat, ...(msg.message_thread_id ? { message_thread_id:msg.message_thread_id } : {}), reply_to_message_id:msg.message_id, text:`Не доставлено клиенту: ${r.description || 'ошибка Telegram'}` });
+    q.clientOut.run(to);
+    const lead = q.byId.get(q.client.get(to)?.lead_id ?? 0);
+    if (lead && lead.status === 'new') q.setOwner.run('contacted', whoOf(msg.from), lead.id);
+    return tgCall('setMessageReaction', { chat_id:g.chat, message_id:msg.message_id, reaction:[{ type:'emoji', emoji:'👍' }] });
+  }
+  if (!g.shop || msg.message_thread_id === g.shop) pushShop(u);
+}
+
+// ── Магазин: ходит в Telegram через этот сервис ─────────────────────
+// Магазину заданы TELEGRAM_API=http://127.0.0.1:<порт>/tg, ERKAK_TG_TOKEN=<TG_HUB_KEY>, ERKAK_TG_CHAT=hub.
+// Сервис подставляет настоящую группу и тему «Заказы магазина» и отдаёт магазину его нажатия и сообщения.
+const shopQueue = []; let shopWaiters = [];
+function pushShop(u){
+  if (!TG.hubKey) return;
+  const c = structuredClone(u), m = c.message || c.callback_query?.message;
+  if (m?.chat) m.chat.id = 'hub';
+  shopQueue.push(c); if (shopQueue.length > 200) shopQueue.shift();
+  for (const wake of shopWaiters.splice(0)) wake();
+}
+async function hub(req, res, url){
+  const m = /^\/tg\/bot([^/]+)\/(\w+)$/.exec(url.pathname);
+  if (!m || !TG.hubKey || !safeEq(m[1], TG.hubKey)) return json(res, 404, { ok:false, description:'Not Found' });
+  let p; try { p = JSON.parse(await readBody(req, 65_536) || '{}'); } catch { return json(res, 400, { ok:false, description:'bad json' }); }
+  const method = m[2], g = group();
+  if (method === 'getUpdates') {
+    const offset = +p.offset || 0; while (shopQueue.length && shopQueue[0].update_id < offset) shopQueue.shift();
+    if (!shopQueue.length) await new Promise(ok => { const done = () => { clearTimeout(t); shopWaiters = shopWaiters.filter(f => f !== done); ok(); }, t = setTimeout(done, Math.min(+p.timeout || 0, 50) * 1000); shopWaiters.push(done); });
+    return json(res, 200, { ok:true, result:shopQueue.slice() });
+  }
+  // Команды магазина видны только в группе заявок, а не клиентам в личке с ботом.
+  if (method === 'setMyCommands') return json(res, 200, g.chat ? await tgCall(method, { ...p, scope:{ type:'chat', chat_id:g.chat } }) : { ok:true, result:true });
+  if (!['sendMessage', 'editMessageText', 'editMessageReplyMarkup', 'answerCallbackQuery', 'deleteMessage'].includes(method)) return json(res, 200, { ok:false, description:'hub: метод не поддерживается' });
+  if ('chat_id' in p) {
+    if (!g.chat) return json(res, 200, { ok:false, description:'hub: группа заявок не привязана' });
+    p.chat_id = g.chat; if (method === 'sendMessage' && g.shop && !p.message_thread_id) p.message_thread_id = g.shop;
+  }
+  json(res, 200, await tgCall(method, p));
+}
+
+// ── Приём обновлений, напоминания, утренняя сводка ──────────────────
+async function handle(u){
+  const cb = u.callback_query;
+  if (cb) return String(cb.data || '').startsWith('L:') ? leadCallback(cb) : String(cb.message?.chat?.id) === String(group().chat) ? pushShop(u) : tgCall('answerCallbackQuery', { callback_query_id:cb.id, text:'Нет доступа' });
+  if (!u.message?.chat) return;
+  return u.message.chat.type === 'private' ? fromClient(u.message) : fromGroup(u);
+}
+async function poll(){
+  let offset = +meta.get('offset') || 0;
+  for (;;) {
+    const r = await tgCall('getUpdates', { offset, timeout:50, allowed_updates:['message', 'callback_query'] }, 65_000);
+    if (!r.ok || !Array.isArray(r.result)) { await sleep(5000); continue; }
+    for (const u of r.result) {
+      offset = u.update_id + 1;
+      try { await handle(u); } catch (e) { console.error('telegram update:', e.message); }
+      meta.set('offset', offset);   // после перезапуска обработанное не придёт второй раз
+    }
+  }
+}
+async function tick(){
+  if (!TG.token || !group().chat) return;
+  for (const row of q.stale.all(`-${REMIND_MIN} minutes`)) {
+    q.reminded.run(row.id);
+    if (row.type === 'chat') await toGroup('inbox', `⏰ ${esc(row.name || row.contact)} ждёт ответа уже ${REMIND_MIN} мин. (заявка #${row.id})`);
+    else if (row.tg_msg) await tg(`⏰ Заявку #${row.id} никто не взял за ${REMIND_MIN} мин.`, { reply_to_message_id:row.tg_msg, allow_sending_without_reply:true });
+  }
+  const local = new Date(Date.now() + 5 * 3_600_000), day = local.toISOString().slice(0, 10);   // время Ташкента
+  if (local.getUTCHours() >= DIGEST_HOUR && meta.get('digest') !== day) {
+    meta.set('digest', day);
+    const n = Object.fromEntries(q.open.all().map(r => [r.status, r.n]));
+    if (Object.keys(n).length) await tg(`☀️ <b>Заявки в работе</b>\nНовые, никто не взял: ${n.new || 0}\nВ работе: ${n.contacted || 0}\nПредложение отправлено: ${n.quoted || 0}\nПредоплата получена: ${n.deposit || 0}`);
+  }
 }
 
 // ── Оплата: Stripe Checkout, предоплата 30% ─────────────────────────
@@ -199,8 +455,16 @@ function cors(req, res){
 
 const cmd = process.argv[2];
 if (cmd === 'tg-test') {
-  const r = await tg('✅ <b>ERKAK</b>: заявки с сайта будут приходить сюда.');
+  const r = await tg(`✅ <b>${BRAND}</b>: заявки с сайта будут приходить сюда.`);
   console.log(r.ok ? 'Telegram: тестовое сообщение отправлено' : 'Telegram: ' + r.description); process.exitCode = r.ok ? 0 : 1;
+} else if (cmd === 'tg-info') {
+  const me = await tgCall('getMe'), g = group();
+  console.log(me.ok ? `Бот: @${me.result.username}` : 'Бот: ' + me.description);
+  console.log(g.chat ? `Группа: ${g.chat}${meta.get('chat') ? '' : ' (из LEADS_TG_CHAT, без привязки)'} · темы: заявки ${g.leads || '—'}, сообщения ${g.inbox || '—'}, магазин ${g.shop || '—'}` : 'Группа: не привязана');
+  if (me.ok) console.log(`Привязка: добавьте бота в группу администратором и напишите там: /setup ${setupCode()}`);
+  process.exitCode = me.ok ? 0 : 1;
+} else if (cmd === 'tg-resend') {
+  console.log(`Отправлено в группу: ${await resend()}`);
 } else if (cmd === 'list') {
   console.table(q.last.all(+(process.argv[3] || 20)));
 } else if (cmd === 'status') {
@@ -226,9 +490,11 @@ if (cmd === 'tg-test') {
       if (url.pathname === '/api/lead' && req.method === 'POST') return await postLead(req, res);
       if (url.pathname === '/api/checkout' && req.method === 'POST') return await postCheckout(req, res);
       if (url.pathname === '/api/stripe' && req.method === 'POST') return await postStripe(req, res);
-      if (url.pathname === '/api/health') return json(res, 200, { ok:true, payments:!!ENV.STRIPE_SECRET_KEY });
+      if (url.pathname === '/api/health') return json(res, 200, { ok:true, payments:!!ENV.STRIPE_SECRET_KEY, telegram:!!(TG.token && group().chat) });
+      if (url.pathname.startsWith('/tg/') && req.method === 'POST') return await hub(req, res, url);
       if (STATIC_DIR && req.method === 'GET') return serveStatic(req, res, url);
       json(res, 404, { error:'Не найдено' });
     } catch (e) { console.error(e); json(res, 500, { error:'Внутренняя ошибка' }); }
   }).listen(PORT, STATIC_DIR ? '0.0.0.0' : '127.0.0.1', () => console.log(`erkak-leads on :${PORT}${STATIC_DIR ? ' + static ' + STATIC_DIR : ''}`));
+  if (TG.token) { poll(); setInterval(() => tick().catch(e => console.error('tick:', e.message)), +(ENV.TICK_MS || 60_000)); }
 }
