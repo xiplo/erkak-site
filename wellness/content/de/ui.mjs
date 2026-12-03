@@ -1,7 +1,7 @@
 // ERKAK · Deutsch · Interface, Einheiten, Strings für den Browser, Ziele, Regionen.
 export const meta = {
   code:'de', name:'Deutsch', locale:'de-DE', htmlLang:'de', hreflang:'de', ogLocale:'de_DE', dir:'ltr',
-  currency:'EUR', messengers:['whatsapp', 'telegram'],
+  currency:'EUR', messengers:['telegram', 'whatsapp'],
   preload:['golos-text-latin-normal-400']
 };
 

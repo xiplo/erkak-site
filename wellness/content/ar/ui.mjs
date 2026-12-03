@@ -1,7 +1,7 @@
 // ERKAK · Arabic (العربية) · interface, units, browser strings, goals, regions.
 export const meta = {
   code:'ar', name:'العربية', locale:'ar-u-nu-latn', htmlLang:'ar', hreflang:'ar', ogLocale:'ar_AE', dir:'rtl',
-  currency:'USD', messengers:['whatsapp', 'telegram'],
+  currency:'USD', messengers:['telegram', 'whatsapp'],
   preload:['ibm-plex-sans-arabic-arabic-normal-400']
 };
 
