@@ -1,7 +1,7 @@
 // ERKAK · 日本語 · インターフェース、単位、ブラウザ用文字列、目的、地域。
 export const meta = {
   code:'ja', name:'日本語', locale:'ja-JP', htmlLang:'ja', hreflang:'ja', ogLocale:'ja_JP', dir:'ltr',
-  currency:'JPY', messengers:['whatsapp', 'telegram'],
+  currency:'JPY', messengers:['telegram', 'whatsapp'],
   preload:[]
 };
 

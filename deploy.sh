@@ -18,7 +18,8 @@ esac
 
 if [ "$MODE" = "pages" ]; then
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 || git init -q -b main
-  git add -A && git -c user.name=xiplo -c user.email=unlimpint@gmail.com commit -q -m "deploy $(date +%F)" || true
+  # Автор коммита — из настроек git или из переменных GIT_AUTHOR_NAME / GIT_AUTHOR_EMAIL; адрес в скрипте не хранится.
+  git add -A && git commit -q -m "deploy $(date +%F)" || true
   if ! git remote get-url origin >/dev/null 2>&1; then
     gh repo create xiplo/erkak-site --public --source=. --remote=origin --push --description "ERKAK shop — ${DOMAIN}"
   else
@@ -78,7 +79,7 @@ elif [ "$MODE" = "wellness" ] || [ "$MODE" = "wellness-check" ]; then
   CONF="${NGINX_CONF:-/etc/nginx/sites-available/${DOMAIN}.conf}"
   # Сборка всех языков (STRICT: недописанный перевод — ошибка) и проверки: переводы, ссылки, hreflang, JSON-LD.
   # Всё это — до первого обращения к серверу.
-  (cd "$DIR/wellness" && STRICT=1 node build.mjs && node tools/check-i18n.mjs && node tools/check.mjs)
+  (cd "$DIR/wellness" && STRICT=1 node build.mjs && node tools/check-i18n.mjs && node tools/check.mjs && node --test server/leads.test.mjs)
   NEED_MB=$(( $(du -sm "$DIR/wellness/public" | cut -f1) * 3 + 300 ))
   # REPORT=short (так в CI для публичного репозитория): без списка портов, контейнеров и чужих доменов в логе
   $SSH "DOMAIN='${DOMAIN}' CONF='${CONF}' NEED_MB=${NEED_MB} REPORT='${REPORT:-full}' ALLOW_UNKNOWN_WEBROOT='${ALLOW_UNKNOWN_WEBROOT:-}' bash -s" <<'PREFLIGHT' || { echo "Выкладка остановлена: на сервере ничего не изменено."; exit 1; }
@@ -160,8 +161,10 @@ PREFLIGHT
   # Загрузка в служебные папки рядом (их nginx не отдаёт); рабочий сайт пока не меняется
   STAGE="/var/www/.${DOMAIN}-next"
   $SSH "mkdir -p '$STAGE' /opt/erkak-wellness/.next"
-  rsync -rlptz --delete --chmod=D755,F644 -e "ssh $SSHO" "$DIR/wellness/public/" "$VPS:$STAGE/"
-  rsync -rlptz --delete --chmod=D755,F644 -e "ssh $SSHO" "$DIR/wellness/server/" "$VPS:/opt/erkak-wellness/.next/"
+  # Права выставляются на сервере, а не ключом --chmod: rsync из состава macOS его не понимает.
+  rsync -rlptz --delete -e "ssh $SSHO" "$DIR/wellness/public/" "$VPS:$STAGE/"
+  rsync -rlptz --delete --exclude '*.test.mjs' -e "ssh $SSHO" "$DIR/wellness/server/" "$VPS:/opt/erkak-wellness/.next/"
+  $SSH "chmod -R u=rwX,go=rX '$STAGE' /opt/erkak-wellness/.next"
   # Секреты — только из переменных окружения (терминал или секреты GitHub), в git и в логи не попадают:
   #   TELEGRAM_BOT_TOKEN=… LEADS_TG_CHAT=… STRIPE_SECRET_KEY=… STRIPE_WEBHOOK_SECRET=… ./deploy.sh wellness
   # Заданные переменные дописываются (или заменяются) в /opt/erkak-wellness/.env; остальные строки файла не трогаем.
@@ -239,7 +242,10 @@ umask 077; touch "$O/.env"
 while IFS= read -r line; do k="${line%%=*}"; [ -n "$k" ] || continue
   grep -v -E "^#? *${k}=" "$O/.env" > "$O/.env.tmp" || true; printf '%s\n' "$line" >> "$O/.env.tmp"; mv "$O/.env.tmp" "$O/.env"
 done < "$O/.incoming.env"
-rm -f "$O/.incoming.env"; chmod 600 "$O/.env"; umask 022
+rm -f "$O/.incoming.env"
+# Общий ключ единой группы заявок: по нему магазин ходит в Telegram через этот сервис. Создаётся один раз, на сервере.
+grep -q '^TG_HUB_KEY=' "$O/.env" || echo "TG_HUB_KEY=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')" >> "$O/.env"
+chmod 600 "$O/.env"; umask 022
 KEYS=$(grep -v '^#' "$O/.env" | cut -d= -f1 | tr '\n' ' ' || true); echo "Настройки API: ${KEYS:-не заданы}"
 mkdir -p "$O/data"; chown -R www-data:www-data "$O/data"
 if [ -f "$U" ]; then cp -a "$U" "$B/unit.$TS"; UNIT=replaced; else UNIT=new; fi
@@ -281,10 +287,17 @@ set +e  # дальше — необязательные шаги, выкладк
 ls -1t "$B"/*.tgz 2>/dev/null | tail -n +6 | xargs -r rm -f
 find "$B" -maxdepth 1 -type f ! -name '*.tgz' -mtime +30 -delete
 echo "Заявки: $(curl -s http://127.0.0.1:8796/api/health)"
-# Проверка Telegram: одно тестовое сообщение в группу заявок, если бот настроен
-if grep -q '^TELEGRAM_BOT_TOKEN=' "$O/.env"; then
-  (set -a; . "$O/.env"; set +a; cd "$O" && /usr/bin/node leads.mjs tg-test) || echo "! Telegram: проверьте TELEGRAM_BOT_TOKEN и LEADS_TG_CHAT"
+# Группа заявок: магазин шлёт заказы через бота заявок. Ему задаются адрес этого сервиса и общий ключ
+# вместо настоящего токена и номера группы; настоящие подставляет сервис заявок. Чужие строки в .env магазина не трогаем.
+S=/opt/erkak; KEY=$(grep '^TG_HUB_KEY=' "$O/.env" | cut -d= -f2-)
+if [ -n "$KEY" ] && [ -f "$S/server.mjs" ] && [ -f "$S/.env" ] && ! { grep -qxF "ERKAK_TG_TOKEN=$KEY" "$S/.env" && grep -qxF 'ERKAK_TG_CHAT=hub' "$S/.env" && grep -qxF 'TELEGRAM_API=http://127.0.0.1:8796/tg' "$S/.env"; }; then
+  (umask 077; grep -v -E '^#? *(ERKAK_TG_TOKEN|ERKAK_TG_CHAT|TELEGRAM_API)=' "$S/.env" > "$S/.env.tmp" || true
+   printf 'ERKAK_TG_TOKEN=%s\nERKAK_TG_CHAT=hub\nTELEGRAM_API=http://127.0.0.1:8796/tg\n' "$KEY" >> "$S/.env.tmp"; mv "$S/.env.tmp" "$S/.env")
+  systemctl restart erkak-api 2>/dev/null; sleep 2
+  curl -sf -m 5 http://127.0.0.1:8795/api/health >/dev/null && echo "Магазин: заказы идут в группу заявок через бота" || echo "! Магазин: erkak-api не ответил после перезапуска, смотрите journalctl -u erkak-api"
 fi
+# Тестовых сообщений в группу выкладка не шлёт. Имя бота, привязанная группа и код для /setup: node leads.mjs tg-info (на сервере).
+grep -q '^TELEGRAM_BOT_TOKEN=' "$O/.env" || echo "! Telegram: бот не настроен, заявки копятся в базе и в группу не приходят (wellness/README.md, «Заявки»)"
 REMOTE
   # IndexNow (Bing, Yandex, Seznam…): сообщаем о всех адресах из карт сайта. Отключить: NO_INDEXNOW=1
   [ -n "${NO_INDEXNOW:-}" ] || (cd "$DIR/wellness" && node tools/indexnow.mjs) || echo "! IndexNow не ответил — не критично"

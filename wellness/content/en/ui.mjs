@@ -1,7 +1,7 @@
 // ERKAK · English · interface, units, browser strings, goals, regions.
 export const meta = {
   code:'en', name:'English', locale:'en-US', htmlLang:'en', hreflang:'en', ogLocale:'en_US', dir:'ltr',
-  currency:'USD', messengers:['whatsapp', 'telegram'],
+  currency:'USD', messengers:['telegram', 'whatsapp'],
   preload:['golos-text-latin-normal-400']
 };
 

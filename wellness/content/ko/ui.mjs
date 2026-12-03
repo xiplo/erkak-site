@@ -1,7 +1,7 @@
 // ERKAK · 한국어 · 인터페이스, 단위, 브라우저 문자열, 목표, 지역.
 export const meta = {
   code:'ko', name:'한국어', locale:'ko-KR', htmlLang:'ko', hreflang:'ko', ogLocale:'ko_KR', dir:'ltr',
-  currency:'KRW', messengers:['whatsapp', 'telegram'],
+  currency:'KRW', messengers:['telegram', 'whatsapp'],
   preload:[]
 };
 

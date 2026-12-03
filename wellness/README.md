@@ -125,13 +125,15 @@ git tag deploy-wellness-2026-10-01 && git push origin deploy-wellness-2026-10-01
 
 ## Заявки
 
-Заявки приходят в Telegram-группу. Токен бота и ID группы задаются при деплое переменными окружения вашего терминала. Скрипт дописывает их в `/opt/erkak-wellness/.env` (права 600) и отправляет одно тестовое сообщение в группу:
+Всё приходит в одну Telegram-группу «ERKAK Заявки» через бота @erkakcombot:
 
-```bash
-TELEGRAM_BOT_TOKEN='…' LEADS_TG_CHAT='-100…' ./deploy.sh wellness
-```
+- заявки с сайта;
+- сообщения, которые клиенты пишут боту (кнопка Telegram на сайте ведёт на него). Чтобы ответить клиенту, ответьте в группе на его сообщение: ответ уйдёт ему от имени бота;
+- заказы магазина `erkak.com/shop` с кнопками статусов и `/orders`.
 
-Токены не кладите в репозиторий: он публичный. Проверить бота на сервере: `cd /opt/erkak-wellness && set -a && . ./.env && node leads.mjs tg-test`.
+Настройки в `/opt/erkak-wellness/.env`: `TELEGRAM_BOT_TOKEN`, `LEADS_TG_CHAT` (номер группы). Магазин своего бота не держит: выкладка направляет его в Telegram через этот сервис (`TELEGRAM_API=http://127.0.0.1:8796/tg`, общий ключ `TG_HUB_KEY`).
+
+Команды на сервере (от пользователя службы, чтобы база осталась его): `cd /opt/erkak-wellness && set -a && . ./.env && set +a && DATA_DIR=data runuser -u www-data -p -- node leads.mjs tg-test` (а также `tg-resend`, `list`, `stats`). Проверка без Telegram: `node --test server/leads.test.mjs`.
 
 Типы заявок:
 

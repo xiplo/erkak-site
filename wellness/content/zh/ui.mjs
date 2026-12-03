@@ -1,7 +1,7 @@
 // ERKAK · 简体中文 · 界面、单位、浏览器字符串、目标、地区。
 export const meta = {
   code:'zh', name:'简体中文', locale:'zh-CN', htmlLang:'zh-Hans', hreflang:'zh-Hans', ogLocale:'zh_CN', dir:'ltr',
-  currency:'CNY', messengers:['whatsapp', 'telegram'],
+  currency:'CNY', messengers:['telegram', 'whatsapp'],
   preload:[]
 };
 

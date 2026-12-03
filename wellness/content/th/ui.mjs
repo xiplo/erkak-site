@@ -1,7 +1,7 @@
 // ERKAK · ไทย · อินเทอร์เฟซ หน่วย ข้อความสำหรับเบราว์เซอร์ เป้าหมาย ภูมิภาค
 export const meta = {
   code:'th', name:'ไทย', locale:'th-TH', htmlLang:'th', hreflang:'th', ogLocale:'th_TH', dir:'ltr',
-  currency:'THB', messengers:['whatsapp', 'telegram'],
+  currency:'THB', messengers:['telegram', 'whatsapp'],
   preload:['ibm-plex-sans-thai-thai-normal-400']
 };
 
