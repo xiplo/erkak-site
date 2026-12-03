@@ -287,7 +287,7 @@ set +e  # дальше — необязательные шаги, выкладк
 ls -1t "$B"/*.tgz 2>/dev/null | tail -n +6 | xargs -r rm -f
 find "$B" -maxdepth 1 -type f ! -name '*.tgz' -mtime +30 -delete
 echo "Заявки: $(curl -s http://127.0.0.1:8796/api/health)"
-# Единая группа заявок: магазин шлёт заказы через бота заявок. Ему задаются адрес этого сервиса и общий ключ
+# Группа заявок: магазин шлёт заказы через бота заявок. Ему задаются адрес этого сервиса и общий ключ
 # вместо настоящего токена и номера группы; настоящие подставляет сервис заявок. Чужие строки в .env магазина не трогаем.
 S=/opt/erkak; KEY=$(grep '^TG_HUB_KEY=' "$O/.env" | cut -d= -f2-)
 if [ -n "$KEY" ] && [ -f "$S/server.mjs" ] && [ -f "$S/.env" ] && ! { grep -qxF "ERKAK_TG_TOKEN=$KEY" "$S/.env" && grep -qxF 'ERKAK_TG_CHAT=hub' "$S/.env" && grep -qxF 'TELEGRAM_API=http://127.0.0.1:8796/tg' "$S/.env"; }; then
@@ -297,7 +297,7 @@ if [ -n "$KEY" ] && [ -f "$S/server.mjs" ] && [ -f "$S/.env" ] && ! { grep -qxF 
   curl -sf -m 5 http://127.0.0.1:8795/api/health >/dev/null && echo "Магазин: заказы идут в группу заявок через бота" || echo "! Магазин: erkak-api не ответил после перезапуска, смотрите journalctl -u erkak-api"
 fi
 # Тестовых сообщений в группу выкладка не шлёт. Имя бота, привязанная группа и код для /setup: node leads.mjs tg-info (на сервере).
-grep -q '^TELEGRAM_BOT_TOKEN=' "$O/.env" || echo "! Telegram: бот не настроен, заявки копятся в базе и в группу не приходят (wellness/README.md, «Единая группа заявок»)"
+grep -q '^TELEGRAM_BOT_TOKEN=' "$O/.env" || echo "! Telegram: бот не настроен, заявки копятся в базе и в группу не приходят (wellness/README.md, «Заявки»)"
 REMOTE
   # IndexNow (Bing, Yandex, Seznam…): сообщаем о всех адресах из карт сайта. Отключить: NO_INDEXNOW=1
   [ -n "${NO_INDEXNOW:-}" ] || (cd "$DIR/wellness" && node tools/indexnow.mjs) || echo "! IndexNow не ответил — не критично"
