@@ -168,3 +168,34 @@ test('напоминание: новую заявку, которую никто
   assert.equal(ping.body.reply_to_message_id, db.prepare('select tg_msg from leads where id = ?').get(id).tg_msg); assert.equal(ping.body.message_thread_id, thread('thread_leads'));
   await quiet('sendMessage', b => /никто не взял/.test(b.text), 500);
 });
+
+test('роли: главный и менеджер упоминаются там, где нужно; /team и /leads', async () => {
+  const cli = args => new Promise(ok => { const p = spawn(process.execPath, [path.join(HERE, 'leads.mjs'), ...args], { env: { ...process.env, DATA_DIR: TMP, NODE_NO_WARNINGS: '1' } }); let out = ''; p.stdout.on('data', d => out += d); p.on('close', code => ok({ code, out })); });
+  const set = await cli(['role', 'boss', '8261834455', 'T']);
+  assert.equal(set.code, 0); assert.match(set.out, /Главный: T/);
+  groupMsg('/manager@erkak_test_bot');
+  assert.match((await saw('sendMessage', b => /менеджер/.test(b.text))).body.text, /tg:\/\/user\?id=42/);
+  groupMsg('/team');
+  const t = (await saw('sendMessage', b => /Кто за что отвечает/.test(b.text))).body.text;
+  assert.match(t, /Главный: T/); assert.match(t, /Менеджеры: Менеджер/);
+
+  const id = (await lead({ contact: '+49 152 0000000', tourTitle: 'Роли' })).data.id;
+  const card = await saw('sendMessage', b => b.text.includes(`Заявка #${id}`));
+  assert.match(card.body.text, /в течение 15 минут · <a href="tg:\/\/user\?id=42">Менеджер<\/a>/);
+  assert.doesNotMatch(card.body.text, /8261834455/, 'главного в каждой заявке не дёргаем');
+  db.prepare("update leads set created_at = strftime('%Y-%m-%dT%H:%M:%fZ','now','-20 minutes') where id = ?").run(id);
+  const ping = await saw('sendMessage', b => b.text.includes(`Заявку #${id} никто не взял`));
+  assert.match(ping.body.text, /tg:\/\/user\?id=8261834455/); assert.match(ping.body.text, /tg:\/\/user\?id=42/);
+
+  groupMsg('/leads');
+  const list = (await saw('sendMessage', b => /Открытые заявки/.test(b.text))).body.text;
+  assert.match(list, new RegExp(`#${id}</b> · новая`)); assert.match(list, /<code>\+49 152 0000000<\/code>/);
+  const closed = db.prepare("select id from leads where status in ('done','lost')").all().map(r => r.id);
+  assert.ok(closed.length, 'в тестах есть закрытая заявка');
+  for (const c of closed) assert.doesNotMatch(list, new RegExp(`#${c}</b>`), 'закрытые заявки в список не попадают');
+
+  groupMsg('/manager_off');
+  await saw('sendMessage', b => /больше не упоминается/.test(b.text));
+  const id2 = (await lead({ contact: 'x@example.com' })).data.id;
+  assert.doesNotMatch((await saw('sendMessage', b => b.text.includes(`Заявка #${id2}`))).body.text, /tg:\/\/user/);
+});
