@@ -5,7 +5,7 @@ export default {
   chip:'Saison eröffnet · Andamanensee',
   title:'Trophäenangeln in Thailand. *Legal. Privat. Alles aus einer Hand.*',
   lede:'Segelfisch, Marlin, GT und Thunfisch in der Andamanensee. Private Boote, ein lizenzierter Guide und ein Concierge, der alles regelt.',
-  proof:[['0','Angeltouren in Nationalparks'],['≤ 6','Angler pro Gruppe'],['30 %','Anzahlung'],['24/7','Concierge erreichbar']],
+  proof:[['0','Angeltouren in Nationalparks'],['≤ 6','Angler pro Gruppe'],['100 %','Vorauszahlung'],['24/7','Concierge erreichbar']],
   subnav:[['Touren','tours'],['Für wen','who'],['Concierge','concierge'],['Karte','map'],['Saison','season'],['Fragen','faq']],
   pains:{ kicker:'Warum Angelausflüge enttäuschen', title:'Vier Wege, einen Tag auf dem Meer zu verlieren. *Wir haben jeden ausgeschlossen.*', items:[
     ['Ausflug mit 40 Personen','Ein alter Kahn, Gedränge, eine Schnur am Stock – und zwanzig Minuten Angeln zwischen Imbiss und Schnorcheln.','Private Boote und Kleingruppen mit höchstens sechs Anglern. Die Zeit gehört dem Angeln.'],
@@ -13,7 +13,7 @@ export default {
     ['Der Kapitän versteht nicht, was Sie wollen','Gesten, Übersetzungs-App und eine Ausfahrt dorthin, „wo man immer hinfährt“ – statt zu Ihrem Fisch.','Ein Concierge für alles, erreichbar vor, während und nach der Ausfahrt. Das Briefing mit dem Kapitän bereiten wir vorab vor.'],
     ['Leere Ausfahrt außerhalb der Saison','Ihnen wird Segelfisch in einem Monat verkauft, in dem keiner da ist – bei Wind, der kein Boot über die Riffe hinauslässt.','Datum und Format wählen wir nach Beißkalender, Wetterprognose und Mondphase. Wir sagen offen, wenn Ihr Fisch gerade keine Saison hat.'],
     ['Das Gerät hält der Trophäe nicht stand','Müde Schnur, rostige Haken und eine Rolle, die beim ersten 20-kg-Fisch aufgibt.','Shimano Stella und Daiwa Saltiga, PE-Schnüre 6–10, frische Haken bei jeder Pro-Ausfahrt.'],
-    ['Unsichere Bezahlung','Vorkasse „direkt aufs Konto des Kapitäns“ – ohne Vertrag und ohne Beleg.','Internationale Karten, Banküberweisung oder Firmenrechnung, USDT, Bargeld (THB/USD) vor Ort. 30 % Anzahlung, schriftlicher Vertrag.'] ] },
+    ['Unsichere Bezahlung','Vorkasse „direkt aufs Konto des Kapitäns“ – ohne Vertrag und ohne Beleg.','Internationale Karten, Banküberweisung oder Firmenrechnung, USDT, Bargeld (THB/USD) vor Ort. 100 % Vorauszahlung, schriftlicher Vertrag.'] ] },
   who:{ kicker:'Für wen', title:'Sagen Sie uns, wer Sie sind – *wir zeigen Ihr Format*' },
   segments:[
     { id:'family', label:'Familie und Einsteiger', title:'Das erste richtige Angelerlebnis – ohne Seekrankheit, Gedränge und Abzocke',
@@ -77,7 +77,7 @@ export default {
   faqTitle:'Antworten, *bevor Sie fragen*',
   faq:[
     ['Ist das legal? Ich habe von Festnahmen wegen Angelns gehört.','Ja – und das ist unser wichtigster Grundsatz. Die Touren führt ein lizenzierter Veranstalter durch, an Bord ist ein lizenzierter thailändischer Guide, die Boote haben Genehmigungen des thailändischen Marine Department. Wir angeln nicht in Meeresnationalparks (Similan-Inseln, Surin, Phi Phi, Koh Rok, Hin Daeng) und Schutzgebieten – dort ist Angeln gesetzlich verboten.'],
-    ['Wie kann ich bezahlen?','Zur Buchung leisten Sie 30 % Anzahlung. Wir akzeptieren internationale Karten, Banküberweisung (auch gegen Firmenrechnung), USDT sowie Bargeld in THB oder USD vor Ort. Der Rest ist am Tag der Ausfahrt fällig. Rechnung und Bestätigung erhalten Sie schriftlich auf Englisch.'],
+    ['Wie kann ich bezahlen?','Die Buchung wird zu 100 % im Voraus bezahlt; nennen Sie uns Ihr Datum mindestens 3 Tage vor der Ausfahrt. Wir akzeptieren internationale Karten, Banküberweisung (auch gegen Firmenrechnung), USDT sowie Bargeld in THB oder USD vor Ort. Rechnung und Bestätigung erhalten Sie schriftlich auf Englisch.'],
     ['Und wenn ein Sturm aufzieht?','Über die Ausfahrt entscheidet der Kapitän anhand der Prognose des thailändischen Wetterdienstes. Fällt die Ausfahrt wetterbedingt aus, verschieben wir kostenlos oder erstatten die Anzahlung vollständig. In der Monsunzeit schlagen wir vorab geschützte Spots oder Süßwasser vor.'],
     ['Ich werde leicht seekrank. Ist das trotzdem etwas für mich?','Wählen Sie November bis April, eine private Halbtagesausfahrt und ein Boot mit breitem Rumpf. Wir planen die Route mit kurzen Anfahrten. Für besonders Empfindliche gibt es Süßwasserseen – dort schaukelt gar nichts.'],
     ['Brauche ich Erfahrung und eigenes Gerät?','Nein. Kapitän und Maat richten alles ein und zeigen es Ihnen. Für den Pro Day und Expeditionen stellen wir Gerät auf dem Niveau von Shimano Stella und Daiwa Saltiga. Eigenes Gerät können Sie gern mitbringen – wir sagen Ihnen, was in Ihrer Saison sinnvoll ist.'],

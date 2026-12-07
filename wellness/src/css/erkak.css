@@ -747,3 +747,15 @@ em,i{font-style:normal}
 .private-band p{color:rgba(255,255,255,.78);font-size:clamp(15px,1.3vw,18px);line-height:1.55}
 .private-band .btn{flex:none}
 @media(max-width:760px){.private-band{flex-direction:column;align-items:stretch}.private-band .btn{inline-size:100%}}
+/* Цены лодок на Пхукете */
+.boats{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.boat{display:grid;gap:10px;align-content:start;padding:22px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg)}
+.boat header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.boat h3{font-size:22px}
+.boat-shared{background:var(--soft)}
+.ptable{inline-size:100%;border-collapse:collapse;font-size:16px}
+.ptable th,.ptable td{padding-block:10px;border-block-start:1px solid var(--line);vertical-align:top}
+.ptable th{text-align:start;font-weight:600}
+.ptable th small{display:block;font-weight:400;color:var(--ink-3);font-size:14px}
+.ptable td{text-align:end;font-weight:700;white-space:nowrap}
+@media (max-width:480px){.boats{grid-template-columns:1fr}}

@@ -5,13 +5,13 @@ export const SITE = {
   origin: 'https://erkak.com',
   api: '/api/lead',
   // Контакты. Пустое поле скрывает кнопку. Telegram — имя без @ или номер с + (ссылка t.me/+номер), WhatsApp — международный формат без +.
-  contacts: { telegram:'erkakcombot', whatsapp:'998990505070', wechat:'', email:'', phone:'' },
+  contacts: { telegram:'+905380968833', whatsapp:'905380968833', wechat:'', email:'', phone:'' },
   // Юрданные показываются только заполненными.
   legal: { operator:'', tat:'', insurance:'' },
   analytics: { metrika:'', ga4:'G-83Z5HYT9SB' },
   // Оплата: stripe:true показывает кнопку предоплаты картой на страницах туров (сервер должен иметь STRIPE_SECRET_KEY,
   // иначе кнопка честно сообщит, что оплата недоступна, и отправит обычную заявку). deposit — доля предоплаты.
-  payments: { stripe:true, deposit:0.3 },
+  payments: { stripe:true, deposit:1 },
   verify: { yandex:'', google:'', bing:'' },
   // Единиц валюты за 1 USD. Ориентир для «≈» на сайте; итоговая цена — в подтверждении.
   rates: { USD:1, THB:33.4, RUB:84.3, EUR:0.87, GBP:0.74, AED:3.67, SAR:3.75, CNY:7.1, JPY:150, KRW:1400, KZT:510, UZS:12600, INR:88 },
@@ -266,3 +266,19 @@ export const COMBOS = [
 // Плата за консьержа «от», THB, за поездку. Виллы, яхты и услуги партнёров — отдельно, одним счётом.
 // Черновик: утвердить с владельцем (см. внутреннюю таблицу экономики).
 export const PRIVATE = { cur:'THB', tiers:[ { id:'weekend', price:29000 }, { id:'week', price:59000, feat:true }, { id:'season', price:189000 } ] };
+
+// ── Цены лодок на Пхукете, сезон 2026–27 (прайс оператора, THB). Страница /fishing/prices/ ──
+// trips: [маршрут, half|full, время, цена за лодку для 1–4 гостей]. Каждый следующий гость — extraGuest.
+// Симиланы из прайса не выводим: это нацпарк, рыбалка там запрещена (см. споты).
+export const BOATS = {
+  season:'2026–27', extraGuest:1000,
+  boats:[
+    { id:'m1',  name:'M1 / M2', kind:'classic', guests:8,  size:'12 × 2.5 m', trips:[['coral','half','09:00–14:00',27800],['coral','full','09:00–17:00',29800],['racha-yai','full','09:00–17:00',31800],['racha-noi','full','08:30–17:30',39800]] },
+    { id:'m3',  name:'M3',      kind:'chair',   guests:8,  size:'13 × 3.8 m', trips:[['racha-yai','full','09:00–17:00',33800],['racha-noi','full','08:30–17:30',41800]] },
+    { id:'m5',  name:'M5',      kind:'deck',    guests:12, size:'14 × 4 m',   trips:[['racha-yai','full','09:00–17:00',39800],['racha-noi','full','08:30–17:30',47800]] },
+    { id:'m9',  name:'M9',      kind:'cabins',  guests:15, size:'23 × 4.5 m', trips:[['racha-yai','full','09:00–17:00',57800],['racha-noi','full','08:30–17:30',65800]] },
+    { id:'m10', name:'M10',     kind:'speed',   guests:5,  size:'',           trips:[['racha-yai','half','09:00–14:00',52000],['racha-noi','half','08:30–13:30',58000],['racha-yai','full','09:00–17:00',57800],['racha-noi','full','08:30–17:30',65800],['offshore','full','08:00–17:30',70000]] }
+  ],
+  shared:{ route:'racha-yai', time:'09:00–16:30', guests:15, angler:4900, guest:3900 },
+  extras:[['guide',4000],['jig',3000],['reel',2000],['ac',6000],['transfer',[1000,3600]]]
+};

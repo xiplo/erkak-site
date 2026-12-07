@@ -5,7 +5,7 @@ export default {
   chip:'Mavsum ochiq · Andaman dengizi',
   title:'Tailandda trofey baliq ovi. *Qonuniy, oʻz tilingizda, hammasi tayyor.*',
   lede:'Andaman dengizida yelkanbaliq, marlin, GT va tunets. Xususiy qayiqlar, litsenziyali gid va hamma narsani hal qiladigan konsyerj.',
-  proof:[['0','milliy bogʻlarda baliq ovi'],['≤ 6','baliqchi bir guruhda'],['30%','oldindan toʻlov'],['24/7','konsyerj aloqada']],
+  proof:[['0','milliy bogʻlarda baliq ovi'],['≤ 6','baliqchi bir guruhda'],['100%','oldindan toʻlov'],['24/7','konsyerj aloqada']],
   subnav:[['Turlar','tours'],['Kimlar uchun','who'],['Konsyerj','concierge'],['Xarita','map'],['Mavsum','season'],['Savollar','faq']],
   pains:{ kicker:'Nega baliq ovi koʻngilni qoldiradi', title:'Okeanda bir kunni boy berishning toʻrt yoʻli. *Har birini toʻsdik.*', items:[
     ['40 kishilik ekskursiya','Katta sayr kemasi, olomon, tayoqqa oʻralgan qarmoq ipi va tamaddi bilan snorkeling oraligʻida suv yonida atigi yigirma daqiqa.','Xususiy qayiqlar va oltita baliqchigacha boʻlgan mini-guruhlar. Vaqt — baliq oviga.'],
@@ -13,7 +13,7 @@ export default {
     ['Kapitan nima istashingizni tushunmaydi','Imo-ishoralar, telefondagi tarjimon va sizning baligʻingiz oʻrniga «odatdagi joyga» chiqish.','Oʻzbek va rus tillarida gaplashadigan konsyerj chiqishdan oldin, chiqish paytida va undan keyin aloqada. Kapitan bilan brifingni oldindan tayyorlaymiz.'],
     ['Mavsumdan tashqari quruq qaytish','Sizga yelkanbaliq yoʻq oyda yelkanbaliq ovini, riflardan nariga chiqib boʻlmaydigan shamolli kunda esa dengiz safarini sotishadi.','Sana va formatni baliq ovi kalendari, prognoz va oy fazasiga qarab tanlaymiz. Baligʻingizning mavsumi boʻlmasa, ochiq aytamiz.'],
     ['Anjomlar trofeyga bardosh bermadi','Eskirgan ip, zanglagan ilgaklar va 20 kilogrammlik birinchi baliqdayoq taslim boʻladigan gʻaltak.','Shimano Stella va Daiwa Saltiga, PE 6–10 iplar, har bir Pro-chiqish uchun yangi ilgaklar.'],
-    ['Uydan toʻlash noqulay','Mahalliy kartalar chet elda har doim ham oʻtmaydi, «kapitanning kartasiga» pul oʻtkazish esa xavotirli.','Oʻzbekiston banklarining xalqaro Visa/Mastercard kartalari, USDT, joyida naqd pul, kompaniya uchun hisob-faktura. 30% oldindan toʻlov, shartnoma oʻz tilingizda.'] ] },
+    ['Uydan toʻlash noqulay','Mahalliy kartalar chet elda har doim ham oʻtmaydi, «kapitanning kartasiga» pul oʻtkazish esa xavotirli.','Oʻzbekiston banklarining xalqaro Visa/Mastercard kartalari, USDT, joyida naqd pul, kompaniya uchun hisob-faktura. 100% oldindan toʻlov, shartnoma oʻz tilingizda.'] ] },
   who:{ kicker:'Kimlar uchun', title:'Kim ekaningizni tanlang — *formatingizni koʻrsatamiz*' },
   segments:[
     { id:'family', label:'Oila va yangi boshlovchilar', title:'Birinchi haqiqiy baliq ovi — dengiz kasalligisiz, olomonsiz va aldovsiz',
@@ -77,7 +77,7 @@ export default {
   faqTitle:'*Siz soʻramasdan oldin* javob beramiz',
   faq:[
     ['Bu qonuniymi? Baliq ovi uchun hibsga olishlar haqida eshitganman.','Ha, va bu bizning asosiy tamoyilimiz. Turlarni litsenziyali operator oʻtkazadi, bortda — litsenziyali tailandlik gid, qayiqlarda Dengiz departamentining ruxsatnomalari bor. Biz dengiz milliy bogʻlarida (Similan, Surin, Phi Phi, Koh Rok, Hin Daeng) va qoʻriqlanadigan hududlarda ovlamaymiz — u yerda baliq ovlash qonun bilan taqiqlangan.'],
-    ['Oʻzbekistondan qanday toʻlash mumkin?','Bron — 30% oldindan toʻlov bilan. Oʻzbekiston banklarining xalqaro Visa/Mastercard kartalari, USDT va joyida naqd pul (THB yoki USD) qabul qilinadi, kompaniyalar uchun hisob-faktura rasmiylashtiramiz. Qolgan summa — chiqish kuni. Hisob va tasdiqnoma — oʻz tilingizda.'],
+    ['Oʻzbekistondan qanday toʻlash mumkin?','Bron — 100% oldindan toʻlov bilan, sanani chiqishdan kamida 3 kun oldin ayting. Oʻzbekiston banklarining xalqaro Visa/Mastercard kartalari, USDT va joyida naqd pul (THB yoki USD) qabul qilinadi, kompaniyalar uchun hisob-faktura rasmiylashtiramiz. Hisob va tasdiqnoma — oʻz tilingizda.'],
     ['Boʻron boʻlsa-chi?','Dengizga chiqish haqidagi qarorni kapitan Tailand Meteorologiya departamentining prognozi asosida qabul qiladi. Agar chiqish ob-havo sababli bekor qilinsa — bepul koʻchirish yoki oldindan toʻlovni toʻliq qaytarish. Musson mavsumida shamoldan pana nuqtalarni yoki chuchuk suvni oldindan taklif qilamiz.'],
     ['Dengizda koʻnglim ayniydi. Menga mos keladimi?','Noyabr–aprelni, yarim kunlik xususiy chiqishni va keng korpusli qayiqni tanlang. Marshrutni qisqa oʻtishlar bilan rejalashtiramiz. Eng ta’sirchan odamlar uchun — chuchuk suvli koʻllar: u yerda umuman chayqalmaydi.'],
     ['Tajriba va oʻz anjomlarim kerakmi?','Yoʻq. Kapitan va matros hammasini sozlab, koʻrsatib beradi. Pro Day va ekspeditsiyalar uchun Shimano Stella va Daiwa Saltiga darajasidagi anjomlarni beramiz. Oʻz anjomlaringizni olib kelsangiz ham boʻladi — mavsumingizda nima asqotishini aytib beramiz.'],

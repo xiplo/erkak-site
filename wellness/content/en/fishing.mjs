@@ -5,7 +5,7 @@ export default {
   chip:'Season open · Andaman Sea',
   title:'Trophy fishing in Thailand. *Legal, in plain English, fully arranged.*',
   lede:'Sailfish, marlin, GT and tuna in the Andaman Sea. Private boats, a licensed guide and an English-speaking concierge.',
-  proof:[['0','fishing trips in national parks'],['≤ 6','anglers per group'],['30%','deposit'],['24/7','concierge on call']],
+  proof:[['0','fishing trips in national parks'],['≤ 6','anglers per group'],['100%','paid up front'],['24/7','concierge on call']],
   subnav:[['Tours','tours'],['Who it’s for','who'],['Concierge','concierge'],['Map','map'],['Season','season'],['FAQ','faq']],
   pains:{ kicker:'Why fishing trips disappoint', title:'Four ways to lose a day at sea. *We’ve ruled out every one.*', items:[
     ['A tour boat with 40 people','An old launch, a crowd, a handline wrapped around a stick, and twenty minutes of fishing squeezed between snacks and snorkeling.','Private boats and small groups of up to six anglers. The time goes to fishing.'],
@@ -13,7 +13,7 @@ export default {
     ['A captain who doesn’t get what you want','Hand signals, a translation app, and a trip to “the usual spot” instead of the fish you came for.','An English-speaking concierge on call before, during and after the trip. We brief the captain in advance.'],
     ['An empty trip out of season','You’re sold sailfish in a month when there are none, or a day so windy you can’t get past the reef.','We pick the date and format by the bite calendar, the forecast and the moon phase. If your fish is out of season, we’ll tell you straight.'],
     ['Tackle that can’t handle a trophy','Tired braid, rusty hooks and a reel that gives up on the first 20 kg fish.','Shimano Stella and Daiwa Saltiga, PE 6–10 braid, fresh hooks for every Pro trip.'],
-    ['Paying a stranger up front','Cash in advance or a transfer to the captain’s personal account, with no receipt and no recourse if the trip falls through.','International cards, bank transfer or company invoice, USDT, cash (THB/USD) on site. A 30% deposit and a contract in English.'] ] },
+    ['Paying a stranger up front','Cash in advance or a transfer to the captain’s personal account, with no receipt and no recourse if the trip falls through.','International cards, bank transfer or company invoice, USDT, cash (THB/USD) on site. Full payment up front and a contract in English.'] ] },
   who:{ kicker:'Who it’s for', title:'Choose who you are — *see the trip that fits*' },
   segments:[
     { id:'family', label:'Families & beginners', title:'A first real fishing trip, without seasickness, crowds or tourist traps',
@@ -77,7 +77,7 @@ export default {
   faqTitle:'Answers *before you ask*',
   faq:[
     ['Is this legal? I’ve heard about arrests for fishing.','Yes, and it’s our core principle. Tours are run by a licensed operator, with a licensed Thai guide on board and boats holding Marine Department permits. We don’t fish in marine national parks (Similan, Surin, Phi Phi, Koh Rok, Hin Daeng) or marine sanctuaries: fishing there is prohibited by law.'],
-    ['How do I pay?','A 30% deposit secures your booking. We accept international cards, bank transfer or company invoice, USDT, and cash in THB or USD on site. The balance is paid on the day of the trip. Invoice and confirmation in English.'],
+    ['How do I pay?','Full payment up front secures your booking; tell us your date at least 3 days before the trip. We accept international cards, bank transfer or company invoice, USDT, and cash in THB or USD on site. Invoice and confirmation in English.'],
     ['What if there’s a storm?','The captain decides whether to go out based on the Thai Meteorological Department forecast. If a trip is canceled because of weather, you get free rescheduling or a full refund of your deposit. In monsoon season we suggest sheltered spots or freshwater in advance.'],
     ['I get seasick. Will this work for me?','Choose November to April, a private half-day trip and a boat with a wide hull. We’ll plan a route with short runs. For the most sensitive, there are freshwater lakes, where there is no swell at all.'],
     ['Do I need experience or my own tackle?','No. The captain and deckhand will set everything up and show you how. For Pro Day and expeditions we provide Shimano Stella and Daiwa Saltiga-grade tackle. You’re welcome to bring your own; we’ll tell you what will be useful in your season.'],

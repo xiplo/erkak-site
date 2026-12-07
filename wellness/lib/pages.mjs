@@ -58,6 +58,13 @@ export function hub(C){
   </div>
 </section>
 
+<section class="sec-t" aria-labelledby="h-phuket">
+  <div class="wrap"><a class="private-band rv" href="${C.path('fishprices')}">
+    <div><span class="badge badge-glass">${esc(C.L.prices.home.badge)}</span><h2 class="h2" id="h-phuket">${T(C, C.L.prices.home.title.replace('{min}', I.money(Math.min(...C.BOATS.boats.flatMap(b => b.trips.map(t => t[3]))), 'THB')))}</h2><p>${T(C, C.L.prices.home.lede)}</p></div>
+    <span class="btn btn-light btn-lg">${esc(C.L.prices.home.cta)}${icon('arrow')}</span>
+  </a></div>
+</section>
+
 <section class="sec-t" aria-labelledby="h-private">
   <div class="wrap"><a class="private-band rv" href="${C.path('private')}">
     <div><span class="badge badge-glass">${esc(C.L.private.badge)}</span><h2 class="h2" id="h-private">${T(C, C.L.private.home.title)}</h2><p>${T(C, C.L.private.home.lede)}</p></div>
@@ -338,7 +345,7 @@ export function fishing(C){
     <div><div class="spot" id="spot" aria-live="polite"></div>
       <div class="legend"><span class="status ok">${esc(I.t('fishing.map.allowed'))}</span><span class="status no">${esc(I.t('fishing.map.banned'))}</span></div>
       <div class="spot-list">${C.SPOTS.filter(s => s.reg === 'andaman' || s.reg === 'khaosok').map(s => `<button type="button" data-spot="${s.id}">${esc(F.spots[s.id].name)}</button>`).join('')}</div>
-      <p style="margin-block-start:18px"><a class="link" href="${C.path('fishmap')}">${esc(C.L.fishing.mapPage.link)}</a></p></div>
+      <p style="margin-block-start:18px"><a class="link" href="${C.path('fishmap')}">${esc(C.L.fishing.mapPage.link)}</a></p><p style="margin-block-start:10px"><a class="link" href="${C.path('fishprices')}">${esc(C.L.prices.link)}</a></p></div>
   </div>
 </div></section>
 
@@ -419,7 +426,7 @@ export function tour(C, t){
     <aside class="book" id="book">
       <span class="stat">${esc(I.t('tag.live'))}</span>
       ${price(C, t.price, 'THB', t.perLabel)}
-      <dl><div><dt>${esc(I.t('prog.dur'))}</dt><dd>${esc(t.durLabel)}</dd></div><div><dt>${esc(I.t('tour.group'))}</dt><dd>${esc(t.groupLabel)}</dd></div><div><dt>${esc(I.t('tour.deposit'))}</dt><dd>30%</dd></div><div><dt>${esc(I.t('tour.cancel'))}</dt><dd>${esc(I.t('tour.cancelVal'))}</dd></div></dl>
+      <dl><div><dt>${esc(I.t('prog.dur'))}</dt><dd>${esc(t.durLabel)}</dd></div><div><dt>${esc(I.t('tour.group'))}</dt><dd>${esc(t.groupLabel)}</dd></div><div><dt>${esc(I.t('tour.deposit'))}</dt><dd>${Math.round(C.SITE.payments.deposit * 100)}%</dd></div><div><dt>${esc(I.t('tour.cancel'))}</dt><dd>${esc(I.t('tour.cancelVal'))}</dd></div></dl>
       ${leadForm(C, { type:'tour', id:t.id, title:t.title, submit:I.t('tour.cta'), pay:C.SITE.payments.stripe && t.per !== 'group' })}
       <button class="btn btn-ghost btn-block" type="button" data-plan="${t.id}" aria-pressed="false">${icon('plus')}<span>${esc(I.t('plan.add'))}</span></button>
     </aside>
@@ -585,6 +592,49 @@ ${regions}
   const lds = [crumbsLd(C, cr), { '@context':'https://schema.org', '@type':'ItemList', name:M.title.replace(/\*/g, ''),
     itemListElement:C.SPOTS.filter(s => s.ok).map((s, i) => ({ '@type':'ListItem', position:i + 1, item:{ '@type':'Place', name:F.spots[s.id].name, geo:{ '@type':'GeoCoordinates', latitude:s.lat, longitude:s.lon } } })) }];
   return page(C, { key:'fishmap', title:M.metaTitle, desc:M.metaDesc, body, lds, nav:'fish', scripts:['fishing'], og:'/assets/og/fishing.jpg' });
+}
+
+// ════ Рыбалка на Пхукете: цены лодок (прайс оператора, сезон 2026–27) ════
+export function fishPrices(C){
+  const I = C.I, P = C.L.prices, B = C.BOATS, thb = n => C.I.money(n, 'THB');
+  const cr = [[C.dir.fishing.name, C.path('dir:fishing')], [P.crumb, C.path('fishprices')]];
+  const min = Math.min(...B.boats.flatMap(b => b.trips.map(t => t[3])));
+  const write = C.messengers.map(m => btn(m.label + ' · ' + m.sub, m.href, 'btn-primary', 'target="_blank" rel="noopener"')).join('');
+  const boat = b => `<article class="boat rv" id="boat-${b.id}"><header><h3>${esc(b.name)}</h3><span class="mono-cap">${esc(P.upTo.replace('{n}', I.num(b.guests)))}</span></header>
+    <p class="small">${esc([P.kinds[b.kind], b.size].filter(Boolean).join(' · '))}</p>
+    <table class="ptable"><tbody>${b.trips.map(([r, d, time, pr]) => `<tr><th scope="row">${esc(P.routes[r])} · ${esc(P[d])}<small>${esc(time)}</small></th><td>${thb(pr)}</td></tr>`).join('')}</tbody></table></article>`;
+  const S = B.shared;
+  const body = `
+<section class="phero"><div class="wrap">
+  ${crumbs(C, cr)}<h1 class="h1">${T(C, P.title)}</h1><p class="lede">${T(C, P.lede.replace('{min}', thb(min)).replace('{extra}', thb(B.extraGuest)))}</p>
+  <div class="btns">${write}</div>
+</div></section>
+<section class="sec soft" id="terms"><div class="wrap split">
+  <div class="rv"><h2 class="h2">${T(C, P.termsTitle)}</h2></div>
+  <div class="rv">${ticks(C, P.terms)}</div>
+</div></section>
+<section class="sec" id="boats"><div class="wrap">
+  <header class="sh rv"><h2 class="h2">${T(C, P.boatsTitle)}</h2><p class="lede">${T(C, P.perBoat.replace('{extra}', thb(B.extraGuest)))}</p></header>
+  <div class="boats">${B.boats.map(boat).join('')}
+  <article class="boat boat-shared rv" id="shared"><header><h3>${esc(P.sharedTitle)}</h3><span class="mono-cap">${esc(P.perPerson)}</span></header>
+    <p class="small">${esc(P.sharedSub.replace('{n}', I.num(S.guests)))}</p>
+    <table class="ptable"><tbody><tr><th scope="row">${esc(P.angler)}<small>${esc(P.routes[S.route])} · ${esc(S.time)}</small></th><td>${thb(S.angler)}</td></tr><tr><th scope="row">${esc(P.guest)}</th><td>${thb(S.guest)}</td></tr></tbody></table></article>
+  </div>
+</div></section>
+<section class="sec soft" id="includes"><div class="wrap split">
+  <div class="rv"><h2 class="h2">${T(C, P.incTitle)}</h2></div>
+  <div class="rv">${ticks(C, P.inc)}<p class="small" style="margin-block-start:16px">${T(C, P.note)}</p></div>
+</div></section>
+<section class="sec" id="extras"><div class="wrap split">
+  <div class="rv"><h2 class="h2">${T(C, P.extrasTitle)}</h2></div>
+  <div class="rv"><table class="ptable"><tbody>${B.extras.map(([k, v]) => `<tr><th scope="row">${esc(P.extras[k])}</th><td>${Array.isArray(v) ? thb(v[0]) + '–' + thb(v[1]) : thb(v)}</td></tr>`).join('')}</tbody></table>
+  <p class="small" style="margin-block-start:16px">${T(C, P.notInc)}</p>
+  <div class="btns" style="margin-block-start:24px">${write}</div></div>
+</div></section>`;
+  const offers = B.boats.flatMap(b => b.trips.map(([r, d, , pr]) => ({ '@type':'Offer', name:`${b.name} · ${P.routes[r]} · ${P[d]}`, price:pr, priceCurrency:'THB' })));
+  const lds = [crumbsLd(C, cr), { '@context':'https://schema.org', '@type':'Service', name:P.title.replace(/\*/g, ''), serviceType:'Fishing charter', provider:ORG(C),
+    areaServed:{ '@type':'Place', name:'Phuket, Thailand' }, offers:{ '@type':'AggregateOffer', priceCurrency:'THB', lowPrice:Math.min(S.guest, min), highPrice:Math.max(...offers.map(o => o.price)), offerCount:offers.length + 2, offers } }];
+  return page(C, { key:'fishprices', title:P.metaTitle.replace('{min}', thb(min)), desc:P.metaDesc.replace('{min}', thb(min)), body, lds, nav:'fish', og:'/assets/og/fishing.jpg' });
 }
 
 

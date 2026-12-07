@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, GOALS, DIRECTIONS, DESTINATIONS, PROGRAMS, TOURS, SPOTS, FISH_REGIONS, SEASON, SEA_STATE, GUIDES, COMBOS, PRIVATE } from './content/core.mjs';
+import { SITE, GOALS, DIRECTIONS, DESTINATIONS, PROGRAMS, TOURS, SPOTS, FISH_REGIONS, SEASON, SEA_STATE, GUIDES, COMBOS, PRIVATE, BOATS } from './content/core.mjs';
 import { makeI18n } from './lib/i18n.mjs';
 import { sprite, setSprite } from './lib/art.mjs';
 import { esc, hash } from './lib/util.mjs';
@@ -43,6 +43,7 @@ export function route(code, key){
     case 'prog': { const p = PROGS[id]; return b + DIRS[p.dir].slug + '/' + p.slug + '/'; }
     case 'tour': return b + 'fishing/' + id + '/';
     case 'fishmap': return b + 'fishing/map/';
+    case 'fishprices': return b + 'fishing/prices/';
     case 'dests': return b + 'destinations/';
     case 'dest': return b + 'destinations/' + DESTS[id].slug + '/';
     case 'guides': return b + 'guides/';
@@ -84,8 +85,8 @@ if (fs.existsSync(IMG)) for (const f of fs.readdirSync(IMG, { recursive:true }))
 }
 
 // ── Контекст языка ──────────────────────────────────────────────────
-// Номер для подписи: +998 99 050 50 70 (Узбекистан), остальные — +код и группы по 3
-const phoneFmt = n => { const d = String(n).replace(/\D/g, ''); return d.startsWith('998') && d.length === 12 ? `+998 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}` : '+' + d.replace(/(\d{3})(?=\d)/g, '$1 '); };
+// Номер для подписи: +90 538 096 88 33 (Турция), +998 99 050 50 70 (Узбекистан), остальные — +код и группы по 3
+const phoneFmt = n => { const d = String(n).replace(/\D/g, ''); return d.startsWith('998') && d.length === 12 ? `+998 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}` : d.startsWith('90') && d.length === 12 ? `+90 ${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}` : '+' + d.replace(/(\d{3})(?=\d)/g, '$1 '); };
 // Telegram: имя бота (без @) или номер с +. Боту ссылка передаёт язык страницы (?start=ru): он поздоровается на нём,
 // а сотрудники в группе заявок увидят, с какой языковой версии пришёл человек.
 function messengers(L, code){
@@ -100,7 +101,7 @@ function messengers(L, code){
 
 function makeContext(code){
   const L = CONTENT[code], I = makeI18n(L, SITE);
-  const C = { code, L, I, SITE, langs:LANGMETA, cur:L.meta.currency, goals:GOALS, combos:COMBOS, SEASON, SEA_STATE, SPOTS, FISH_REGIONS, PRIVATE };
+  const C = { code, L, I, SITE, langs:LANGMETA, cur:L.meta.currency, goals:GOALS, combos:COMBOS, SEASON, SEA_STATE, SPOTS, FISH_REGIONS, PRIVATE, BOATS };
   C.path = key => route(code, key);
   C.pathIn = (c, key) => route(c, key);
   C.asset = name => name === 'data' ? ASSETS['data:' + code] : ASSETS[name];
@@ -173,6 +174,7 @@ for (const code of LANGS) {
   add('hub', Pages.hub(C));
   add('dir:fishing', Pages.fishing(C));
   add('fishmap', Pages.fishMap(C));
+  add('fishprices', Pages.fishPrices(C));
   for (const t of C.tours) add('tour:' + t.id, Pages.tour(C, t));
   for (const d of C.dirs) if (d.id !== 'fishing') add('dir:' + d.id, Pages.direction(C, d));
   for (const p of C.items) if (p.type === 'p') add('prog:' + p.id, Pages.program(C, p));
