@@ -246,16 +246,27 @@ export const SEASON = [
 export const SEA_STATE = [3,3,3,3,1,1,1,1,1,2,3,3];
 
 // ── Гайды (тексты — в языковых файлах) ──────────────────────────────
+// sources — официальные страницы, по которым читатель может перепроверить правила и цены: [название, адрес].
+// Добавлять только страницы, которые открываются и относятся к теме гайда.
 export const GUIDES = [
-  { id:'muay-thai-phuket',  slug:'muay-thai-camps-phuket',            dir:'muaythai',  art:'glove',         tone:'oxblood', updated:'2026-09-28', related:['mt-phuket-week','mt-month','mt-private','mt-fight'] },
-  { id:'checkup-bangkok',   slug:'bangkok-health-checkup-cost',       dir:'longevity', art:'pulse',         tone:'plum',    updated:'2026-09-28', related:['checkup-bkk','mens-health','heart-check','longevity-week'] },
-  { id:'fishing-legal',     slug:'phuket-fishing-legal-spots-seasons',dir:'fishing',   art:'fish-sailfish', tone:'navy',    updated:'2026-09-28', related:['pro-gt','bigame-day','first-strike','family-half'] },
-  { id:'thailand-visa',     slug:'thailand-visa-2026-dtv-muay-thai',  dir:null,        art:'compass',       tone:'bronze',  updated:'2026-09-28', related:['mt-month','mt-fight','weight-reset'] },
-  { id:'thailand-by-month', slug:'thailand-for-men-by-month',         dir:null,        art:'globe',         tone:'espresso',updated:'2026-09-28', related:['bigame-day','golf-phuket','detox-samui','padi-ow'] },
-  { id:'fat-loss-camp',     slug:'fat-loss-camp-thailand-men',        dir:'camps',     art:'kettle',        tone:'slate',   updated:'2026-09-28', related:['fatloss-camp','weight-reset','hyrox-camp','mt-month'] },
-  { id:'mens-retreats',     slug:'mens-retreats-detox-sober-burnout', dir:'detox',     art:'leaf',          tone:'forest',  updated:'2026-09-28', related:['burnout','sober-retreat','detox-samui','mens-retreat'] },
-  { id:'hair-istanbul',     slug:'hair-transplant-istanbul-cost',     dir:'aesthetics',art:'spark',         tone:'sand',    updated:'2026-09-28', related:['hair','dental','lasik'] },
-  { id:'peaks',             slug:'elbrus-kilimanjaro-everest-base-camp',dir:'adventure',art:'mountain',     tone:'bronze',  updated:'2026-09-28', related:['elbrus','kilimanjaro','ebc'] }
+  { id:'muay-thai-phuket',  slug:'muay-thai-camps-phuket',            dir:'muaythai',  art:'glove',         tone:'oxblood', updated:'2026-09-28', related:['mt-phuket-week','mt-month','mt-private','mt-fight'],
+    sources:[['Thailand e-Visa — Ministry of Foreign Affairs', 'https://www.thaievisa.go.th/'], ['Thailand Digital Arrival Card (TDAC) — Immigration Bureau', 'https://tdac.immigration.go.th/']] },
+  { id:'checkup-bangkok',   slug:'bangkok-health-checkup-cost',       dir:'longevity', art:'pulse',         tone:'plum',    updated:'2026-09-28', related:['checkup-bkk','mens-health','heart-check','longevity-week'],
+    sources:[['Bumrungrad International Hospital — packages', 'https://www.bumrungrad.com/en/packages'], ['Bangkok Hospital — packages', 'https://www.bangkokhospital.com/en/package'], ['Samitivej Hospitals — packages', 'https://www.samitivejhospitals.com/package']] },
+  { id:'fishing-legal',     slug:'phuket-fishing-legal-spots-seasons',dir:'fishing',   art:'fish-sailfish', tone:'navy',    updated:'2026-09-28', related:['pro-gt','bigame-day','first-strike','family-half'],
+    sources:[['Department of National Parks, Wildlife and Plant Conservation (Thailand)', 'https://www.dnp.go.th/'], ['Thai Meteorological Department', 'https://www.tmd.go.th/en']] },
+  { id:'thailand-visa',     slug:'thailand-visa-2026-dtv-muay-thai',  dir:null,        art:'compass',       tone:'bronze',  updated:'2026-09-28', related:['mt-month','mt-fight','weight-reset'],
+    sources:[['Thailand e-Visa — Ministry of Foreign Affairs', 'https://www.thaievisa.go.th/'], ['Thailand Digital Arrival Card (TDAC) — Immigration Bureau', 'https://tdac.immigration.go.th/'], ['Department of Consular Affairs — Ministry of Foreign Affairs of Thailand', 'https://consular.mfa.go.th/']] },
+  { id:'thailand-by-month', slug:'thailand-for-men-by-month',         dir:null,        art:'globe',         tone:'espresso',updated:'2026-09-28', related:['bigame-day','golf-phuket','detox-samui','padi-ow'],
+    sources:[['Thai Meteorological Department', 'https://www.tmd.go.th/en']] },
+  { id:'fat-loss-camp',     slug:'fat-loss-camp-thailand-men',        dir:'camps',     art:'kettle',        tone:'slate',   updated:'2026-09-28', related:['fatloss-camp','weight-reset','hyrox-camp','mt-month'],
+    sources:[['WHO — Obesity and overweight', 'https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight'], ['WHO — Physical activity', 'https://www.who.int/news-room/fact-sheets/detail/physical-activity'], ['NHS — Managing your weight', 'https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/']] },
+  { id:'mens-retreats',     slug:'mens-retreats-detox-sober-burnout', dir:'detox',     art:'leaf',          tone:'forest',  updated:'2026-09-28', related:['burnout','sober-retreat','detox-samui','mens-retreat'],
+    sources:[['WHO — Burn-out, an occupational phenomenon (ICD-11)', 'https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases'], ['WHO — Alcohol', 'https://www.who.int/news-room/fact-sheets/detail/alcohol'], ['NHS — Alcohol-use disorder', 'https://www.nhs.uk/conditions/alcohol-use-disorder/']] },
+  { id:'hair-istanbul',     slug:'hair-transplant-istanbul-cost',     dir:'aesthetics',art:'spark',         tone:'sand',    updated:'2026-09-28', related:['hair','dental','lasik'],
+    sources:[['International Society of Hair Restoration Surgery (ISHRS)', 'https://ishrs.org/'], ['ISHRS — Fight the FIGHT: black-market clinics', 'https://fightthefight.ishrs.org/'], ['HealthTürkiye — Ministry of Health of Türkiye', 'https://www.healthturkiye.gov.tr/']] },
+  { id:'peaks',             slug:'elbrus-kilimanjaro-everest-base-camp',dir:'adventure',art:'mountain',     tone:'bronze',  updated:'2026-09-28', related:['elbrus','kilimanjaro','ebc'],
+    sources:[['NHS — Altitude sickness', 'https://www.nhs.uk/conditions/altitude-sickness/'], ['Himalayan Rescue Association Nepal', 'https://www.himalayanrescue.org/'], ['Nepal Tourism Board', 'https://ntb.gov.np/'], ['Tanzania National Parks (TANAPA)', 'https://www.tanzaniaparks.go.tz/']] }
 ];
 
 // ── Готовые маршруты на главной ─────────────────────────────────────

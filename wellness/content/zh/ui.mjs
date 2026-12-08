@@ -38,7 +38,7 @@ export const ui = {
   dir:{ open:'查看', kickerLive:'方向 · 开放预订', kickerSoon:'方向 · 预约登记', programs:'项目数', from:'起价', where:'地点', status:'状态', see:'查看 {n} 个项目',
     listKicker:'项目', listTitle:'选择*适合您的形式*', inclKicker:'ERKAK 标准', inclTitle:'*始终包含*的服务', inclLede:'具体内容以按您的日期出具的方案为准。不含机票，我们可以协助挑选航班。',
     placesKicker:'目的地', placesTitle:'*项目*在哪里进行', guidesTitle:'*出发前*必读', othersKicker:'ERKAK 生态', othersTitle:'其他*方向*' },
-  guides:{ kicker:'指南', by:'ERKAK 编辑部', updated:'更新于', toc:'目录', disclaimer:'价格和规定依据更新日期时的公开资料整理，可能发生变化。本文不构成医疗或法律建议。', relKicker:'相关项目', relTitle:'准备好*出发*了吗？' },
+  guides:{ sources:'官方信息来源', kicker:'指南', by:'ERKAK 编辑部', updated:'更新于', toc:'目录', disclaimer:'价格和规定依据更新日期时的公开资料整理，可能发生变化。本文不构成医疗或法律建议。', relKicker:'相关项目', relTitle:'准备好*出发*了吗？' },
   form:{ name:'称呼', namePh:'怎么称呼您', date:'出行日期', datePh:'例如：2027 年 1 月', guests:'人数', guestsPh:'几位出行', contact:'WhatsApp、Telegram 或电话', contactPh:'@username 或 +86…', send:'提交需求',
     consent:'点击按钮即表示您同意[隐私政策]({privacy})。我们不会发送垃圾信息。' },
   foot:{ title:'告诉我们目标，*其余由我们安排*', about:'“Erkak”在乌兹别克语中意为“男人”。ERKAK 是全球男士健康生态，涵盖运动、健康管理、身心恢复与探险。项目由严选合作伙伴执行，从提交需求到您回到家中，我们全程陪伴。',

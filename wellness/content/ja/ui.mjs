@@ -38,7 +38,7 @@ export const ui = {
   dir:{ open:'開く', kickerLive:'分野 · 予約受付中', kickerSoon:'分野 · 先行登録', programs:'プログラム数', from:'最低料金', where:'場所', status:'ステータス', see:'{np}を見る',
     listKicker:'プログラム', listTitle:'*スタイル*を選ぶ', inclKicker:'ERKAK スタンダード', inclTitle:'*常に*含まれるもの', inclLede:'正確な内容は、ご希望の日程に合わせたご提案で確定します。航空券は含まれませんが、便選びもお手伝いします。',
     placesKicker:'エリア', placesTitle:'*プログラム*の開催地', guidesTitle:'*出発前に*読む', othersKicker:'エコシステム', othersTitle:'ほかの*分野*' },
-  guides:{ kicker:'ガイド', by:'ERKAK 編集部', updated:'更新日', toc:'目次', disclaimer:'料金や規則は更新日時点の公開情報にもとづいており、変更される場合があります。医療上・法律上の助言ではありません。', relKicker:'関連プログラム', relTitle:'*出発*の準備はできましたか' },
+  guides:{ sources:'公式情報で確認する', kicker:'ガイド', by:'ERKAK 編集部', updated:'更新日', toc:'目次', disclaimer:'料金や規則は更新日時点の公開情報にもとづいており、変更される場合があります。医療上・法律上の助言ではありません。', relKicker:'関連プログラム', relTitle:'*出発*の準備はできましたか' },
   form:{ name:'お名前', namePh:'お呼びする名前', date:'日程', datePh:'例：2027 年 1 月', guests:'人数', guestsPh:'何名さまですか', contact:'WhatsApp、Telegram または電話番号', contactPh:'@username または +81…', send:'リクエストを送信',
     consent:'ボタンを押すと、[プライバシーポリシー]({privacy})に同意したものとみなされます。迷惑メールは送りません。' },
   foot:{ title:'目的を教えてください。あとは私たちが*手配*します', about:'「Erkak」はウズベク語で「男」を意味します。スポーツ、健康、リカバリー、冒険を扱う、世界規模のメンズウェルネス・エコシステムです。プログラムは厳選したパートナーが実施し、最初のご相談からご帰宅まで私たちがサポートします。',

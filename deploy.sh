@@ -8,8 +8,13 @@
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 DOMAIN="${DOMAIN:-erkak.com}"
-MODE="${1:-pages}"
+MODE="${1:-}"
 cd "$DIR"
+# В этой ветке живёт сайт erkak.com (wellness/). Режимы pages, vps и teaser остались от магазина: они затирают
+# /var/www/erkak.com или переводят домен на GitHub Pages. Поэтому — только с FORCE=1, и режима по умолчанию нет.
+case "$MODE" in pages|vps|teaser)
+  [ -n "${FORCE:-}" ] || { echo "Режим «$MODE» сотрёт сайт erkak.com. Для сайта: ./deploy.sh wellness-check, затем ./deploy.sh wellness. Если нужен именно он — FORCE=1."; exit 1; } ;;
+esac
 ASSET_VERSION="$(date +%Y%m%d%H%M)"
 # Сброс кэша ассетов магазина — только для выкладки магазина
 case "$MODE" in pages|vps)

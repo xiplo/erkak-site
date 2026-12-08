@@ -514,11 +514,12 @@ export function guide(C, g){
   <nav class="toc" aria-label="${esc(I.t('guides.toc'))}"><p>${esc(I.t('guides.toc'))}</p>${h2s.map(h => `<a href="#${idOf(h)}">${T(C, h)}</a>`).join('')}</nav>
   <article class="prose">${G.blocks.map(b => block(C, b)).join('')}
     ${G.faq && G.faq.length ? `<h2 id="faq">${esc(I.t('prog.faq'))}</h2>${faq(C, G.faq)}` : ''}
+    ${g.sources && g.sources.length ? `<h2 id="sources">${esc(I.t('guides.sources'))}</h2><ul>${g.sources.map(([n, u]) => `<li><span><a href="${esc(u)}" target="_blank" rel="noopener" lang="en">${esc(n)}</a></span></li>`).join('')}</ul>` : ''}
     <p class="small" style="margin-block-start:40px">${T(C, I.t('guides.disclaimer'))}</p>
   </article>
 </div></section>
 ${rel.length ? `<section class="sec stone"><div class="wrap">${sh(C, 1, I.t('guides.relKicker'), T(C, I.t('guides.relTitle')), '')}<div class="grid">${rel.map(p => card(C, p)).join('')}</div></div></section>` : ''}`;
-  const lds = [crumbsLd(C, cr), { '@context':'https://schema.org', '@type':'Article', headline:G.title.replace(/\*/g, ''), description:G.desc.replace(/\*/g, ''), inLanguage:C.L.meta.htmlLang, datePublished:g.updated, dateModified:g.updated, author:{ '@type':'Organization', name:'ERKAK', url:C.SITE.origin + '/' }, publisher:ORG(C), mainEntityOfPage:C.SITE.origin + C.path('guide:' + g.id), image:C.SITE.origin + `/assets/og/${g.dir || 'erkak'}.jpg` }];
+  const lds = [crumbsLd(C, cr), { '@context':'https://schema.org', '@type':'Article', headline:G.title.replace(/\*/g, ''), description:G.desc.replace(/\*/g, ''), inLanguage:C.L.meta.htmlLang, datePublished:g.updated, dateModified:g.updated, author:{ '@type':'Organization', name:'ERKAK', url:C.SITE.origin + '/' }, publisher:ORG(C), mainEntityOfPage:C.SITE.origin + C.path('guide:' + g.id), image:C.SITE.origin + `/assets/og/${g.dir || 'erkak'}.jpg`, ...(g.sources && g.sources.length ? { citation:g.sources.map(([name, url]) => ({ '@type':'WebPage', name, url })) } : {}) }];
   if (G.faq && G.faq.length) lds.push(faqLd(G.faq));
   return page(C, { key:'guide:' + g.id, title:G.metaTitle || `${G.title.replace(/\*/g, '')} | ERKAK`, desc:G.desc.replace(/\*/g, ''), body, lds, og:`/assets/og/${g.dir || 'erkak'}.jpg` });
 }
