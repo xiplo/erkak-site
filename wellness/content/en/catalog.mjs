@@ -469,58 +469,320 @@ export const destinations = {
   phuket:{ name:'Phuket', title:'Phuket for men: fishing, Muay Thai, golf and the ocean',
     intro:'Phuket is ERKAK’s main base and the best island in Thailand for an active men’s getaway. Trophy fishing off the Racha islands, Muay Thai camps on Soi Ta-iad, five golf courses, diving, yachts and recovery, all within an hour’s drive.',
     season:'November–April is the dry season, with calm seas and peak prices in December–February. May–October is the monsoon: offshore trips are often canceled, but camps and golf courses cost less.',
-    access:'Direct flights from Europe, the Gulf and Asia; connections via Dubai, Doha, Istanbul and Bangkok. Citizens of the EU, UK, US and GCC countries enter visa-free for 30 days; for other passports, we check the rules and help with a visa.' },
+    access:'Direct flights from Europe, the Gulf and Asia; connections via Dubai, Doha, Istanbul and Bangkok. Citizens of the EU, UK, US and GCC countries enter visa-free for 30 days; for other passports, we check the rules and help with a visa.',
+    why:'Phuket is a place where one trip can combine training, the sea and recovery without long transfers. Muay Thai, BJJ and MMA camps are concentrated in Chalong and on Soi Ta-iad, while golf courses and quiet hotels are in Laguna and Bang Tao. Fishing boats leave from Chalong, and yachts from the marinas on the island’s east coast. The island has international hospitals, recovery studios with saunas and ice baths, and chefs who cook to your nutrition plan. It works for a solo trip as well as for a group of friends, a father and son or a team: programs can be combined into a single itinerary.',
+    months:[
+      '**November–December**: the sea calms down and the trophy fishing and yachting season begins. The King’s Cup Regatta is held in the first week of December, and hotels for the holiday season are booked well in advance.',
+      '**January–March**: the most settled weather of the year, dry, with calm seas and good underwater visibility. The best months for golf and outdoor training.',
+      '**April**: the hottest month, up to 35 °C, so training happens early in the morning and in the evening. April 13–15 is Songkran, the Thai New Year.',
+      '**May–October**: swell on the west coast beaches and surf season at Kata and Nai Harn. Swimming isn’t safe everywhere, so watch for red flags.'
+    ],
+    route:[
+      '**Transfer**: from Phuket Airport (HKT), it’s about 20 minutes to Bang Tao and Laguna and 40 to Patong; Chalong, Soi Ta-iad and Rawai are 45–60 minutes away.',
+      '**Getting around**: taxis and ride-hailing apps. To rent a motorbike, you need a category A motorcycle license; without one, your insurance is usually not valid.',
+      '**Documents**: fill in the TDAC digital arrival card online within the three days before you arrive.'
+    ],
+    days:'For a first visit, plan 7–10 days: training in the morning, the sea or golf in the afternoon, recovery in the evening. For a Muay Thai or fat-loss camp, allow 2–4 weeks, since the first days go to getting used to the heat and the workload. Sea fishing and a day on a yacht are easy to add to any program.',
+    faq:[
+      ['Do I need a visa for Phuket?', 'Not if you hold an EU, UK, US or GCC passport. Since September 15, 2026, Thailand has allowed citizens of 60 countries, including these, to stay 30 days without a visa. For other passports, we check the rules for yours. For camps longer than a month, a tourist visa or the DTV is the better option; details are in our [visa guide](../../guides/thailand-visa-2026-dtv-muay-thai/).'],
+      ['When is the best time to go fishing?', 'From November to April, when the Andaman Sea is calm: this is the season for sailfish, marlin and tuna. During the monsoon, boats head out to the Racha islands in weather windows. The month-by-month calendar is in our [fishing section](../../fishing/#season).'],
+      ['Where should I stay if I’m coming to train?', 'Close to your camp: Chalong and Soi Ta-iad for Muay Thai and MMA, Laguna and Bang Tao for golf, triathlon and a quiet stay. Crossing the island takes about an hour, which is impractical to do every day.']
+    ] },
   bangkok:{ name:'Bangkok', title:'Bangkok for men: check-ups, Muay Thai and freshwater giants',
     intro:'Bangkok is one of the world’s medical travel hubs and the capital of Muay Thai. This is where you can do an executive check-up in a day, get dental work or laser eye surgery, train in legendary gyms and catch Mekong giant catfish an hour from the city.',
     season:'The best time is November–February. March to May is very hot and June to October is rainy, but medical programs and freshwater fishing run year-round.',
-    access:'Suvarnabhumi Airport is a major hub with direct flights from Europe, the Gulf and across Asia. Hospitals are 40–60 minutes away.' },
+    access:'Suvarnabhumi Airport is a major hub with direct flights from Europe, the Gulf and across Asia. Hospitals are 40–60 minutes away.',
+    why:'Bangkok suits men who come with a clear goal and limited time. Large private hospitals with international JCI accreditation see foreign patients every day: a check-up runs by appointment, with a coordinator, an interpreter and a report in English. Dental implants and laser vision correction are done here too. In the evening, you can train in gyms that prepare fighters for the Rajadamnern and Lumpinee stadiums or watch a fight from ringside, and an hour from the city you can fish for Mekong giant catfish in freshwater ponds.',
+    months:[
+      '**November–February**: dry and not as hot, around 30 °C during the day. The best time for walking, training and evenings at the stadiums.',
+      '**March–May**: the hottest months, with temperatures reaching 35 °C and higher. April 13–15 is Songkran, when many hospital departments run reduced hours.',
+      '**June–October**: the rainy season, with frequent but short downpours; streets sometimes flood in September and October. Medical programs and freshwater fishing run as usual.'
+    ],
+    route:[
+      '**Airports**: Suvarnabhumi (BKK) handles most international flights, and Don Mueang (DMK) serves low-cost carriers.',
+      '**To the city center**: 40–60 minutes by taxi; the Airport Rail Link express train runs from Suvarnabhumi into the city in about 30 minutes.',
+      '**Getting around**: at rush hour, the elevated BTS Skytrain and the underground MRT are faster than a car. Leave for the hospital with time to spare, since fasting lab tests are done in the morning.'
+    ],
+    days:'A check-up takes one or two days, but it’s better to plan three or four: the final consultation with the doctor is scheduled once all the results are ready. Dental work and vision correction need a week, with a follow-up exam before you fly home. Five to seven days is enough to combine a check-up, training and an evening at the stadium.',
+    faq:[
+      ['How long does a check-up take?', 'The exam itself takes anywhere from a few hours to a full day, depending on the package. Lab tests are done in the morning on an empty stomach, most results are ready the same day, and the doctor’s consultation is scheduled for the same day or the next. More in our [guide to check-ups in Bangkok](../../guides/bangkok-health-checkup-cost/).'],
+      ['Do I need a visa for Bangkok?', 'Not if you hold an EU, UK, US or GCC passport: you get 30 days visa-free. For other passports, we check the rules for yours. Before arrival, all foreign visitors fill in the TDAC digital arrival card online.'],
+      ['Where can I watch a Muay Thai fight?', 'At Rajadamnern and Lumpinee stadiums, which hold fights several evenings a week. Ringside seats are best booked in advance, especially for weekends.'],
+      ['Can I combine Bangkok with time by the sea?', 'Yes: the flight to Phuket or Koh Samui takes just over an hour. A common itinerary is a check-up in the first few days, then a week on an island.']
+    ] },
   samui:{ name:'Koh Samui and Koh Tao', title:'Koh Samui: detox, villa Muay Thai and freediving on Koh Tao',
     intro:'Koh Samui is an island of classic wellness retreats, villas overlooking the Gulf of Thailand and an unhurried pace. Nearby is Koh Tao, one of Asia’s freediving and diving centers.',
     season:'January–September is the best time. October–December is the rainy season in the Gulf of Thailand.',
-    access:'Samui Airport has flights from Bangkok and Singapore; Koh Tao is a 1.5–2-hour ferry ride away.' },
+    access:'Samui Airport has flights from Bangkok and Singapore; Koh Tao is a 1.5–2-hour ferry ride away.',
+    why:'People choose Koh Samui for its unhurried pace: it’s quieter than Phuket, with more secluded villas that have private pools and views over the Gulf of Thailand. The island suits a detox retreat, private Muay Thai sessions at your villa and recovery after an intense year, without a camp atmosphere or crowds. A couple of hours away by ferry is Koh Tao, one of the world’s largest centers for learning to dive and freedive: warm water, sheltered bays and dozens of schools with instructors.',
+    months:[
+      '**January–April**: dry and sunny with a calm sea; January can be windy.',
+      '**May–September**: the Gulf stays dry while the monsoon hits the Andaman Sea. It’s hot, visibility around Koh Tao is good, and this is the best time for freediving.',
+      '**October–December**: the northeast monsoon brings rain and swell, and ferries are sometimes canceled in storms. November is the wettest month.'
+    ],
+    route:[
+      '**Samui Airport (USM)**: flights from Bangkok (about an hour), Phuket and Singapore; Chaweng and Bophut are 10–20 minutes away.',
+      '**The budget option**: fly to Surat Thani (URT), then take a bus and a ferry, about 3–4 hours of travel in all.',
+      '**To Koh Tao**: the high-speed ferry from Koh Samui via Koh Phangan takes 1.5–2 hours.'
+    ],
+    days:'The detox retreat and the Muay Thai villa week are built around 7 days, and a shorter stay isn’t worth it: the first days go to settling into the routine. A beginner freediving course takes a few days. If you combine Koh Samui and Koh Tao, plan 10–12 days plus a spare day for the crossing, since ferries are delayed in bad weather.',
+    faq:[
+      ['When is the rainy season on Koh Samui?', 'From October to December, peaking in November. In summer, when Phuket has its monsoon, Koh Samui is usually dry and sunny, which makes the island a good choice for trips from May to September.'],
+      ['How do I get to Koh Tao?', 'By ferry from Koh Samui or Koh Phangan: the speedboat takes 1.5–2 hours. Crossings can be canceled in bad weather, so it’s best not to book your flight home for the day of the crossing.'],
+      ['Do I need experience for freediving?', 'No: the course starts with theory and the pool, then moves on to sea dives with an instructor. You need to be confident in the water, and you fill in a medical questionnaire before the course. The golden rule is never to dive without a buddy.'],
+      ['Koh Samui or Phuket?', 'Phuket is about choice: camps, fishing, golf, yachts. Koh Samui is about quiet, a villa and a retreat. The islands are easy to combine: a direct flight between them takes about an hour.']
+    ] },
   'chiang-mai':{ name:'Chiang Mai', title:'Chiang Mai: mountains, calm, massage and motorbike trips',
     intro:'Northern Thailand means cool mountain air, meditation centers, old-school massage, mountain trails for running and the legendary Mae Hong Son motorbike loop.',
     season:'November–January is cool and clear. From February to April the north is smoky from field burning, and we don’t recommend those months. June–October is rainy.',
-    access:'Direct flights from Bangkok (about an hour) and other Asian hubs.' },
+    access:'Direct flights from Bangkok (about an hour) and other Asian hubs.',
+    why:'Chiang Mai is the opposite of the beach islands: mountains, cool mornings in the dry season and more than 300 temples in and around the old city. People come here to slow down: meditation retreats at monasteries, Thai massage at schools with a long tradition, a week without a phone or the news. For those who need to move, there are the trails of Doi Suthep-Pui National Park; Doi Inthanon, Thailand’s highest mountain (2,565 m); and the Mae Hong Son motorbike loop over mountain passes and through hill villages.',
+    months:[
+      '**November–January**: the best season. It’s dry, around 28 °C during the day and cool at night in the mountains. The Yi Peng lantern festival takes place in November, and hotel prices rise on those dates.',
+      '**February–April**: the “smoky season.” Because of field burning, the air quality can be poor, and it’s worst in March. We don’t plan retreats or mountain routes for this period.',
+      '**May–October**: rain, green mountains and few tourists. Mountain roads are slippery after downpours, so motorbike routes are better moved to the dry season.'
+    ],
+    route:[
+      '**Chiang Mai Airport (CNX)**: 15–20 minutes from the old city; the flight from Bangkok takes about an hour.',
+      '**Overland from Bangkok**: the night train takes 11–13 hours, the bus about 10.',
+      '**Into the mountains**: Doi Inthanon is about two hours by car, and Pai about three along winding mountain roads.'
+    ],
+    days:'The silent retreat lasts 10 days and the monastery week 7; add a day for travel and a day to get back into your normal rhythm. The Mae Hong Son Loop is about 600 km, so allow an unhurried week for it. The massage and stretching course takes 5 days and combines well with trail running or a retreat.',
+    faq:[
+      ['When is the smoky season in Chiang Mai?', 'Usually from February to April, at its worst in March. In these months the air quality is often below safe levels, so we plan retreats and mountain routes for November–January.'],
+      ['Do I need meditation experience for a silent retreat?', 'No, but you need to be ready to keep to the routine: waking before dawn, silence and no phone for the whole course. Be honest with yourself about whether you are ready for ten days of silence.'],
+      ['What license do I need for a motorbike tour?', 'A category A motorcycle license and an International Driving Permit endorsed for “A”; without them, the police issue fines and insurance won’t cover an accident.'],
+      ['Is Chiang Mai cold in winter?', 'Days are warm, around 28 °C, but in December and January nights in the city can drop to about 15 °C, and it’s colder still in the mountains. Bring a warm sweater and a windbreaker for sunrise on Doi Inthanon.']
+    ] },
   krabi:{ name:'Krabi and Khao Lak', title:'Krabi and Khao Lak: cliffs, the Similans, jungle and islands',
     intro:'The limestone cliffs of Railay, Similan liveaboards from Khao Lak, Cheow Lan Lake in the Khao Sok jungle and quiet islands for families: the best of nature on the Andaman coast.',
     season:'November–April. Similan Islands National Park is open roughly from October 15 to May 15.',
-    access:'Krabi and Phuket airports; Khao Lak is about an hour from Phuket airport.' },
+    access:'Krabi and Phuket airports; Khao Lak is about an hour from Phuket airport.',
+    why:'This corner of the Andaman coast is chosen for its nature, not its nightlife. The limestone cliffs of Railay are one of the best climbing areas in Asia, with routes for first-timers and experienced climbers alike. Liveaboard dive safaris to the Similan Islands leave from Khao Lak, and on Cheow Lan Lake in the Khao Sok jungle there are floating raft houses, a place for a digital detox with almost no signal. Quiet beaches, kayaking through mangrove channels and islands by private boat make it a good fit for a trip with children.',
+    months:[
+      '**November–April**: the dry season, with calm seas and the best conditions for climbing, island trips and diving.',
+      '**February–April**: manta rays and whale sharks are seen more often at the Similans; March and April are hot, so climbers head out to the rock early in the morning.',
+      '**May–October**: the monsoon. There is swell, some boat tours don’t run and the Similans are closed. Khao Sok is especially green in the rains and welcomes guests year-round.',
+      '**August–September**: Maya Bay on Phi Phi closes every year to let nature recover.'
+    ],
+    route:[
+      '**Airports**: Krabi (KBV) for Ao Nang and Railay; Phuket (HKT) for Khao Lak, about an hour’s drive away.',
+      '**Railay**: there is no road, so you arrive by longtail boat from Ao Nang in 10–15 minutes.',
+      '**Khao Sok and the Similans**: the pier on Cheow Lan Lake is 2.5–3 hours from Phuket or Krabi; the Similans are about an hour and a half by speedboat from Tap Lamu.'
+    ],
+    days:'A week is a sensible minimum: 3–4 days for climbing or a dive safari and a couple of days in the jungle. If you want it all, plan 10 days on a route through Krabi, Khao Sok and Khao Lak. With children, it’s better not to change hotels more than twice per trip.',
+    faq:[
+      ['When are the Similan Islands open?', 'Roughly from October 15 to May 15; the exact dates are announced each year by the Department of National Parks. The number of visitors per day is limited, so places on dive safaris are booked in advance.'],
+      ['Can I start climbing from scratch?', 'Yes: Railay has plenty of short routes for beginners. The first day is spent learning belaying and technique with an instructor, and gear is provided on site.'],
+      ['Where should I stay: Krabi or Khao Lak?', 'Krabi is for cliffs, islands and family vacations; Khao Lak is quieter and closer to the Similans. If diving is the goal, Khao Lak is more convenient; for everything else, choose Krabi.'],
+      ['Is there cell service on Cheow Lan Lake?', 'At most floating raft houses the signal is weak, though some now get 4G. Electricity is often available only in the evening, so it’s worth taking care of anything urgent before you check in.']
+    ] },
   gulf:{ name:'Hua Hin and Pattaya', title:'Hua Hin and Pattaya: kite, golf and wake near Bangkok',
     intro:'The Gulf of Thailand coast, two to three hours from Bangkok: the kite spots of Pranburi, the classic golf courses of Hua Hin, wake parks and fishing around the islands off Pattaya.',
     season:'November–April is dry and windy, the best season for kitesurfing and golf.',
-    access:'A 2–3-hour transfer from Bangkok; Pattaya also has its own airport, U-Tapao.' },
+    access:'A 2–3-hour transfer from Bangkok; Pattaya also has its own airport, U-Tapao.',
+    why:'The Gulf of Thailand coast is the closest to Bangkok, so it’s easy to come for a week of sport without domestic flights. Hua Hin is Thailand’s oldest resort town, with a royal residence and one of the oldest golf courses in the country, while neighboring Pranburi has wide beaches and the steady wind of the northeast monsoon for kitesurfing. Pattaya offers cable wake parks, sea fishing around the islands and a lively nightlife, if you want one. Both are a good fit for men who want to learn a new sport from scratch.',
+    months:[
+      '**November–February**: dry, fresh and windy, the best months for kitesurfing, golf and wakeboarding.',
+      '**March–April**: hot, up to 35 °C. Golfers tee off early in the morning, and kitesurfing depends on the wind forecast.',
+      '**May–August**: the rainy season, but in the Gulf it’s milder than on the Andaman Sea, with short downpours and calmer water. In summer, kitesurfers head to Phuket.',
+      '**September–October**: the wettest months on the coast, when water programs depend on the weather.'
+    ],
+    route:[
+      '**Hua Hin**: about 3 hours by car from Suvarnabhumi Airport (around 200 km); Pranburi is another 30 minutes south.',
+      '**Pattaya**: 1.5–2 hours from Suvarnabhumi; U-Tapao Airport (UTP), 40 minutes away, handles domestic and some international flights.',
+      '**Between the resorts**: about 4 hours overland through the Bangkok suburbs, so it’s easier to choose one.'
+    ],
+    days:'A beginner kitesurfing course takes about a week: progress depends on the wind and your fitness, so don’t schedule your flight home too tightly. Five days are enough for golf from scratch or a wake camp. Because it’s so close to Bangkok, the coast is easy to add to a business trip or a check-up.',
+    faq:[
+      ['Can I learn to kitesurf in a week?', 'In a week, you can realistically complete a basic IKO course: kite control, safety and the water start. Progress depends on the wind and your fitness, so the course includes spare days.'],
+      ['Hua Hin or Pattaya?', 'Hua Hin is quieter, for golf, kitesurfing and family time. Pattaya has wake parks, fishing around the islands and nightlife. Both resorts are a few hours from Bangkok.'],
+      ['Is golf right for someone who has never played?', 'Yes: you start on the practice range with a coach, working on stance, swing, the short game, rules and etiquette. By the end of the week, you go out on the course and play your first nine holes.'],
+      ['Do I need a visa?', 'Not if you hold an EU, UK, US or GCC passport: you get 30 days visa-free. For other passports, we check the rules for yours. Before arrival, all foreign visitors fill in the TDAC digital arrival card online.']
+    ] },
   bali:{ name:'Bali', title:'Bali: surf, sober retreats, spa and founders’ retreats',
     intro:'Bali is an island of surf, spas and retreats: surf camps on the west coast, breathwork and spas in Ubud, sober and men’s retreats, padel and a strong community of founders.',
     season:'April–October is the dry season. In March comes the Day of Silence (Nyepi), when the island shuts down for 24 hours.',
-    access:'Denpasar airport; visa on arrival for many passports, plus a tourist levy.' },
+    access:'Denpasar airport; visa on arrival for many passports, plus a tourist levy.',
+    why:'Bali is a place for a reset, not just for the beach. The west coast from Canggu to Uluwatu is one of the world’s major surf destinations, with waves for beginners and experienced surfers alike. Ubud has yoga, breathwork and Balinese spa traditions among the rice terraces. The island has long been home to entrepreneurs and remote teams, which makes it a natural setting for founders’ retreats and sober retreats among people with similar goals. Padel courts, gyms and healthy food are available in almost every neighborhood.',
+    months:[
+      '**April–October**: the dry season. It’s sunny, with offshore winds on the west coast and the Bukit. The best time for surfing and for ERKAK programs on the island.',
+      '**July–August**: peak crowds and prices; villas are booked 2–3 months ahead.',
+      '**November–March**: the rainy season. Downpours come mostly in the afternoon, surfing moves mainly to the east coast, and beginners surf year-round.'
+    ],
+    route:[
+      '**Ngurah Rai Airport (DPS)**: direct flights from Asian hubs, Doha and Dubai, with connections via Singapore and Kuala Lumpur.',
+      '**Transfer**: 40–60 minutes to Canggu and Uluwatu, 1–1.5 hours to Ubud; traffic on the island is heavy.',
+      '**Tourist levy**: the 150,000 IDR levy is paid online before arrival or at the airport.'
+    ],
+    days:'Most programs in Bali last from five days to a week, and the sober retreat two weeks. With a connection, the journey takes almost a full day, so a trip shorter than a week isn’t worth it. Surf, padel and spa combine well in one trip.',
+    faq:[
+      ['Do I need a visa for Bali?', 'Many passports get a visa on arrival or an e-VoA (electronic visa on arrival) for 30 days, which can be extended once for another 30. This visa does not give you the right to work. The rules depend on your passport, and we check them for yours.'],
+      ['Where should I stay: Canggu, Uluwatu or Ubud?', 'Canggu has beginner surf, cafés and coworking spaces; Uluwatu has reef breaks for experienced surfers and ocean views; Ubud has jungle, yoga and spas, but no sea.'],
+      ['Is a surf camp right for a beginner?', 'Yes: the first lessons take place on beach breaks with a sandy bottom, and the instructor chooses the board and the spot to match your level. You need to be a confident swimmer.'],
+      ['What is Nyepi?', 'The Day of Silence, the Balinese New Year. In 2027 it falls on March 8: from 6 a.m. until 6 a.m. the next day, the airport is closed and you cannot leave your hotel. Don’t plan to arrive or depart during those 24 hours.']
+    ] },
   dubai:{ name:'Dubai', title:'Dubai: biohacking, padel, strength 40+ and style',
     intro:'Dubai is a city of licensed recovery clinics, padel and top-tier service: medically supervised biohacking, strength programs for men 40+, padel camps and style.',
     season:'November–March. In summer, everything moves indoors. We plan around the dates of Ramadan.',
-    access:'Direct flights from most major cities; UK, US, EU and GCC passport holders don’t need to apply for a visa in advance.' },
+    access:'Direct flights from most major cities; UK, US, EU and GCC passport holders don’t need to apply for a visa in advance.',
+    why:'Dubai is a city for a short, intensive program between business commitments: direct flights from most countries, consistent service and everything within a half-hour drive. It has licensed clinics and recovery centers where a doctor prescribes procedures based on your lab results, gyms with coaches for men over 40, indoor and outdoor padel courts, and stylists and stores for refreshing your wardrobe. In season, training outdoors is pleasant even during the day, and in the evening the city stays lively until late at night.',
+    months:[
+      '**November–March**: the season, with daytime temperatures of 24–30 °C and cool evenings; you can train and play outdoors.',
+      '**April–May and October**: hot, 33–38 °C, so training happens early in the morning and in indoor gyms.',
+      '**June–September**: up to 45 °C with high humidity, and programs run indoors only.',
+      '**Ramadan**: in 2027 it is expected from about February 8 to March 9. Restaurant and gym hours change, and it’s customary not to eat or drink in public during the day.'
+    ],
+    route:[
+      '**DXB Airport**: 15–25 minutes to Downtown and Business Bay, about 40 minutes to Dubai Marina.',
+      '**The second airport**: Al Maktoum (DWC) handles some flights; from there, Dubai Marina is also about 40 minutes away.',
+      '**Getting around**: taxis, ride-hailing apps and the metro; in summer, it’s best not to plan daytime walks.'
+    ],
+    days:'The strength camp, the biohacking week and the padel camp are each designed for 5 days, and the styling program for two. A convenient format is 5–7 days: the intensive program on weekdays, and the weekend with family or for business. The programs are easy to combine with a business trip.',
+    faq:[
+      ['When is the best time to train in Dubai?', 'From November to March: 24–30 °C during the day and cool in the evening. In summer, you can only train in air-conditioned gyms.'],
+      ['Do I need a visa for the UAE?', 'Citizens of many countries get an entry stamp on arrival, while others need an e-visa. The rules depend on your passport, and we check them for yours.'],
+      ['What rules should I know about?', 'The UAE has zero tolerance for drugs. Some prescription medicines can only be brought in with a permit, so check any medication you take against the official list in advance.'],
+      ['Is the strength camp right for me if I’m over 40 and have no experience?', 'Yes: the coach starts by assessing your mobility and technique, and the load is increased gradually. If you have any chronic conditions, consult your own doctor before the trip.']
+    ] },
   caucasus:{ name:'Caucasus', title:'Caucasus: Elbrus, altitude camps and skiing',
     intro:'The highest point in Europe, the Olympic base at Tsaghkadzor and the freeride of Gudauri: the Caucasus for men who love altitude.',
     season:'June–September for climbs and training camps; December–March for skiing.',
-    access:'Mineralnye Vody or Nalchik (Russia) for Elbrus; Yerevan for Tsaghkadzor; Tbilisi for Gudauri.' },
+    access:'Mineralnye Vody or Nalchik (Russia) for Elbrus; Yerevan for Tsaghkadzor; Tbilisi for Gudauri.',
+    why:'The Caucasus means serious altitude a few hours from major cities. There are three options here. A climb of Elbrus (5,642 m), the highest point in Europe. An altitude training camp in Tsaghkadzor, Armenia — an Olympic base at about 1,850 m, built ahead of the 1968 Mexico City Olympics — or in Kislovodsk, where you can get used to altitude gently. And skiing and freeride in Gudauri, Georgia. This destination is for men who are ready to work on their endurance and who respect the mountains.',
+    months:[
+      '**June–September**: the season for Elbrus climbs and summer training camps; the most stable weather windows are in July and August.',
+      '**December–March**: ski season in Gudauri, with the best snow usually in January and February.',
+      '**April–May and October–November**: the off-season, with snow and strong winds at altitude; for training camps, the mid-altitude terrain of Kislovodsk works well.'
+    ],
+    route:[
+      '**Elbrus**: Mineralnye Vody Airport (MRV), 3.5–4 hours to the village of Terskol; from Nalchik (NAL), about two hours.',
+      '**Tsaghkadzor**: about an hour by car from Zvartnots Airport (EVN) in Yerevan; **Kislovodsk**: about an hour from Mineralnye Vody.',
+      '**Gudauri**: 2–2.5 hours from Tbilisi (TBS) along the Georgian Military Road.'
+    ],
+    days:'An Elbrus climb takes 7–8 days: acclimatization hikes to altitude and a reserve day for weather are essential. Altitude training camps run from 10 days, since the first days go to adaptation and the load increases gradually. A ski camp with a coach takes a week, and a couple of days in Tbilisi are easy to add to it.',
+    faq:[
+      ['Do I need experience to climb Elbrus?', 'Mountaineering experience isn’t required, but you need good endurance and hiking experience: summit day lasts about 10–12 hours. It is preceded by acclimatization hikes above 4,000 meters and training in the use of crampons and an ice axe.'],
+      ['When is the best time to climb Elbrus?', 'From June to September, with the most stable windows in July and August. Outside the season, a climb is possible only with experienced guides, in strong wind and freezing cold. The decision to go for the summit is always made by the guide.'],
+      ['Do I need a visa?', 'For Elbrus and Kislovodsk, foreign visitors may need a Russian visa, depending on their passport; for many countries it is an e-visa. For the other routes, in Armenia and Georgia, the rules also depend on your passport, and we check them for yours.'],
+      ['What makes Tsaghkadzor good for training camps?', 'It sits at mid-altitude, about 1,850 m: you train at altitude without extreme conditions, with a stadium, a pool and mountain trails nearby. Kislovodsk is lower, at 900–1,400 m, and suits a first experience of training at altitude.']
+    ] },
   'central-asia':{ name:'Central Asia', title:'Central Asia: boxing in Almaty and Uzbekistan’s mountains',
     intro:'ERKAK’s homeland: the Kazakh school of boxing in Almaty, the mountains of the Western Tian Shan and the places in Chimgan where shilajit is gathered.',
     season:'May–October in the mountains; boxing in spring and fall.',
-    access:'Direct flights to Almaty and Tashkent from Dubai, Istanbul and a number of European and Asian cities.' },
+    access:'Direct flights to Almaty and Tashkent from Dubai, Istanbul and a number of European and Asian cities.',
+    why:'Central Asia is ERKAK’s homeland, a region of strong sports schools and high mountains. Almaty is the capital of Kazakh boxing, a school that has produced Olympic and world champions. Here you can train with coaches from the Olympic reserve system and, on a day off, head up into the Trans-Ili Alatau mountains. Two hours from Tashkent, the Western Tian Shan begins: Greater Chimgan (3,309 m), the Beldersay and Pskem gorges, the Charvak Reservoir, walnut forests and mountain rivers. This is also where shilajit, a mountain resin with a long tradition of use, is gathered; a trip to the places where it is collected is, above all, a mountain route.',
+    months:[
+      '**April–June**: green mountains in bloom and comfortable hiking weather; in Almaty, the spring season of boxing camps.',
+      '**July–August**: up to 40 °C in Tashkent and 10–15 °C cooler in the mountains, the best time for Pskem and the high passes.',
+      '**September–October**: warm and dry, the fruit season; boxing camps resume in Almaty.',
+      '**November–March**: snow in the mountains, with Chimgan and Shymbulak operating as ski resorts; Almaty can get smog in winter.'
+    ],
+    route:[
+      '**Almaty (ALA)**: the airport is 30–40 minutes from the city center, and Medeu and Shymbulak are about another half hour.',
+      '**Tashkent (TAS)**: 1.5–2 hours to Chimgan and Charvak (about 80 km). Routes near the Kyrgyz border require a border zone permit, which is arranged in advance.',
+      '**Between the cities**: the Almaty–Tashkent flight takes about an hour and a half and fits conveniently between the camp and the mountains.'
+    ],
+    days:'The boxing camp takes a week: two sessions a day plus time to recover. The mountains of Uzbekistan take 5–6 days and the shilajit trip 2–3 days. They combine well with Tashkent and Samarkand into one 10-day trip, while boxing in Almaty pairs with the Alatau mountains.',
+    faq:[
+      ['Is the boxing camp suitable for a beginner?', 'Yes, if you have a basic level of fitness: the coach builds your technique from scratch, and sparring happens only to match your level and only if you want it. For experienced boxers, the camp offers a high volume of pad work and partner drills.'],
+      ['When should I go to the mountains of Uzbekistan?', 'From May to October. In summer, temperatures in Tashkent reach 40 °C, while the mountains are noticeably cooler; from November to March, the passes are under snow.'],
+      ['Do I need a visa?', 'Citizens of Russia, Kazakhstan and Uzbekistan travel between these countries without a visa. Many other passports get visa-free stays of up to 30 days in Kazakhstan and Uzbekistan; we check the rules for yours.'],
+      ['What does ERKAK mean?', '‘Erkak’ means ‘man’ in Uzbek. That is why, for ERKAK, Central Asia is not an exotic destination but the brand’s homeland.']
+    ] },
   russia:{ name:'Altai and Kamchatka', title:'Altai and Kamchatka: men’s retreats, horse treks and volcanoes',
     intro:'Russia’s wild nature: men’s retreats and horseback treks in the Altai, the volcanoes and Valley of Geysers of Kamchatka, and a real banya.',
     season:'July–September; banya season is October–March.',
-    access:'Barnaul or Gorno-Altaysk; Petropavlovsk-Kamchatsky. For foreign visitors: Visa and Mastercard cards don’t work in Russia, and entry requirements depend on your passport; we check them for you.' },
+    access:'Barnaul or Gorno-Altaysk; Petropavlovsk-Kamchatsky. For foreign visitors: Visa and Mastercard cards don’t work in Russia, and entry requirements depend on your passport; we check them for you.',
+    why:'Altai and Kamchatka are for men who travel for wild nature and wide-open space. In the Altai, there are men’s retreats on the banks of the Katun River, horseback treks over mountain passes to glacial lakes, nights by the campfire and a real banya. Kamchatka is a land of volcanoes and bears: climbs of Avachinsky or Gorely, a helicopter day in the Valley of Geysers and the Uzon Caldera, rafting and salmon fishing. Both regions require good fitness and a readiness for basic living conditions: there is no cell coverage in many places, and the weather in the mountains changes quickly.',
+    months:[
+      '**May–June**: warm in the Altai, but this is peak tick season, so discuss vaccination against tick-borne encephalitis with your doctor in advance.',
+      '**July–August**: the main season. The passes are open, and in Kamchatka the salmon are spawning and bears come down to the rivers.',
+      '**September**: golden fall colors and fewer people in the Altai; in Kamchatka, the last climbs before the snow.',
+      '**October–March**: banya season; in the Altai, frosts reach −30 °C and many mountain routes are closed.'
+    ],
+    route:[
+      '**Altai**: direct flights from Moscow to Gorno-Altaysk (RGK) and Barnaul (BAX); Chemal is about 1.5 hours from Gorno-Altaysk and 4–5 hours from Barnaul.',
+      '**Kamchatka**: the flight from Moscow to Petropavlovsk-Kamchatsky (PKC) takes about 9 hours; the helicopter to the Valley of Geysers takes about an hour and flies only in good weather.',
+      '**For foreign visitors**: whether you need a Russian visa depends on your passport, and for many countries it is an e-visa; Visa and Mastercard cards don’t work, so bring cash.'
+    ],
+    days:'The horseback trek and the men’s retreat in the Altai take 5–7 days plus a day for travel. Don’t go to Kamchatka for less than 10 days: the flight is long, and helicopters and climbs depend on the weather, so the program includes flexible days. A banya with a steam master is a weekend format.',
+    faq:[
+      ['When should I go to Kamchatka?', 'From July to September: the snow on the volcanoes melts, helicopters are flying, and August brings the peak of the salmon run and the best chance to see bears.'],
+      ['Do I need riding experience?', 'No: horses are matched to each rider, and on the first day the guide explains how to sit in the saddle and handle the horse. But you spend 4–6 hours a day in the saddle, so you need general endurance.'],
+      ['Do foreign bank cards work?', 'No: Visa and Mastercard cards issued outside Russia don’t work. Bring cash; dollars and euros can be exchanged at banks in major cities.'],
+      ['How safe is it?', 'Routes are led by local guides, and groups are registered with Russia’s Ministry of Emergency Situations. In Kamchatka’s bear country, you go out only with a guide and follow the guide’s rules; routes toward Belukha require a border zone permit.']
+    ] },
   'east-africa':{ name:'East Africa', title:'East Africa: Kilimanjaro, safari and running in Iten',
     intro:'The roof of Africa, the Great Migration and the town of world running champions: the continent’s three great adventures for men.',
     season:'January–March and June–October; the migration in the Maasai Mara runs July–October.',
-    access:'Kilimanjaro and Nairobi airports; apply online in advance for Kenya’s eTA and Tanzania’s e-visa.' },
+    access:'Kilimanjaro and Nairobi airports; apply online in advance for Kenya’s eTA and Tanzania’s e-visa.',
+    why:'East Africa is for a big adventure and an honest test of endurance. Kilimanjaro (5,895 m) is the highest point in Africa, and you climb it without technical mountaineering skills: it is a high-altitude trek. Iten in Kenya, at about 2,400 m, is called the “Home of Champions”: the world’s best distance runners live and train here, and an amateur can run with local groups on the same dirt roads. And a safari in the Maasai Mara and the Serengeti is a chance to see the Great Migration of wildebeest and zebras.',
+    months:[
+      '**January–March**: dry and warm; this is when wildebeest calves are born in the southern Serengeti.',
+      '**April–May**: the long rains. Trails on Kilimanjaro are slippery, and some lodges in the parks are closed.',
+      '**June–October**: the dry season and the best time to climb; the Great Migration is in the Maasai Mara from July to October.',
+      '**November–December**: the short rains, with downpours mostly in the afternoon.'
+    ],
+    route:[
+      '**Kilimanjaro**: JRO airport, about an hour from Moshi.',
+      '**Iten**: the Nairobi–Eldoret (EDL) flight takes about an hour, then it’s 40–50 minutes by car.',
+      '**Maasai Mara**: from Nairobi, about an hour by small plane or 5–6 hours by road.',
+      '**Documents**: an eTA electronic travel authorization for Kenya and an e-visa for Tanzania; both are applied for online before departure.'
+    ],
+    days:'The climb via the Machame route is 7 days on the mountain, plus nights in Moshi before and after. An altitude training camp in Iten runs from two weeks, since the first week goes to adapting to the altitude. A safari takes about a week and works well after the climb as a rest. All together, about three weeks.',
+    faq:[
+      ['Do I need mountaineering experience for Kilimanjaro?', 'No: the Machame route is a trek with one easy rocky section, the Barranco Wall. The main risk is altitude, so a slow pace and acclimatization matter, and it’s worth talking to your doctor about your health in advance.'],
+      ['When is the best time to climb Kilimanjaro?', 'From January to March and from June to October, in the dry seasons. In April and May, the long rains make climbs possible but harder.'],
+      ['When can I see the Great Migration?', 'In the Maasai Mara, from July to October, with Mara River crossings most often in August and September. No one can guarantee a crossing, but guides know where to wait.'],
+      ['Do I need vaccinations?', 'When traveling from Kenya to Tanzania, you may be asked for a yellow fever vaccination certificate. Discuss vaccinations and preventive measures with your doctor 4–6 weeks before the trip.']
+    ] },
   europe:{ name:'Europe', title:'Europe: golf in Scotland, tennis, cycling camps and fasting',
     intro:'European classics: St Andrews, a tennis academy and cycling camps in Mallorca, and the fasting clinics of Germany and Austria.',
     season:'Spring and fall; Scotland in May–September.',
-    access:'Schengen rules for Spain, Germany and Austria depend on your passport; the UK requires an ETA or a visa, depending on your passport.' },
+    access:'Schengen rules for Spain, Germany and Austria depend on your passport; the UK requires an ETA or a visa, depending on your passport.',
+    why:'Europe is the classic choice, where every discipline has a long-established school. St Andrews in Scotland is considered the home of golf: the Old Course has been played for more than 600 years, and several more classic links are nearby. Mallorca and Girona are where professional cycling teams go for spring training camps: mountain climbs, smooth roads and a mild climate. Mallorca also has a tennis academy with an adult program. Clinics in Germany and Austria offer medically supervised fasting based on the Buchinger and Mayr methods, which are about 100 years old.',
+    months:[
+      '**February–May**: cycling camp season in Mallorca and Girona, with 15–22 °C and empty roads before the tourist peak.',
+      '**May–September**: golf in Scotland. The days are long, and in June it stays light until almost 11 p.m.',
+      '**September–November**: cycling and tennis in Mallorca again, while the sea is still warm.',
+      '**Year-round**: fasting programs at clinics in Germany and Austria.'
+    ],
+    route:[
+      '**Mallorca**: Palma airport (PMI); the cycling bases in the north of the island, in Alcúdia and Pollença, are about an hour away.',
+      '**Girona**: its own airport (GRO) or Barcelona (BCN), about 1–1.5 hours away.',
+      '**St Andrews**: about 1.5 hours by car from Edinburgh Airport (EDI).'
+    ],
+    days:'The cycling camp and the tennis camp each take a week. A fasting program runs from 7 days, including preparation days and a gradual return to normal eating. For golf in Scotland, plan 5–7 days so you can play several courses around St Andrews, not just the Old Course.',
+    faq:[
+      ['Can I play the Old Course?', 'Yes, it’s a public course. Tee times are booked in advance or allocated through the daily lottery known as the ballot; you need an official handicap, 24 or lower for men. The Old Course is usually closed for play on Sundays.'],
+      ['Is fasting safe?', 'Fasting takes place only under the supervision of the clinic’s doctors: before you start, there is an examination and lab tests, and the method has contraindications. The decision on whether you can take part is made by the clinic’s doctor, not by ERKAK.'],
+      ['When should I go to a cycling camp?', 'From February to May and in September–October. In summer, Mallorca is hot and full of tourists, and in winter the weather is changeable.'],
+      ['Do I need a visa?', 'It depends on your passport, and we check the rules for yours. Many nationalities need an electronic travel authorization (ETA) for the UK, and Schengen rules vary by passport.']
+    ] },
   'east-asia':{ name:'Japan and Korea', title:'Japan and Korea: onsen, check-ups and skincare',
     intro:'Japanese ryokan with hot springs, check-ups at Seoul’s leading hospitals and Korean skincare protocols.',
     season:'Spring and fall; onsen season runs from November to March.',
-    access:'Visa rules for Japan and Korea depend on your passport — we check them for you.' },
+    access:'Visa rules for Japan and Korea depend on your passport — we check them for you.',
+    why:'Japan and Korea are for men who value precision and service. In Seoul, major hospitals carry out a detailed check-up in two days: lab tests, endoscopy, CT and MRI, cardiac diagnostics and a consultation on the results. Korean skincare has long worked with men’s skin: a dermatologist consultation, device-based treatments where indicated and a routine that is easy to keep up at home. In Japan, there are ryokan with onsen hot springs, kaiseki dinners and a centuries-old culture of bathing and rest. Transport in both countries runs precisely on schedule, and the flight between them takes a couple of hours.',
+    months:[
+      '**March–May**: spring. Cherry blossoms bloom from late March to early April, and Seoul is comfortable for walking and for medical check-ups.',
+      '**June–August**: the rainy season and humid heat in both countries; programs run, but it’s not the best time for a trip.',
+      '**September–November**: the best of fall, dry and clear, with red maples in Kyoto and Hakone in November.',
+      '**December–February**: cold and clear, the best time for onsen. Skincare treatments are usually planned between October and April, when there is less sun.'
+    ],
+    route:[
+      '**Seoul**: Incheon Airport (ICN); the AREX express train to Seoul Station takes about 45 minutes.',
+      '**Hakone**: about 1.5 hours on the Romancecar train from Shinjuku Station in Tokyo.',
+      '**Kyoto**: about 2 hours 15 minutes by shinkansen from Tokyo, or 75 minutes on the Haruka express from Kansai Airport (KIX).',
+      '**Between the two countries**: the Seoul–Tokyo flight takes about 2.5 hours.'
+    ],
+    days:'A check-up in Seoul takes two days, but it’s better to plan three or four: the doctor’s consultation is scheduled once all the results are ready. Skincare needs about 5 days and an onsen stay 4–5. Both countries in one trip take 10–12 days: first the check-up and treatments in Seoul, then rest in Japan.',
+    faq:[
+      ['Do I need a visa for Japan and Korea?', 'It depends on your passport, and we check the rules for yours. Some passports need the K-ETA electronic travel authorization for Korea.'],
+      ['Can I do a check-up without speaking Korean?', 'Yes: the international centers of major hospitals have coordinators and interpreters, and the report is issued in English. We work through medical tourism agents registered in Korea.'],
+      ['Are tattoos allowed in onsen?', 'Many public onsen don’t allow tattoos. Some ryokan have private baths, and if this matters to you, we choose those.'],
+      ['When is the best time to go?', 'Spring and fall for Seoul and travel around Japan; November to March for onsen. Summer is hot and humid, and June and July are the rainy season.']
+    ] },
   nepal:{ name:'Nepal' }, india:{ name:'India' }, jordan:{ name:'Jordan' }, maldives:{ name:'Maldives' }, istanbul:{ name:'Istanbul' }, online:{ name:'Online' }
 };

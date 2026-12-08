@@ -55,7 +55,7 @@ export const ui = {
   quiz:{ back:'Orqaga', next:'Keyingi' },
   fishing:{ segCta:'Menga variant tuzing', map:{ allowed:'Baliq ovlashga ruxsat berilgan', banned:'Baliq ovlash taqiqlangan', aria:'Andaman dengizi sxemasi: ruxsat etilgan nuqtalar va taqiqlangan hududlar', phuket:'PUKET', thailand:'TAILAND', sea:'ANDAMAN DENGIZI', pier:'CHALONG' } },
   tour:{ group:'Guruh', format:'Format', why:'Nega aynan shu format', species:'Qanday baliq tutamiz', day:'Kun qanday oʻtadi', incl:'Narxga kiradi', excl:'Narxga kirmaydi', where:'Qayerda ovlaymiz', upsell:'Qoʻshimcha xizmatlar', deposit:'Oldindan toʻlov', cancel:'Bekor qilish', cancelVal:'7 kun oldingacha bepul', cta:'Sanani tekshirish', relKicker:'Oʻxshash formatlar', relTitle:'Bular ham *mos kelishi mumkin*' },
-  dest:{ programs:'Dasturlar', dirs:'Yoʻnalishlar', from:'Boshlangʻich narx', live:'Bron ochiq', seasonKicker:'Mavsum', season:'Qachon borish yaxshi', accessKicker:'Logistika', access:'Qanday yetib borish mumkin', listKicker:'Dasturlar', listTitle:'{name}: bu yerda qilish mumkin boʻlgan *hamma narsa*' },
+  dest:{ programs:'Dasturlar', dirs:'Yoʻnalishlar', from:'Boshlangʻich narx', live:'Bron ochiq', seasonKicker:'Mavsum', season:'Qachon borish yaxshi', accessKicker:'Logistika', access:'Qanday yetib borish mumkin', listKicker:'Dasturlar', listTitle:'{name}: bu yerda qilish mumkin boʻlgan *hamma narsa*', why:'Nega aynan {name}', days:'Necha kun ajratish kerak', faqTitle:'{name}: koʻp beriladigan savollar' },
   faq:{ kicker:'Savollar' },
   legal:{ kicker:'Hujjatlar', updated:'Tahrir sanasi:' }
 };

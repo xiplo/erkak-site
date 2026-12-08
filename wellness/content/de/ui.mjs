@@ -55,7 +55,7 @@ export const ui = {
   quiz:{ back:'Zurück', next:'Weiter' },
   fishing:{ segCta:'Meine Tour zusammenstellen', map:{ allowed:'Angeln erlaubt', banned:'Angeln verboten', aria:'Karte der Andamanensee: erlaubte Spots und Sperrzonen', phuket:'PHUKET', thailand:'THAILAND', sea:'ANDAMANENSEE', pier:'CHALONG' } },
   tour:{ group:'Gruppe', format:'Format', why:'Warum dieses Format', species:'Zielfische', day:'Tagesablauf', incl:'Inklusive', excl:'Nicht inklusive', where:'Wo wir angeln', upsell:'Optional zubuchbar', deposit:'Anzahlung', cancel:'Stornierung', cancelVal:'kostenlos bis 7 Tage vorher', cta:'Verfügbarkeit prüfen', relKicker:'Ähnliche Formate', relTitle:'Das könnte *auch passen*' },
-  dest:{ programs:'Programme', dirs:'Bereiche', from:'Preise ab', live:'Jetzt buchbar', seasonKicker:'Saison', season:'Die beste Reisezeit', accessKicker:'Logistik', access:'Anreise', listKicker:'Programme', listTitle:'{name}: *alles*, was möglich ist' },
+  dest:{ programs:'Programme', dirs:'Bereiche', from:'Preise ab', live:'Jetzt buchbar', seasonKicker:'Saison', season:'Die beste Reisezeit', accessKicker:'Logistik', access:'Anreise', listKicker:'Programme', listTitle:'{name}: *alles*, was möglich ist', why:'Warum {name}', days:'Wie viele Tage einplanen', faqTitle:'Häufige Fragen: {name}' },
   faq:{ kicker:'Fragen' },
   legal:{ kicker:'Rechtliches', updated:'Fassung vom' }
 };

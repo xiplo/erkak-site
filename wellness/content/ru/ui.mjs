@@ -55,7 +55,7 @@ export const ui = {
   quiz:{ back:'Назад', next:'Дальше' },
   fishing:{ segCta:'Собрать мой вариант', map:{ allowed:'Рыбалка разрешена', banned:'Рыбалка запрещена', aria:'Схема Андаманского моря: разрешённые точки и зоны запрета', phuket:'ПХУКЕТ', thailand:'ТАИЛАНД', sea:'АНДАМАНСКОЕ МОРЕ', pier:'ЧАЛОНГ' } },
   tour:{ group:'Группа', format:'Формат', why:'Почему этот формат', species:'Кого ловим', day:'Как проходит день', incl:'Включено', excl:'Не включено', where:'Где ловим', upsell:'Можно добавить', deposit:'Предоплата', cancel:'Отмена', cancelVal:'бесплатно за 7 дней', cta:'Проверить дату', relKicker:'Похожие форматы', relTitle:'Ещё может *подойти*' },
-  dest:{ programs:'Программ', dirs:'Направлений', from:'Цены от', live:'Бронь сейчас', seasonKicker:'Сезон', season:'Когда ехать', accessKicker:'Логистика', access:'Как добраться', listKicker:'Программы', listTitle:'{name}: *всё*, что можно сделать' },
+  dest:{ programs:'Программ', dirs:'Направлений', from:'Цены от', live:'Бронь сейчас', seasonKicker:'Сезон', season:'Когда ехать', accessKicker:'Логистика', access:'Как добраться', listKicker:'Программы', listTitle:'{name}: *всё*, что можно сделать', why:'Почему {name}', days:'Сколько дней закладывать', faqTitle:'{name}: частые вопросы' },
   faq:{ kicker:'Вопросы' },
   legal:{ kicker:'Документы', updated:'Редакция от' }
 };

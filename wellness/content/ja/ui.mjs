@@ -55,7 +55,7 @@ export const ui = {
   quiz:{ back:'戻る', next:'次へ' },
   fishing:{ segCta:'自分向けにアレンジする', map:{ allowed:'釣り可能', banned:'釣り禁止', aria:'アンダマン海の地図：釣り可能なポイントと禁漁区域', phuket:'プーケット', thailand:'タイ', sea:'アンダマン海', pier:'チャロン' } },
   tour:{ group:'人数', format:'スタイル', why:'このスタイルを選ぶ理由', species:'ターゲット魚種', day:'1 日の流れ', incl:'含まれるもの', excl:'含まれないもの', where:'釣り場', upsell:'追加オプション', deposit:'前払い金', cancel:'キャンセル', cancelVal:'7 日前まで無料', cta:'空き状況を確認する', relKicker:'似たスタイル', relTitle:'こちらも*おすすめ*です' },
-  dest:{ programs:'プログラム数', dirs:'分野数', from:'最低料金', live:'予約受付中', seasonKicker:'シーズン', season:'行く時期', accessKicker:'アクセス', access:'行き方', listKicker:'プログラム', listTitle:'{name}で*できること*のすべて' },
+  dest:{ programs:'プログラム数', dirs:'分野数', from:'最低料金', live:'予約受付中', seasonKicker:'シーズン', season:'行く時期', accessKicker:'アクセス', access:'行き方', listKicker:'プログラム', listTitle:'{name}で*できること*のすべて', why:'{name}を選ぶ理由', days:'滞在日数の目安', faqTitle:'{name}のよくある質問' },
   faq:{ kicker:'よくある質問' },
   legal:{ kicker:'法的情報', updated:'最終更新日' }
 };

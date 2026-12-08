@@ -11,6 +11,8 @@ const paysHtml = C => `<div class="pays">${C.L.site.pays.map(x => `<span>${esc(x
 // Первое предложение (для карточек): «…» / «。» / «؟» — любой язык
 // Прилёт: «HKT · ~40 мин до места» — аэропорт и ориентир трансфера (данные места в core.mjs)
 const fly = (C, d) => d && d.air ? `<div><dt>${esc(C.I.t('prog.fly'))}</dt><dd>${esc(C.I.t('prog.flyVal', { a:d.air, t:d.tr < 90 ? C.I.t('time.min', { n:C.I.num(d.tr) }) : C.I.t('time.h', { n:C.I.num(Math.round(d.tr / 30) / 2) }) }))}</dd></div>` : '';
+// Список на странице места: сезон по месяцам, дорога и документы («**Ноябрь–апрель** — …»)
+const dlist = (C, arr) => arr && arr.length ? `<ul class="dlist">${arr.map(x => `<li>${T(C, x)}</li>`).join('')}</ul>` : '';
 const firstSentence = s => { const m = /^[\s\S]*?[.!?。！？؟](?=\s|$)/.exec(String(s).trim()); return (m ? m[0] : String(s)).trim(); };
 // «4 программы» / «12 programs» / «12 个项目»: число и существительное в нужной форме
 // Перечисление по правилам языка: «Пхукет и Бангкок», «Phuket and Bangkok», «普吉岛和曼谷»
@@ -463,16 +465,22 @@ export function dest(C, d){
     <dl class="facts"><div><dt>${esc(I.t('dest.programs'))}</dt><dd>${I.num(list.length)}</dd></div><div><dt>${esc(I.t('dest.dirs'))}</dt><dd>${I.num(dirs.length)}</dd></div><div><dt>${esc(I.t('dest.from'))}</dt><dd>${I.money(Math.min(...list.map(p => p.usdEq)), 'USD')}</dd></div><div><dt>${esc(I.t('dest.live'))}</dt><dd>${I.num(list.filter(p => p.live).length)}</dd></div></dl></div>
 </div></section>
 <section class="sec stone"><div class="wrap split" style="align-items:start">
-  <div class="rv"><h2 class="h3" style="margin-block:20px 18px">${esc(I.t('dest.season'))}</h2><p style="color:var(--ink-2)">${T(C, d.season)}</p></div>
-  <div class="rv" style="--d:2"><h2 class="h3" style="margin-block:20px 18px">${esc(I.t('dest.access'))}</h2><p style="color:var(--ink-2)">${T(C, d.access)}</p></div>
+  <div class="rv"><h2 class="h3" style="margin-block:20px 18px">${esc(I.t('dest.season'))}</h2><p style="color:var(--ink-2)">${T(C, d.season)}</p>${dlist(C, d.months)}</div>
+  <div class="rv" style="--d:2"><h2 class="h3" style="margin-block:20px 18px">${esc(I.t('dest.access'))}</h2><p style="color:var(--ink-2)">${T(C, d.access)}</p>${dlist(C, d.route)}</div>
 </div></section>
 <section class="sec"><div class="wrap">
   ${sh(C, 1, I.t('dest.listKicker'), T(C, I.t('dest.listTitle', { name:d.name })), '')}
   <div class="tabs" role="group" aria-label="${esc(I.t('nav.dirs'))}"><button type="button" aria-pressed="true" data-d="">${esc(C.L.hub.top.all)}</button>${dirs.map(x => `<button type="button" aria-pressed="false" data-d="${x.id}">${esc(x.name)}</button>`).join('')}</div>
   <div class="grid" id="catalog">${list.map(p => card(C, p)).join('')}</div>
 </div></section>
-${guides.length ? `<section class="sec stone"><div class="wrap">${sh(C, 2, I.t('guides.kicker'), T(C, I.t('dir.guidesTitle')), '')}<div class="gcards">${guides.slice(0, 3).map(g => gcard(C, g)).join('')}</div></div></section>` : ''}`;
+${guides.length ? `<section class="sec stone"><div class="wrap">${sh(C, 2, I.t('guides.kicker'), T(C, I.t('dir.guidesTitle')), '')}<div class="gcards">${guides.slice(0, 3).map(g => gcard(C, g)).join('')}</div></div></section>` : ''}
+${d.why ? `<section class="sec"><div class="wrap split" style="align-items:start">
+  <div class="rv"><h2 class="h3" style="margin-block:20px 18px">${esc(I.t('dest.why', { name:d.name }))}</h2><p style="color:var(--ink-2)">${T(C, d.why)}</p></div>
+  <div class="rv" style="--d:2"><h2 class="h3" style="margin-block:20px 18px">${esc(I.t('dest.days'))}</h2><p style="color:var(--ink-2)">${T(C, d.days)}</p></div>
+</div></section>` : ''}
+${d.faq && d.faq.length ? `<section class="sec stone" id="faq"><div class="wrap">${sh(C, 3, '', esc(I.t('dest.faqTitle', { name:d.name })), '')}${faq(C, d.faq)}</div></section>` : ''}`;
   const lds = [crumbsLd(C, cr), { '@context':'https://schema.org', '@type':'TouristDestination', name:d.name, description:d.intro.replace(/\*/g, ''), url:C.SITE.origin + C.path('dest:' + d.id), includesAttraction:list.slice(0, 20).map(p => ({ '@type':'TouristTrip', name:p.title.replace(/\*/g, ''), url:C.SITE.origin + p.href })) }];
+  if (d.faq && d.faq.length) lds.push(faqLd(d.faq));
   return page(C, { key:'dest:' + d.id, title:I.t('meta.destTitle', { title:d.title.replace(/\*/g, ''), n:list.length, np:NP(C, list.length) }), desc:d.metaDesc || I.t('meta.destDesc', { name:d.name, n:list.length, np:NP(C, list.length) }), body, lds, scripts:['catalog'] });
 }
 

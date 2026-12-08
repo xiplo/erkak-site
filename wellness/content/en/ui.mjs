@@ -55,7 +55,7 @@ export const ui = {
   quiz:{ back:'Back', next:'Next' },
   fishing:{ segCta:'Tailor it for me', map:{ allowed:'Fishing allowed', banned:'Fishing prohibited', aria:'Andaman Sea map: permitted spots and no-fishing zones', phuket:'PHUKET', thailand:'THAILAND', sea:'ANDAMAN SEA', pier:'CHALONG' } },
   tour:{ group:'Group', format:'Format', why:'Why this format', species:'Target species', day:'How the day runs', incl:'Included', excl:'Not included', where:'Where we fish', upsell:'Add-ons', deposit:'Deposit', cancel:'Cancellation', cancelVal:'free up to 7 days before', cta:'Check availability', relKicker:'Similar formats', relTitle:'You might also *like*' },
-  dest:{ programs:'Programs', dirs:'Disciplines', from:'Prices from', live:'Bookable now', seasonKicker:'Season', season:'When to go', accessKicker:'Logistics', access:'Getting there', listKicker:'Programs', listTitle:'{name}: *everything* you can do' },
+  dest:{ programs:'Programs', dirs:'Disciplines', from:'Prices from', live:'Bookable now', seasonKicker:'Season', season:'When to go', accessKicker:'Logistics', access:'Getting there', listKicker:'Programs', listTitle:'{name}: *everything* you can do', why:'Why {name}', days:'How many days to plan', faqTitle:'Questions about {name}' },
   faq:{ kicker:'Questions' },
   legal:{ kicker:'Legal', updated:'Last updated' }
 };

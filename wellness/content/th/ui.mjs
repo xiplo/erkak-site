@@ -55,7 +55,7 @@ export const ui = {
   quiz:{ back:'ย้อนกลับ', next:'ถัดไป' },
   fishing:{ segCta:'จัดให้เหมาะกับฉัน', map:{ allowed:'ตกปลาได้', banned:'ห้ามตกปลา', aria:'แผนที่ทะเลอันดามัน: จุดที่ตกปลาได้และเขตห้ามทำประมง', phuket:'ภูเก็ต', thailand:'ประเทศไทย', sea:'ทะเลอันดามัน', pier:'ฉลอง' } },
   tour:{ group:'กลุ่ม', format:'รูปแบบ', why:'ทำไมต้องรูปแบบนี้', species:'ปลาเป้าหมาย', day:'หนึ่งวันเป็นอย่างไร', incl:'รวมในราคา', excl:'ไม่รวมในราคา', where:'จุดตกปลา', upsell:'บริการเสริม', deposit:'เงินมัดจำ', cancel:'การยกเลิก', cancelVal:'ยกเลิกฟรีก่อน 7 วัน', cta:'เช็กวันว่าง', relKicker:'รูปแบบใกล้เคียง', relTitle:'คุณอาจ*สนใจ*' },
-  dest:{ programs:'โปรแกรม', dirs:'หมวดกิจกรรม', from:'ราคาเริ่มต้น', live:'จองได้แล้ว', seasonKicker:'ฤดูกาล', season:'ควรไปช่วงไหน', accessKicker:'การเดินทาง', access:'วิธีเดินทาง', listKicker:'โปรแกรม', listTitle:'{name}: *ทุกอย่าง*ที่ทำได้' },
+  dest:{ programs:'โปรแกรม', dirs:'หมวดกิจกรรม', from:'ราคาเริ่มต้น', live:'จองได้แล้ว', seasonKicker:'ฤดูกาล', season:'ควรไปช่วงไหน', accessKicker:'การเดินทาง', access:'วิธีเดินทาง', listKicker:'โปรแกรม', listTitle:'{name}: *ทุกอย่าง*ที่ทำได้', why:'ทำไมต้อง{name}', days:'ควรใช้เวลากี่วัน', faqTitle:'คำถามที่พบบ่อย: {name}' },
   faq:{ kicker:'คำถาม' },
   legal:{ kicker:'ข้อกฎหมาย', updated:'ปรับปรุงล่าสุด' }
 };

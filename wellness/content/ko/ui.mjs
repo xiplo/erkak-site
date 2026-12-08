@@ -55,7 +55,7 @@ export const ui = {
   quiz:{ back:'이전', next:'다음' },
   fishing:{ segCta:'나에게 맞게 구성하기', map:{ allowed:'낚시 허용', banned:'낚시 금지', aria:'안다만해 지도: 허용 포인트와 낚시 금지 구역', phuket:'푸켓', thailand:'태국', sea:'안다만해', pier:'찰롱' } },
   tour:{ group:'인원', format:'형식', why:'이 형식을 권하는 이유', species:'대상 어종', day:'하루 일정', incl:'포함', excl:'불포함', where:'낚시 장소', upsell:'추가 옵션', deposit:'선금', cancel:'취소', cancelVal:'7일 전까지 무료', cta:'날짜 확인하기', relKicker:'비슷한 형식', relTitle:'이런 투어도 *어울립니다*' },
-  dest:{ programs:'프로그램', dirs:'분야', from:'최저가', live:'지금 예약 가능', seasonKicker:'시즌', season:'언제 가면 좋을까', accessKicker:'교통', access:'가는 방법', listKicker:'프로그램', listTitle:'{name}에서 할 수 있는 *모든 것*' },
+  dest:{ programs:'프로그램', dirs:'분야', from:'최저가', live:'지금 예약 가능', seasonKicker:'시즌', season:'언제 가면 좋을까', accessKicker:'교통', access:'가는 방법', listKicker:'프로그램', listTitle:'{name}에서 할 수 있는 *모든 것*', why:'왜 {name}인가', days:'며칠 일정이 좋을까', faqTitle:'{name} 자주 묻는 질문' },
   faq:{ kicker:'질문' },
   legal:{ kicker:'법적 고지', updated:'최종 수정일' }
 };

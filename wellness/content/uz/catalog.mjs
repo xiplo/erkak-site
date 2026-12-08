@@ -469,58 +469,320 @@ export const destinations = {
   phuket:{ name:'Puket', title:'Erkaklar uchun Puket: baliq ovi, muay tay, golf va okean',
     intro:'Puket — ERKAKning asosiy bazasi va Tailanddagi faol erkaklar dam olishi uchun eng yaxshi orol. Racha orollari yonida trofey baliq ovi, Soi Ta-Iaddagi muay tay lagerlari, beshta golf maydoni, dayving, yaxtalar va tiklanish — barchasi bir soatlik yoʻl masofasida.',
     season:'Noyabr–aprel — quruq mavsum, sokin dengiz va dekabr–fevralda narxlar choʻqqisi. May–oktabr — musson: uzoq dengiz chiqishlari koʻpincha bekor qilinadi, lekin lagerlar va golf maydonlarida narxlar pastroq.',
-    access:'Toshkentdan Bangkokka toʻgʻridan-toʻgʻri reyslar bor, Puketga esa Bangkok, Dubay, Doha, Istanbul yoki Olmaota orqali uchiladi. Oʻzbekiston fuqarolariga viza (e-Visa) kerak — rasmiylashtirishda yordam beramiz; Rossiya va Qozogʻiston fuqarolari 30 kungacha vizasiz kiradi.' },
+    access:'Toshkentdan Bangkokka toʻgʻridan-toʻgʻri reyslar bor, Puketga esa Bangkok, Dubay, Doha, Istanbul yoki Olmaota orqali uchiladi. Oʻzbekiston fuqarolariga viza (e-Visa) kerak — rasmiylashtirishda yordam beramiz; Rossiya va Qozogʻiston fuqarolari 30 kungacha vizasiz kiradi.',
+    why:'Puket — bir safarda mashgʻulotlar, dengiz va tiklanishni uzoq yoʻl yurmasdan birlashtirish mumkin boʻlgan joy. Muay tay, BJJ va MMA lagerlari Chalong va Soi Ta-Iadda jamlangan, golf maydonlari va sokin mehmonxonalar esa Laguna va Bang Taoda joylashgan. Baliq ovi qayiqlari Chalongdan, yaxtalar esa orolning sharqidagi marinalardan chiqadi. Bu yerda xalqaro shifoxonalar, sauna va muzli vannali tiklanish studiyalari hamda ovqatlanish rejangizga moslab taom tayyorlaydigan oshpazlar bor. Orol yolgʻiz safar uchun ham, doʻstlar davrasi, ota va oʻgʻil yoki jamoa uchun ham mos: dasturlarni bitta marshrutga jamlash mumkin.',
+    months:[
+      '**Noyabr–dekabr** — dengiz tinchlanadi, trofey baliq ovi va yaxtalar mavsumi boshlanadi. Dekabrning birinchi haftasida King’s Cup regatasi oʻtadi, bayram kunlariga mehmonxonalar oldindan bron qilinadi.',
+      '**Yanvar–mart** — eng barqaror ob-havo: quruq, shtil, suv ostida koʻrinish yaxshi. Golf va ochiq havodagi mashgʻulotlar uchun eng yaxshi oylar.',
+      '**Aprel** — eng issiq oy, +35 °C gacha: mashgʻulotlar erta tongda va kechqurun oʻtkaziladi. 13–15-aprel — Songkran, Tailand Yangi yili.',
+      '**May–oktabr** — gʻarbiy plyajlarda toʻlqin, Kata va Nai Harnda serf mavsumi. Hamma joyda ham choʻmilib boʻlmaydi: qizil bayroqlarga e’tibor bering.'
+    ],
+    route:[
+      '**Transfer** — Puket aeroportidan (HKT) Bang Tao va Lagunagacha taxminan 20 daqiqa, Patonggacha — 40, Chalong, Soi Ta-Iad va Rawaigacha — 45–60 daqiqa.',
+      '**Orol boʻylab** — taksi va ilova orqali chaqiriladigan mashinalar. Skuter yoki mototsikl ijarasi uchun A toifali haydovchilik guvohnomasi kerak, usiz sugʻurta odatda amal qilmaydi.',
+      '**Hujjatlar** — TDAC elektron kelish kartasi uchib kelishdan oldingi uch kun ichida onlayn toʻldiriladi.'
+    ],
+    days:'Birinchi tanishuv uchun — 7–10 kun: ertalab mashgʻulot, kunduzi dengiz yoki golf, kechqurun tiklanish. Muay tay yoki yogʻ yoqish lageri uchun 2–4 hafta ajrating: dastlabki kunlar issiqqa va yuklamaga moslashishga ketadi. Dengizda baliq ovi va yaxtada bir kunni istalgan dasturga qoʻshish qulay.',
+    faq:[
+      ['Puketga viza kerakmi?', 'Oʻzbekiston fuqarolariga — ha: viza kerak, uni elektron shaklda (e-Visa) ham olish mumkin, hujjatlarda yordam beramiz. Rossiya va Qozogʻiston fuqarolariga — yoʻq: 2026-yil 15-sentabrdan ular 60 ta davlat fuqarolari qatori Tailandda 30 kungacha vizasiz boʻla oladi. Boshqa pasportlar uchun qoidalarni tekshirib beramiz. Bir oydan uzoq lagerlar uchun turistik viza yoki DTV mos keladi — batafsil [vizalar boʻyicha qoʻllanmada](../../guides/thailand-visa-2026-dtv-muay-thai/).'],
+      ['Baliq oviga qachon borgan ma’qul?', 'Noyabrdan aprelgacha, Andaman dengizida shtil boʻlganda: bu yelkanbaliq, marlin va tunets mavsumi. Musson paytida Racha orollariga qulay ob-havo oynalarida chiqiladi. Oylar boʻyicha kalendar — [baliq ovi boʻlimida](../../fishing/#season).'],
+      ['Mashgʻulotlar uchun borsangiz, qayerda yashagan ma’qul?', 'Lager yonida: Chalong va Soi Ta-Iad — muay tay va MMA uchun, Laguna va Bang Tao — golf, triatlon va sokin dam olish uchun. Orolning bir chetidan ikkinchi chetiga yoʻl taxminan bir soat oladi, har kuni bunday qatnash noqulay.']
+    ] },
   bangkok:{ name:'Bangkok', title:'Erkaklar uchun Bangkok: check-up, muay tay va gigant baliqlar',
     intro:'Bangkok — tibbiy turizmning jahon markazlaridan biri va muay tay poytaxti. Bu yerda bir kunda executive check-up qilinadi, tish va koʻz muolajalari oʻtkaziladi, afsonalar zallarida mashq qilinadi va shahardan bir soatlik masofada Mekong laqqa baliqlari tutiladi.',
     season:'Eng yaxshi vaqt — noyabr–fevral. Martdan maygacha juda issiq, iyundan oktabrgacha yomgʻirlar yogʻadi, ammo tibbiy dasturlar va chuchuk suvda baliq ovi yil boʻyi ishlaydi.',
-    access:'Suvarnabhumi aeroporti — Toshkent, Dubay va Olmaotadan toʻgʻridan-toʻgʻri reyslar keladigan yirik xab. Shifoxonalargacha — 40–60 daqiqa.' },
+    access:'Suvarnabhumi aeroporti — Toshkent, Dubay va Olmaotadan toʻgʻridan-toʻgʻri reyslar keladigan yirik xab. Shifoxonalargacha — 40–60 daqiqa.',
+    why:'Bangkok aniq vazifa va cheklangan vaqt bilan keladiganlar uchun mos. JCI xalqaro akkreditatsiyasiga ega yirik xususiy shifoxonalar har kuni chet ellik bemorlarni qabul qiladi: check-up oldindan belgilangan vaqtda, koordinator va tarjimon hamrohligida oʻtadi, xulosa esa ingliz tilida beriladi. Shu yerning oʻzida tish implantlari oʻrnatiladi va koʻrish lazer bilan tuzatiladi. Kechqurun Rajadamnern va Lumpini stadionlari jangchilari tayyorlanadigan zallarda mashq qilish yoki ring yonidan jang tomosha qilish, shahardan bir soatlik masofada esa chuchuk suvli hovuzlarda Mekong laqqasini tutish mumkin.',
+    months:[
+      '**Noyabr–fevral** — quruq va unchalik issiq emas, kunduzi +30 °C atrofida: sayr, mashgʻulotlar va stadionlardagi oqshomlar uchun eng yaxshi vaqt.',
+      '**Mart–may** — eng issiq oylar, +35 °C va undan yuqori. 13–15-aprel — Songkran: shifoxonalarning koʻplab boʻlimlari qisqartirilgan jadval boʻyicha ishlaydi.',
+      '**Iyun–oktabr** — yomgʻirlar mavsumi: jalalar tez-tez, lekin qisqa yogʻadi, sentabr–oktabrda koʻchalarni suv bosishi mumkin. Tibbiy dasturlar va chuchuk suvda baliq ovi odatdagidek davom etadi.'
+    ],
+    route:[
+      '**Aeroportlar** — Suvarnabhumi (BKK) xalqaro reyslarning aksariyatini, Don Mueang (DMK) esa arzon aviakompaniyalar reyslarini qabul qiladi.',
+      '**Markazgacha** — taksida 40–60 daqiqa; Airport Rail Link tezyurar poyezdi Suvarnabhumidan shahargacha taxminan 30 daqiqa yuradi.',
+      '**Shahar boʻylab** — tigʻiz soatlarda BTS yer usti metrosi va MRT yer osti metrosi mashinadan tezroq. Shifoxonaga vaqt zaxirasi bilan yoʻlga chiqing: tahlillar ertalab nahorga topshiriladi.'
+    ],
+    days:'Check-up bir-ikki kun davom etadi, lekin uch-toʻrt kun ajratgan ma’qul: shifokorning yakuniy konsultatsiyasi barcha natijalar tayyor boʻlganda belgilanadi. Stomatologiya va koʻrishni tuzatish uchun bir hafta kerak, uchib ketishdan oldingi nazorat koʻrigi bilan birga. Tekshiruv, mashgʻulotlar va stadiondagi bir oqshomni birlashtirish uchun 5–7 kun yetarli.',
+    faq:[
+      ['Check-up qancha davom etadi?', 'Koʻrikning oʻzi paketga qarab bir necha soatdan butun bir kungacha davom etadi. Tahlillar ertalab nahorga topshiriladi, natijalarning aksariyati oʻsha kuniyoq tayyor boʻladi, shifokor konsultatsiyasi oʻsha kuni yoki ertasiga belgilanadi. Batafsil — [Bangkokdagi check-up haqidagi qoʻllanmada](../../guides/bangkok-health-checkup-cost/).'],
+      ['Bangkokka borish uchun viza kerakmi?', 'Oʻzbekiston fuqarolariga kerak: vizani elektron shaklda (e-Visa) ham olish mumkin, hujjatlarda yordam beramiz. Rossiya va Qozogʻiston fuqarolariga kerak emas, ular 30 kungacha vizasiz boʻla oladi. Boshqa pasportlar uchun qoidalarni tekshirib beramiz. Uchib kelishdan oldin barcha chet elliklar TDAC elektron kelish kartasini onlayn toʻldiradi.'],
+      ['Muay tay jangini qayerda tomosha qilish mumkin?', 'Rajadamnern va Lumpini stadionlarida: janglar haftasiga bir necha oqshom oʻtadi. Ring yonidagi oʻrinlarni, ayniqsa dam olish kunlariga, oldindan bron qilgan ma’qul.'],
+      ['Bangkok va dengizni bitta safarda birlashtirsa boʻladimi?', 'Ha: Puket yoki Samuiga parvoz bir soatdan sal koʻproq vaqt oladi. Koʻp tanlanadigan marshrut — dastlabki kunlarda check-up, soʻng orolda bir hafta.']
+    ] },
   samui:{ name:'Samui va Ko Tao', title:'Samui oroli: detoks, villada muay tay va Ko Taoda fridayving',
     intro:'Samui — klassik velnes-retritlar, Siam qoʻltigʻiga qaragan villalar va sokin ritm oroli. Yaqinida — Osiyodagi fridayving va dayving markazlaridan biri Ko Tao.',
     season:'Yanvar–sentabr — eng yaxshi vaqt. Oktabr–dekabr — Siam qoʻltigʻida yomgʻirlar mavsumi.',
-    access:'Samui aeroporti Bangkok va Singapurdan reyslarni qabul qiladi; Ko Taogacha — paromda 1,5–2 soat.' },
+    access:'Samui aeroporti Bangkok va Singapurdan reyslarni qabul qiladi; Ko Taogacha — paromda 1,5–2 soat.',
+    why:'Samuini sokin ritmi uchun tanlashadi: bu yer Puketdan tinchroq, Siam qoʻltigʻiga qaragan hovuzli xilvat villalar esa koʻproq. Orol detoks-retrit, villada shaxsiy muay tay mashgʻulotlari va ogʻir yildan keyin tiklanish uchun mos — lager muhiti va olomonsiz. Paromda ikki soatcha masofada — Ko Tao, dunyodagi eng yirik dayving va fridayving oʻquv markazlaridan biri: iliq suv, shamoldan pana koʻrfazlar va instruktorlari bor oʻnlab maktablar.',
+    months:[
+      '**Yanvar–aprel** — quruq va quyoshli, dengiz sokin; yanvarda shamol boʻlib turadi.',
+      '**May–sentabr** — Andaman dengizida musson davom etayotgan paytda qoʻltiqda quruq: issiq, Ko Tao atrofida suv ostida koʻrinish yaxshi, fridayving uchun eng yaxshi vaqt.',
+      '**Oktabr–dekabr** — shimoli-sharqiy musson: yomgʻir va toʻlqin, boʻron paytida paromlar ba’zan bekor qilinadi. Eng yomgʻirli oy — noyabr.'
+    ],
+    route:[
+      '**Samui aeroporti (USM)** — Bangkok (taxminan bir soat), Puket va Singapurdan reyslar; Chaweng va Bophutgacha 10–20 daqiqa.',
+      '**Tejamkor variant** — Surat Thaniga (URT) parvoz, soʻng avtobus va parom: yoʻlda taxminan 3–4 soat.',
+      '**Ko Taoga** — Samuidan Ko Phangan orqali tezyurar parom 1,5–2 soat yuradi.'
+    ],
+    days:'Detoks-retrit va villada muay tay haftasi 7 kunga moʻljallangan — bundan kamiga arzimaydi, dastlabki kunlar rejimga moslashishga ketadi. Noldan fridayving kursi bir necha kun davom etadi. Samui va Ko Taoni birlashtirsangiz, 10–12 kun va dengizdan oʻtish uchun bitta zaxira kun ajrating: yomon havoda paromlar kechikadi.',
+    faq:[
+      ['Samuida yomgʻirlar mavsumi qachon?', 'Oktabrdan dekabrgacha, choʻqqisi — noyabrda. Yozda, Puketda musson boʻlgan paytda, Samuida odatda quruq va quyoshli boʻladi, shuning uchun orol maydan sentabrgacha boʻlgan safarlar uchun yaxshi.'],
+      ['Ko Taoga qanday yetib borish mumkin?', 'Samui yoki Ko Phangandan paromda: tezyurar kater 1,5–2 soat yuradi. Yomon havoda reyslar bekor qilinishi mumkin, shuning uchun qaytish parvozini dengizdan oʻtadigan kunga qoʻymagan ma’qul.'],
+      ['Fridayving uchun tajriba kerakmi?', 'Yoʻq: kurs nazariya va hovuzdan boshlanadi, soʻng instruktor bilan dengizda shoʻngʻishlar boʻladi. Suvda oʻzingizni ishonchli his qilishingiz kerak; kursdan oldin tibbiy soʻrovnoma toʻldiriladi. Asosiy qoida — hech qachon sheriksiz shoʻngʻimaslik.'],
+      ['Samuimi yoki Puketmi?', 'Puket — keng tanlov uchun: lagerlar, baliq ovi, golf, yaxtalar. Samui — sokinlik, villa va retrit uchun. Orollarni birlashtirish qulay: ular oʻrtasida toʻgʻridan-toʻgʻri parvoz taxminan bir soat davom etadi.']
+    ] },
   'chiang-mai':{ name:'Chiang May', title:'Chiang May: togʻlar, sokinlik, massaj va moto-sarguzashtlar',
     intro:'Shimoliy Tailand — bu togʻlar salqini, meditatsiya markazlari, eski maktab massaji, treyl uchun togʻ soʻqmoqlari va afsonaviy Mae Hong Son moto-halqasi.',
     season:'Noyabr–yanvar — salqin va ochiq havo. Fevraldan aprelgacha shimolda dalalar yoqilishi sababli tutun boʻladi — bu oylarni tavsiya qilmaymiz. Iyun–oktabr — yomgʻirlar.',
-    access:'Bangkokdan (taxminan bir soat) va Osiyo xablaridan toʻgʻridan-toʻgʻri reyslar.' },
+    access:'Bangkokdan (taxminan bir soat) va Osiyo xablaridan toʻgʻridan-toʻgʻri reyslar.',
+    why:'Chiang May — plyajli orollarning aksi: togʻlar, quruq mavsumdagi salqin tonglar, eski shahar va uning atrofidagi uch yuzdan ortiq ibodatxona. Bu yerga hayot sur’atini sekinlatish uchun kelishadi: monastirlar qoshidagi meditatsiya retritlari, uzoq an’anaga ega maktablarda tay massaji, telefon va yangiliklarsiz bir hafta. Harakat kerak boʻlganlar uchun — Doi Suthep-Pui milliy bogʻining treyl soʻqmoqlari, Tailandning eng baland togʻi Doi Inthanon (2 565 m) va dovonlar hamda togʻ qishloqlari orqali oʻtadigan Mae Hong Son moto-halqasi.',
+    months:[
+      '**Noyabr–yanvar** — eng yaxshi mavsum: quruq, kunduzi +28 °C atrofida, tunda togʻlarda salqin. Noyabrda Yi Peng fonarlar festivali oʻtadi, bu kunlarda mehmonxonalar qimmatlashadi.',
+      '**Fevral–aprel** — «tutun mavsumi»: dalalar yoqilishi sababli havo sifati yomon boʻlishi mumkin, eng yomoni — martda. Bu davrga retritlar va togʻ marshrutlarini rejalashtirmaymiz.',
+      '**May–oktabr** — yomgʻirlar, yam-yashil togʻlar va kam turist. Jaladan keyin togʻ yoʻllari sirpanchiq boʻladi, moto-marshrutlarni quruq mavsumga koʻchirgan ma’qul.'
+    ],
+    route:[
+      '**Chiang May aeroporti (CNX)** — eski shahardan 15–20 daqiqalik masofada; Bangkokdan parvoz taxminan bir soat davom etadi.',
+      '**Bangkokdan quruqlik orqali** — tungi poyezd 11–13 soat, avtobus esa taxminan 10 soat yuradi.',
+      '**Togʻlarga** — Doi Inthanongacha mashinada taxminan ikki soat, Paigacha esa ilonizi yoʻl boʻylab uch soatcha.'
+    ],
+    days:'Sokin retrit 10 kun, monastirdagi hafta 7 kun davom etadi; bunga yoʻl uchun bir kun va odatiy ritmga qaytish uchun yana bir kun qoʻshing. Mae Hong Son moto-halqasi — taxminan 600 km: unga shoshilmasdan bir hafta ajrating. Massaj va choʻzilish kursi 5 kun davom etadi, uni treyl yoki retrit bilan birlashtirish qulay.',
+    faq:[
+      ['Chiang Mayda tutun mavsumi qachon boʻladi?', 'Odatda fevraldan aprelgacha, eng yomoni — martda. Bu oylarda havo sifati koʻpincha xavfsiz darajadan past boʻladi, shuning uchun retritlar va togʻ marshrutlarini noyabr–yanvarga rejalashtiramiz.'],
+      ['Sokin retrit uchun meditatsiya tajribasi kerakmi?', 'Yoʻq, lekin kun tartibiga amal qilish kerak boʻladi: tong otmasdan turish, sukut saqlash va kurs davomida telefonsiz yashash. Oʻn kunlik sukunatga tayyormisiz — buni halol baholang.'],
+      ['Moto-tur uchun qanday haydovchilik guvohnomasi kerak?', 'A toifali haydovchilik guvohnomasi va «A» belgili xalqaro haydovchilik guvohnomasi. Ularsiz politsiya jarima soladi, sugʻurta esa avariyani qoplamaydi.'],
+      ['Chiang Mayda qishda sovuq boʻladimi?', 'Kunduzi iliq, +28 °C atrofida, lekin dekabr–yanvarda shaharda tunda +15 °C atrofida boʻladi, togʻlarda esa undan ham sovuqroq. Doi Inthanonda tongni kutib olish uchun issiq kofta va shamol oʻtkazmaydigan kurtka oling.']
+    ] },
   krabi:{ name:'Krabi va Khao Lak', title:'Krabi va Khao Lak: qoyalar, Similan, changalzor va orollar',
     intro:'Reylining ohaktosh qoyalari, Khao Lakdan Similan orollariga dayv-safari, Khao Sok changalzorlaridagi Cheow Lan koʻli va oilalar uchun sokin orollar — Andaman sohilining eng goʻzal tabiati.',
     season:'Noyabr–aprel. Similan milliy bogʻi taxminan 15-oktabrdan 15-maygacha ochiq.',
-    access:'Krabi va Puket aeroportlari; Khao Lakkacha — Puket aeroportidan taxminan bir soat.' },
+    access:'Krabi va Puket aeroportlari; Khao Lakkacha — Puket aeroportidan taxminan bir soat.',
+    why:'Andaman dengizining bu qismini tungi hayot uchun emas, tabiati uchun tanlashadi. Reylining ohaktosh qoyalari — Osiyoda qoyaga tirmashish uchun eng yaxshi hududlardan biri: bu yerda ilk bor urinayotganlar uchun ham, tajribalilar uchun ham marshrutlar bor. Khao Lakdan Similan orollariga dayv-safarilar joʻnaydi, Khao Sok changalzorlaridagi Cheow Lan koʻlida esa suzuvchi uylar turibdi — deyarli aloqasiz raqamli detoks uchun joy. Sokin plyajlar, mangr kanallarida kayaklar va xususiy qayiqda orollar boʻylab sayr bolalar bilan safar uchun mos.',
+    months:[
+      '**Noyabr–aprel** — quruq mavsum: sokin dengiz, qoyaga tirmashish, orollar va dayving uchun eng yaxshi sharoit.',
+      '**Fevral–aprel** — Similan orollarida manta skatlari va kit akulalari koʻproq uchraydi; mart–aprelda issiq, qoyalarga erta tongda chiqiladi.',
+      '**May–oktabr** — musson: toʻlqin, qayiq turlarining bir qismi chiqmaydi, Similan orollari yopiq. Khao Sok yomgʻirlar paytida ayniqsa yam-yashil va mehmonlarni yil boʻyi qabul qiladi.',
+      '**Avgust–sentabr** — Phi-Phidagi Maya Bay koʻrfazi tabiatni tiklash uchun har yili yopiladi.'
+    ],
+    route:[
+      '**Aeroportlar** — Ao Nang va Reyli uchun Krabi (KBV), Khao Lak uchun Puket (HKT): u yerdan mashinada taxminan bir soat.',
+      '**Reyli** — avtomobil yoʻli yoʻq: Ao Nangdan longteyl qayigʻida 10–15 daqiqa.',
+      '**Khao Sok va Similan orollari** — Puket yoki Krabidan Cheow Lan koʻlidagi pirsgacha 2,5–3 soat; Similan orollariga — Tap Lamudan tezyurar katerda bir yarim soatcha.'
+    ],
+    days:'Bir hafta — oqilona minimum: qoyalar yoki dayv-safari uchun 3–4 kun va changalzorda bir-ikki kun. Hammasini birdaniga istaganlar uchun — Krabi — Khao Sok — Khao Lak marshruti boʻyicha 10 kun. Bolalar bilan bir safar davomida mehmonxonani ikki martadan koʻp almashtirmagan ma’qul.',
+    faq:[
+      ['Similan orollari qachon ochiq?', 'Taxminan 15-oktabrdan 15-maygacha; aniq sanalarni har yili Milliy bogʻlar departamenti e’lon qiladi. Kunlik tashrifchilar soni cheklangan, shuning uchun safariga joylar oldindan bron qilinadi.'],
+      ['Qoyaga tirmashishni noldan boshlasa boʻladimi?', 'Ha: Reylida yangi boshlovchilar uchun qisqa marshrutlar koʻp. Birinchi kuni instruktor bilan arqonda himoyalash va tirmashish texnikasi oʻrganiladi, jihozlar joyida beriladi.'],
+      ['Qayerda joylashgan ma’qul: Krabidami yoki Khao Lakdami?', 'Krabi — qoyalar, orollar va oilaviy dam olish uchun; Khao Lak tinchroq va Similan orollariga yaqinroq. Maqsad dayving boʻlsa, Khao Lak qulayroq, qolgan hamma narsa uchun — Krabi.'],
+      ['Cheow Lan koʻlida aloqa bormi?', 'Suzuvchi uylarning aksariyatida aloqa zaif, ba’zilarida 4G allaqachon ushlaydi. Elektr koʻpincha faqat kechqurun beriladi, shuning uchun shoshilinch ishlarni joylashishdan oldin hal qilib qoʻygan ma’qul.']
+    ] },
   gulf:{ name:'Hua Hin va Pattayya', title:'Hua Hin va Pattayya: Bangkok yonida kayt, golf va veyk',
     intro:'Bangkokdan ikki-uch soatlik masofadagi Siam qoʻltigʻi sohili: Pranburi kayt-spotlari, Hua Hinning klassik golf maydonlari, veyk-parklar va Pattayya orollari yonida baliq ovi.',
     season:'Noyabr–aprel — quruq va shamolli, kayt va golf uchun eng yaxshi mavsum.',
-    access:'Bangkokdan transfer — 2–3 soat; Pattayya yaqinida U-Tapao aeroporti bor.' },
+    access:'Bangkokdan transfer — 2–3 soat; Pattayya yaqinida U-Tapao aeroporti bor.',
+    why:'Siam qoʻltigʻi sohili Bangkokka eng yaqin, shuning uchun bu yerga ichki parvozlarsiz bir haftalik sport safariga kelish qulay. Hua Hin — Tailandning eng qadimgi kurorti, bu yerda qirollik qarorgohi va mamlakatdagi eng eski golf maydonlaridan biri joylashgan, qoʻshni Pranburida esa keng plyajlar va kayt uchun shimoli-sharqiy mussonning barqaror shamoli bor. Pattayya — bu kabelli veyk-parklar, orollar yonida dengiz baliq ovi va, agar kerak boʻlsa, qizgʻin kechki hayot. Ikkala joy ham yangi sport turini noldan oʻzlashtirmoqchi boʻlganlarga juda mos.',
+    months:[
+      '**Noyabr–fevral** — quruq, salqin va shamolli: kayt, golf va veyk uchun eng yaxshi oylar.',
+      '**Mart–aprel** — issiq, +35 °C gacha: golfga erta tongda chiqiladi, kayt shamol prognoziga bogʻliq.',
+      '**May–avgust** — yomgʻirlar mavsumi, lekin qoʻltiqda u Andaman dengiziga qaraganda yumshoqroq: jalalar qisqa, dengiz sokinroq. Yozda kaytserfing Puketda boʻladi.',
+      '**Sentabr–oktabr** — sohildagi eng yomgʻirli oylar, suvdagi dasturlar ob-havoga bogʻliq.'
+    ],
+    route:[
+      '**Hua Hin** — Suvarnabhumi aeroportidan mashinada taxminan 3 soat (taxminan 200 km); Pranburigacha — janubga yana 30 daqiqa.',
+      '**Pattayya** — Suvarnabhumidan 1,5–2 soat; 40 daqiqalik masofadagi U-Tapao aeroporti (UTP) ichki reyslarni va xalqaro reyslarning bir qismini qabul qiladi.',
+      '**Kurortlar oraligʻida** — Bangkok chekkalari orqali quruqlikda taxminan 4 soat, shuning uchun bitta kurortni tanlash qulayroq.'
+    ],
+    days:'Noldan kayt kursi — taxminan bir hafta: sur’at shamol va tayyorgarlikka bogʻliq, shuning uchun uchib ketishni kurs oxiriga juda yaqin qoʻymagan ma’qul. Noldan golf va veyk-lager uchun 5 kun yetarli. Bangkokka yaqinligi tufayli sohilni ish safari yoki check-upga qoʻshish qulay.',
+    faq:[
+      ['Bir haftada kaytni oʻrganib olsa boʻladimi?', 'Bir haftada IKO asosiy kursini oʻtish mumkin: kaytni boshqarish, xavfsizlik, taxtada start olish. Tezlik shamol va tayyorgarligingizga bogʻliq, shuning uchun kursga zaxira kunlar kiritiladi.'],
+      ['Hua Hinmi yoki Pattayyami?', 'Hua Hin tinchroq — golf, kayt va oilaviy dam olish uchun. Pattayya — veyk-parklar, orollar yonida baliq ovi va kechki hayot. Ikkala kurort ham Bangkokdan bir necha soatlik masofada.'],
+      ['Hech qachon oʻynamagan odamga golf toʻgʻri keladimi?', 'Ha: murabbiy bilan mashq maydonchasidan boshlanadi — turish holati, sving, qisqa oʻyin, qoidalar va odob. Hafta oxiriga kelib maydonga chiqiladi va ilk toʻqqiz lunka oʻynaladi.'],
+      ['Viza kerakmi?', 'Oʻzbekiston fuqarolariga kerak: vizani elektron shaklda (e-Visa) ham olish mumkin, hujjatlarda yordam beramiz. Rossiya va Qozogʻiston fuqarolariga kerak emas, ular 30 kungacha vizasiz boʻla oladi. Boshqa pasportlar uchun qoidalarni tekshirib beramiz. Uchib kelishdan oldin barcha chet elliklar TDAC elektron kelish kartasini onlayn toʻldiradi.']
+    ] },
   bali:{ name:'Bali', title:'Bali: serf, alkogolsiz retritlar, spa va asoschilar retritlari',
     intro:'Bali — serf, spa va retritlar oroli: gʻarbiy sohilda serf-lagerlar, Ubudda nafas amaliyotlari va spa, alkogolsiz va erkaklar retritlari, padel va asoschilarning kuchli hamjamiyati.',
     season:'Aprel–oktabr — quruq mavsum. Martda Sukunat kuni (Nyepi): orol bir sutkaga yopiladi.',
-    access:'Denpasar aeroporti; kelganda beriladigan viza va turistik yigʻim.' },
+    access:'Denpasar aeroporti; kelganda beriladigan viza va turistik yigʻim.',
+    why:'Bali — faqat plyaj emas, balki oʻzini yangilash uchun joy. Changgudan Uluvatugacha choʻzilgan gʻarbiy sohil — dunyodagi asosiy serf maskanlaridan biri, bu yerda yangi boshlovchilar uchun ham, tajribalilar uchun ham toʻlqinlar bor. Ubudda — sholi terrasalari orasida yoga, nafas amaliyotlari va Bali spa an’analari. Orol koʻpdan beri tadbirkorlar va masofaviy jamoalar uchun uyga aylangan, shuning uchun bu yerda asoschilar retritlari va alkogolsiz retritlarni maqsadlari oʻxshash odamlar davrasida oʻtkazish qulay. Padel kortlari, sport zallari va sogʻlom ovqat deyarli har bir hududda bor.',
+    months:[
+      '**Aprel–oktabr** — quruq mavsum: quyoshli, gʻarbiy sohil va Bukitda qirgʻoqdan shamol esadi. Serf va oroldagi ERKAK dasturlari uchun eng yaxshi vaqt.',
+      '**Iyul–avgust** — turistlar va narxlar choʻqqisi: villalar 2–3 oy oldin bron qilinadi.',
+      '**Noyabr–mart** — yomgʻirlar mavsumi: jalalar koʻpincha tushdan keyin yogʻadi, serf asosan sharqiy sohilda boʻladi, yangi boshlovchilar esa yil boʻyi mashq qiladi.'
+    ],
+    route:[
+      '**Ngurah Rai aeroporti (DPS)** — Osiyo xablari, Doha va Dubaydan toʻgʻridan-toʻgʻri reyslar, Singapur va Kuala-Lumpur orqali ulanuvchi reyslar.',
+      '**Transfer** — Changgu va Uluvatugacha 40–60 daqiqa, Ubudgacha — 1–1,5 soat: orolda tirbandlik jiddiy.',
+      '**Yigʻim** — 150 000 rupiyalik turistik yigʻim uchib kelishdan oldin onlayn yoki aeroportda toʻlanadi.'
+    ],
+    days:'Balidagi dasturlarning aksariyati besh kundan bir haftagacha davom etadi, alkogolsiz retrit — ikki hafta. Ulanuvchi reys bilan yoʻl deyarli bir sutka oladi, shuning uchun bir haftadan kamga borishga arzimaydi. Serf, padel va spa bitta safarda yaxshi uygʻunlashadi.',
+    faq:[
+      ['Baliga viza kerakmi?', 'Koʻplab davlatlar fuqarolari kelganda viza yoki 30 kunlik elektron e-VoA oladi, uni yana 30 kunga uzaytirish mumkin. Bunday viza ishlash huquqini bermaydi. Qoidalar pasportga bogʻliq — sizning pasportingiz uchun tekshirib beramiz.'],
+      ['Qayerda yashash kerak: Changgu, Uluvatu yoki Ubud?', 'Changgu — yangi boshlovchilar uchun serf, kafelar va kovorkinglar; Uluvatu — tajribalilar uchun rif toʻlqinlari va okean manzaralari; Ubud — changalzor, yoga va spa, lekin u yerda dengiz yoʻq.'],
+      ['Serf-lager yangi boshlovchiga toʻgʻri keladimi?', 'Ha: ilk darslar tubi qumli plyaj toʻlqinlarida oʻtadi, instruktor taxta va spotni darajangizga qarab tanlaydi. Yaxshi suza olish kerak.'],
+      ['Nyepi nima?', 'Sukunat kuni, Bali Yangi yili. 2027-yilda u 8-martga toʻgʻri keladi: ertalab soat 6 dan ertasi kuni ertalab soat 6 gacha aeroport yopiq boʻladi va mehmonxonadan chiqish mumkin emas. Bu sutkaga uchib kelish va uchib ketishni rejalashtirmang.']
+    ] },
   dubai:{ name:'Dubay', title:'Dubay: biohaking, padel, 40+ kuch dasturlari va uslub',
     intro:'Dubay — litsenziyali tiklanish klinikalari, padel va yuqori darajadagi servis shahri: shifokorlar nazoratida biohaking, 40+ yoshdagi erkaklar uchun kuch dasturlari, padel-lagerlar va uslub.',
     season:'Noyabr–mart. Yozda — faqat yopiq joylarda. Ramazon sanalarini hisobga olamiz.',
-    access:'Dunyoning aksariyat shaharlaridan toʻgʻridan-toʻgʻri reyslar. Kirish qoidalari pasportga bogʻliq (masalan, Rossiya fuqarolari vizasiz kiradi) — biz tekshirib beramiz.' },
+    access:'Dunyoning aksariyat shaharlaridan toʻgʻridan-toʻgʻri reyslar. Kirish qoidalari pasportga bogʻliq (masalan, Rossiya fuqarolari vizasiz kiradi) — biz tekshirib beramiz.',
+    why:'Dubay — ishlar orasida qisqa intensiv uchun shahar: aksariyat davlatlardan toʻgʻridan-toʻgʻri reyslar, barqaror servis va hammasi yarim soatlik yoʻl masofasida. Bu yerda muolajalarni shifokor tahlillar asosida tayinlaydigan litsenziyali klinikalar va tiklanish markazlari, qirqdan oshgan erkaklar bilan ishlaydigan murabbiylari bor zallar, padel uchun yopiq va ochiq kortlar, garderobni yangilash uchun stilistlar va doʻkonlar ishlaydi. Mavsumda ochiq havoda hatto kunduzi ham mashq qilish yoqimli, kechqurun esa shahar kech tungacha gavjum boʻladi.',
+    months:[
+      '**Noyabr–mart** — mavsum: kunduzi +24…30 °C, kechqurun salqin, ochiq havoda mashq qilish va oʻynash mumkin.',
+      '**Aprel–may va oktabr** — issiq, +33…38 °C: mashgʻulotlar erta tongda va zallarda.',
+      '**Iyun–sentabr** — +45 °C gacha va yuqori namlik, dasturlar faqat yopiq joylarda oʻtadi.',
+      '**Ramazon** — 2027-yilda taxminan 8-fevraldan 9-martgacha kutilmoqda: restoranlar va zallarning ish vaqti oʻzgaradi, kunduzi jamoat joylarida yeb-ichmaslik qabul qilingan.'
+    ],
+    route:[
+      '**DXB aeroporti** — Downtown va Business Bay hududlarigacha 15–25 daqiqa, Dubai Marinagacha — taxminan 40 daqiqa.',
+      '**Ikkinchi aeroport** — Al Maktum (DWC) reyslarning bir qismini qabul qiladi; undan Dubai Marinagacha ham taxminan 40 daqiqa.',
+      '**Shahar boʻylab** — taksi, ilova orqali chaqiriladigan mashinalar va metro; yozda kunduzi piyoda sayrlarni rejalashtirmagan ma’qul.'
+    ],
+    days:'Kuch lageri, biohaking haftasi va padel-lager 5 kunga, uslub dasturi esa ikki kunga moʻljallangan. Qulay format — 5–7 kun: ish kunlari intensiv, dam olish kunlari esa oila bilan yoki ishlar bilan. Dasturlarni ish safari bilan birlashtirish oson.',
+    faq:[
+      ['Dubayga mashgʻulot uchun qachon borgan ma’qul?', 'Noyabrdan martgacha: kunduzi +24…30 °C, kechqurun salqin. Yozda faqat konditsionerli zallarda mashq qilish mumkin.'],
+      ['BAAga viza kerakmi?', 'Koʻplab davlatlar fuqarolari kelganda kirish shtampini oladi, qolganlarga esa elektron viza kerak. Qoidalar pasportga bogʻliq — sizning pasportingiz uchun tekshirib beramiz.'],
+      ['Qaysi qoidalarni bilish muhim?', 'BAAda giyohvand moddalarga mutlaqo toqat qilinmaydi. Ba’zi retseptli dori vositalarini faqat ruxsatnoma bilan olib kirish mumkin, shuning uchun qabul qilayotgan dorilaringizni rasmiy roʻyxat boʻyicha oldindan tekshirib olgan ma’qul.'],
+      ['Qirqdan oshgan, tajribasi yoʻq odamga kuch lageri toʻgʻri keladimi?', 'Ha: murabbiy harakatchanlik va texnikani baholashdan boshlaydi, yuklama asta-sekin oshiriladi. Surunkali kasalliklaringiz boʻlsa, safardan oldin oʻz shifokoringiz bilan maslahatlashing.']
+    ] },
   caucasus:{ name:'Kavkaz', title:'Kavkaz: Elbrus, baland togʻ yigʻinlari va togʻ changʻisi',
     intro:'Yevropaning eng baland nuqtasi, Tsaxkadzor olimpiya bazasi va Gudauri friraydi — balandlikni sevuvchilar uchun Kavkaz.',
     season:'Iyun–sentabr — choʻqqilarga chiqish va yigʻinlar; dekabr–mart — togʻ changʻisi.',
-    access:'Elbrus uchun — Mineralniye Vodi va Nalchik; Tsaxkadzor uchun — Yerevan; Gudauri uchun — Tbilisi.' },
+    access:'Elbrus uchun — Mineralniye Vodi va Nalchik; Tsaxkadzor uchun — Yerevan; Gudauri uchun — Tbilisi.',
+    why:'Kavkaz — yirik shaharlardan bir necha soatlik masofadagi jiddiy balandlik. Bu yerda uchta ssenariy bor. Yevropaning eng baland nuqtasi — Elbrusga (5 642 m) chiqish. Baland togʻ yigʻinlari — Armanistondagi Tsaxkadzorda, ya’ni 1968-yilgi Mexiko Olimpiya oʻyinlari oldidan qurilgan, taxminan 1 850 m balandlikdagi olimpiya bazasida, yoki balandlikka yumshoq moslashish mumkin boʻlgan Kislovodskda. Va Gruziyadagi Gudaurida frirayd bilan togʻ changʻisi. Bu yoʻnalish chidamlilik ustida ishlashga tayyor va togʻlarni hurmat qiladiganlar uchun.',
+    months:[
+      '**Iyun–sentabr** — Elbrusga chiqish va yozgi yigʻinlar mavsumi; eng barqaror ob-havo oynalari — iyul va avgustda.',
+      '**Dekabr–mart** — Gudaurida togʻ changʻisi mavsumi, eng yaxshi qor odatda yanvar–fevralda boʻladi.',
+      '**Aprel–may va oktabr–noyabr** — mavsumlararo davr: balandlikda qor va kuchli shamol, yigʻinlar uchun Kislovodskning oʻrta balandlikdagi togʻlari mos.'
+    ],
+    route:[
+      '**Elbrus** — Mineralniye Vodi aeroporti (MRV), Terskol qishlogʻigacha 3,5–4 soat; Nalchikdan (NAL) — taxminan ikki soat.',
+      '**Tsaxkadzor** — Yerevandagi Zvartnots aeroportidan (EVN) mashinada taxminan bir soat; **Kislovodsk** — Mineralniye Vodidan taxminan bir soat.',
+      '**Gudauri** — Tbilisidan (TBS) Gruziya harbiy yoʻli boʻylab 2–2,5 soat.'
+    ],
+    days:'Elbrusga chiqish 7–8 kun oladi: balandlikka akklimatizatsiya chiqishlari va ob-havo uchun zaxira kun majburiy. Baland togʻ yigʻinlari — 10 kundan: dastlabki kunlar moslashishga ketadi, yuklama asta-sekin oshiriladi. Murabbiy bilan togʻ changʻisi lageri — bir hafta, unga Tbilisida bir-ikki kunni qoʻshish qulay.',
+    faq:[
+      ['Elbrus uchun tajriba kerakmi?', 'Alpinizm tajribasi shart emas, lekin yaxshi chidamlilik va togʻ yurishlari tajribasi kerak: choʻqqiga chiqish kuni taxminan 10–12 soat davom etadi. Undan oldin — 4 000 metrdan yuqoriga akklimatizatsiya chiqishlari va kramponlar hamda muz boltasi bilan ishlash boʻyicha mashgʻulotlar.'],
+      ['Elbrusga qachon chiqqan ma’qul?', 'Iyundan sentabrgacha, eng barqaror ob-havo oynalari — iyul va avgustda. Mavsumdan tashqari koʻtarilish faqat tajribali gidlar bilan mumkin va u kuchli shamol hamda ayozda oʻtadi. Choʻqqiga chiqish haqidagi qarorni har doim gid qabul qiladi.'],
+      ['Viza kerakmi?', 'Elbrus va Kislovodskka safar uchun Oʻzbekiston fuqarolariga viza kerak emas: ular Rossiyaga vizasiz kiradi. Boshqa pasportlar uchun Rossiya vizasi talab qilinishi mumkin, koʻplab davlatlar uchun u elektron shaklda beriladi. Qolgan marshrutlar — Armaniston va Gruziya — uchun qoidalar pasportga bogʻliq, ularni sizning pasportingizga qarab tekshirib beramiz.'],
+      ['Tsaxkadzor yigʻinlar uchun nimasi bilan yaxshi?', 'Bu taxminan 1 850 m balandlikdagi oʻrta togʻlik: ekstremal sharoitlarsiz balandlikda yuklama, yonginasida stadion, hovuz va togʻ soʻqmoqlari. Kislovodsk pastroqda, 900–1 400 m balandlikda joylashgan va balandlikda mashq qilish boʻyicha ilk tajriba uchun mos.']
+    ] },
   'central-asia':{ name:'Markaziy Osiyo', title:'Markaziy Osiyo: Olmaotada boks va Oʻzbekiston togʻlari',
     intro:'ERKAK vatani: Olmaotadagi Qozogʻiston boks maktabi, Gʻarbiy Tyan-Shan togʻlari va Chimyondagi mumiyo yigʻiladigan joylar.',
     season:'May–oktabr — togʻlarda; boks — bahor va kuzda.',
-    access:'Olmaota va Toshkentga Dubay, Istanbul va Moskvadan toʻgʻridan-toʻgʻri reyslar.' },
+    access:'Olmaota va Toshkentga Dubay, Istanbul va Moskvadan toʻgʻridan-toʻgʻri reyslar.',
+    why:'Markaziy Osiyo — ERKAK vatani, kuchli sport maktablari va baland togʻlar mintaqasi. Olmaota — olimpiya va jahon chempionlarini yetishtirgan Qozogʻiston boks maktabining poytaxti. Bu yerda olimpiya zaxirasi murabbiylari qoʻlida mashq qilish, dam olish kuni esa Ili Olatovi togʻlariga chiqish mumkin. Toshkentdan ikki soatlik masofada Gʻarbiy Tyan-Shan boshlanadi: Katta Chimyon (3 309 m), Beldersoy va Pskom daralari, Chorvoq suv ombori, yongʻoqzorlar va togʻ daryolari. Shu yerda mumiyo — qoʻllanish an’anasi qadimiy boʻlgan smolasimon togʻ moddasi — ham yigʻiladi; yigʻish joylariga safar — bu avvalo togʻ marshruti.',
+    months:[
+      '**Aprel–iyun** — yam-yashil togʻlar va gullash pallasi, piyoda yurishlar uchun qulay; Olmaotada — bahorgi boks yigʻinlari mavsumi.',
+      '**Iyul–avgust** — Toshkentda +40 °C gacha, togʻlarda 10–15 daraja salqinroq: Pskom va baland dovonlar uchun eng yaxshi vaqt.',
+      '**Sentabr–oktabr** — iliq va quruq, mevalar mavsumi; Olmaotada yana yigʻinlar.',
+      '**Noyabr–mart** — togʻlarda qor, Chimyon va Shimbulak togʻ changʻisi kurortlari sifatida ishlaydi; Olmaotada qishda smog boʻladi.'
+    ],
+    route:[
+      '**Olmaota (ALA)** — aeroport markazdan 30–40 daqiqalik masofada, Medeu va Shimbulakkacha — yana yarim soatcha.',
+      '**Toshkent (TAS)** — Chimyon va Chorvoqqacha 1,5–2 soat (taxminan 80 km). Qirgʻiziston chegarasi yaqinidagi marshrutlar uchun chegara zonasiga ruxsatnoma kerak, u oldindan rasmiylashtiriladi.',
+      '**Shaharlar oraligʻida** — Olmaota — Toshkent parvozi bir yarim soatcha davom etadi, uni lager va togʻlar orasiga qoʻyish qulay.'
+    ],
+    days:'Boks lageri — bir hafta: kuniga ikki mashgʻulot va tiklanish uchun vaqt. Oʻzbekiston togʻlari — 5–6 kun, mumiyo izidan safar — 2–3 kun. Ularni Toshkent va Samarqand bilan 10 kunlik bitta safarga birlashtirish, Olmaotadagi boksni esa Olatov togʻlari bilan qoʻshish qulay.',
+    faq:[
+      ['Boks lageri yangi boshlovchiga toʻgʻri keladimi?', 'Ha, agar asosiy jismoniy tayyorgarlik boʻlsa: murabbiy texnikani noldan qoʻyadi, sparringlar — faqat darajaga qarab va xohishga koʻra. Tajribali bokschilarga lager lapada va juftlikda zich hajmdagi ishni beradi.'],
+      ['Oʻzbekiston togʻlariga qachon borgan ma’qul?', 'Maydan oktabrgacha. Yozda Toshkentda +40 °C gacha, togʻlarda esa ancha salqinroq; noyabrdan martgacha dovonlarda qor yotadi.'],
+      ['Viza kerakmi?', 'Rossiya, Qozogʻiston va Oʻzbekiston fuqarolari bu davlatlar oʻrtasida vizasiz qatnaydi. Boshqa koʻplab pasportlar uchun Qozogʻiston va Oʻzbekistonda 30 kungacha vizasiz rejim amal qiladi — sizning pasportingiz uchun tekshirib beramiz.'],
+      ['ERKAK nimani anglatadi?', 'ERKAK — bu shunchaki erkak, tarjimaga hojat yoʻq. Shuning uchun Markaziy Osiyo ERKAK uchun ekzotika emas, balki brendning vatani.']
+    ] },
   russia:{ name:'Oltoy va Kamchatka', title:'Oltoy va Kamchatka: erkaklar retritlari, otliq sayr va vulqonlar',
     intro:'Rossiyaning yovvoyi tabiati: Oltoyda erkaklar retritlari va otda sayohatlar, Kamchatka vulqonlari va Geyzerlar vodiysi, haqiqiy rus hammomi.',
     season:'Iyul–sentabr; hammom — oktabr–mart.',
-    access:'Barnaul yoki Gorno-Altaysk; Petropavlovsk-Kamchatskiy. Chet elliklar uchun: xorijiy kartalar Rossiyada ishlamaydi, jumladan Oʻzbekiston banklarining Visa/Mastercard kartalari ham.' },
+    access:'Barnaul yoki Gorno-Altaysk; Petropavlovsk-Kamchatskiy. Chet elliklar uchun: xorijiy kartalar Rossiyada ishlamaydi, jumladan Oʻzbekiston banklarining Visa/Mastercard kartalari ham.',
+    why:'Oltoy va Kamchatka — yovvoyi tabiat va bepoyon kengliklarni izlab boradiganlar uchun. Oltoyda — Katun daryosi boʻyida erkaklar retritlari, dovonlar orqali muzlik koʻllariga otda sayohatlar, gulxan yonida tunash va haqiqiy rus hammomi. Kamchatka — vulqonlar va ayiqlar oʻlkasi: Avachinskiy yoki Goreliy vulqoniga chiqish, Geyzerlar vodiysi va Uzon kalderasida vertolyot kuni, rafting va losos ovi. Ikkala hudud ham yaxshi jismoniy tayyorgarlik va oddiy turmush sharoitiga tayyorlikni talab qiladi: aloqa hamma joyda ham yoʻq, togʻlarda ob-havo tez oʻzgaradi.',
+    months:[
+      '**May–iyun** — Oltoyda iliq, lekin bu kanalar faolligining choʻqqisi: kana ensefalitiga qarshi emlashni shifokor bilan oldindan muhokama qilgan ma’qul.',
+      '**Iyul–avgust** — asosiy mavsum: dovonlar ochiq, Kamchatkada losos uvildiriq tashlaydi va ayiqlar daryolarga chiqadi.',
+      '**Sentabr** — Oltoyda oltin kuz va odam kamroq; Kamchatkada — qor tushguncha soʻnggi koʻtarilishlar.',
+      '**Oktabr–mart** — hammom mavsumi; Oltoyda −30 °C gacha sovuq, koʻplab togʻ marshrutlari yopiq.'
+    ],
+    route:[
+      '**Oltoy** — Moskvadan Gorno-Altaysk (RGK) va Barnaulga (BAX) toʻgʻridan-toʻgʻri reyslar; Gorno-Altayskdan Chemalgacha taxminan 1,5 soat, Barnauldan — 4–5 soat.',
+      '**Kamchatka** — Moskvadan Petropavlovsk-Kamchatskiyga (PKC) parvoz taxminan 9 soat; Geyzerlar vodiysiga vertolyotda bir soatcha uchiladi va faqat parvozga yaroqli ob-havoda.',
+      '**Chet elliklar uchun** — Oʻzbekiston fuqarolariga Rossiyaga viza kerak emas; boshqa pasportlar uchun Rossiya vizasi talab qilinishi mumkin, koʻplab davlatlar uchun u elektron. Xorijiy Visa va Mastercard kartalari ishlamaydi, naqd pul oling.'
+    ],
+    days:'Oltoyda otda sayohat va erkaklar retriti — 5–7 kun va yoʻl uchun yana bir kun. Kamchatkaga 10 kundan kamga borishga arzimaydi: parvoz uzoq, vertolyotlar va koʻtarilishlar esa ob-havoga bogʻliq, shuning uchun dasturda moslashuvchan kunlar bor. Bugʻ ustasi bilan hammom — dam olish kunlari formati.',
+    faq:[
+      ['Kamchatkaga qachon borgan ma’qul?', 'Iyuldan sentabrgacha: vulqonlarda qor eriydi, vertolyotlar uchadi, avgustda esa uvildiriq tashlash choʻqqisi va ayiqlarni koʻrish uchun eng yaxshi vaqt.'],
+      ['Ot minish tajribasi kerakmi?', 'Yoʻq: otlar chavandozga moslab tanlanadi, birinchi kuni yoʻlboshchi egarda oʻtirish va otni boshqarishni tushuntiradi. Lekin egarda kuniga 4–6 soat oʻtkaziladi, shuning uchun umumiy chidamlilik kerak.'],
+      ['Xorijiy kartalar ishlaydimi?', 'Yoʻq: Rossiyadan tashqarida chiqarilgan Visa va Mastercard kartalari ishlamaydi. Naqd pul oling — dollar yoki yevro yirik shaharlardagi banklarda almashtiriladi.'],
+      ['Bu qanchalik xavfsiz?', 'Marshrutlarni mahalliy gidlar olib boradi, guruhlar Rossiya Favqulodda vaziyatlar vazirligida roʻyxatdan oʻtadi. Kamchatkaning ayiqlar yashaydigan hududlarida faqat gid bilan yuriladi va uning qoidalariga amal qilinadi; Beluxa tomon marshrutlar uchun chegara zonasiga ruxsatnoma kerak.']
+    ] },
   'east-africa':{ name:'Sharqiy Afrika', title:'Sharqiy Afrika: Kilimanjaro, safari va Itenda yugurish',
     intro:'Afrika tomi, Buyuk migratsiya va yugurish boʻyicha jahon chempionlari shahri — qit’adagi uchta asosiy erkaklar sarguzashti.',
     season:'Yanvar–mart va iyun–oktabr; Masai-Marada migratsiya — iyul–oktabr.',
-    access:'Kilimanjaro va Nayrobi aeroportlari; Keniya va Tanzaniyaning elektron vizalari.' },
+    access:'Kilimanjaro va Nayrobi aeroportlari; Keniya va Tanzaniyaning elektron vizalari.',
+    why:'Sharqiy Afrika — katta sarguzasht va chidamlilikni halol sinash uchun. Kilimanjaro (5 895 m) — Afrikaning eng baland nuqtasi, unga texnik alpinizmsiz chiqiladi: bu katta balandlikdagi trekking. Keniyadagi taxminan 2 400 m balandlikda joylashgan Itenni «chempionlar uyi» deyishadi: bu yerda dunyoning eng kuchli stayerlari yashaydi va mashq qiladi, havaskor esa mahalliy guruhlar bilan oʻsha tuproq yoʻllarda yugurishi mumkin. Masai-Mara va Serengetidagi safari esa gnu antilopalari va zebralarning Buyuk migratsiyasini koʻrish imkoniyati.',
+    months:[
+      '**Yanvar–mart** — quruq va iliq; bu paytda Serengeti janubida gnu antilopalari bolalaydi.',
+      '**Aprel–may** — uzoq yomgʻirlar mavsumi: Kilimanjaro soʻqmoqlari sirpanchiq, milliy bogʻlardagi lojlarning bir qismi yopiq.',
+      '**Iyun–oktabr** — quruq mavsum va koʻtarilish uchun eng yaxshi vaqt; Masai-Marada Buyuk migratsiya — iyuldan oktabrgacha.',
+      '**Noyabr–dekabr** — qisqa yomgʻirlar, jalalar koʻpincha kunning ikkinchi yarmida yogʻadi.'
+    ],
+    route:[
+      '**Kilimanjaro** — JRO aeroporti, Moshigacha taxminan bir soat.',
+      '**Iten** — Nayrobi — Eldoret (EDL) parvozi taxminan bir soat, soʻng mashinada 40–50 daqiqa.',
+      '**Masai-Mara** — Nayrobidan kichik samolyotda taxminan bir soat yoki yoʻl orqali 5–6 soat.',
+      '**Hujjatlar** — Keniya uchun eTA elektron ruxsatnomasi, Tanzaniya uchun elektron viza; ikkalasi ham uchishdan oldin onlayn rasmiylashtiriladi.'
+    ],
+    days:'Machame marshruti boʻyicha koʻtarilish — togʻda 7 kun, bunga qoʻshimcha koʻtarilishdan oldin va keyin Moshida tunashlar. Itendagi baland togʻ yigʻinlari — ikki haftadan: birinchi hafta balandlikka moslashishga ketadi. Safari — taxminan bir hafta, uni koʻtarilishdan keyin dam olish sifatida qoʻyish qulay. Hammasi birga — taxminan uch hafta.',
+    faq:[
+      ['Kilimanjaro uchun alpinizm tajribasi kerakmi?', 'Yoʻq: Machame marshruti — bitta oson qoyali qismi, Barranko devori bor trekking. Asosiy xavf — balandlik, shuning uchun sekin sur’at va akklimatizatsiya muhim, salomatlik haqida esa shifokor bilan oldindan gaplashib olgan ma’qul.'],
+      ['Kilimanjaroga qachon chiqqan ma’qul?', 'Yanvardan martgacha va iyundan oktabrgacha, quruq mavsumlarda. Aprel–mayda uzoq yomgʻirlar yogʻadi: koʻtarilish mumkin, lekin ogʻirroq.'],
+      ['Buyuk migratsiyani qachon tomosha qilish mumkin?', 'Masai-Marada — iyuldan oktabrgacha, Mara daryosidan kechib oʻtishlar koʻpincha avgust–sentabrda boʻladi. Kechuvni hech kim kafolatlay olmaydi, lekin gidlar qayerda kutish kerakligini biladi.'],
+      ['Emlashlar kerakmi?', 'Keniyadan Tanzaniyaga oʻtishda sariq isitmaga qarshi emlash sertifikatini talab qilishlari mumkin. Emlashlar roʻyxati va profilaktikani safardan 4–6 hafta oldin shifokor bilan muhokama qiling.']
+    ] },
   europe:{ name:'Yevropa', title:'Yevropa: Shotlandiyada golf, tennis, velosport va ochlik kurslari',
     intro:'Yevropa klassikasi: Sent-Endryus, Mayorkadagi tennis akademiyasi va velosport yigʻinlari, Germaniya va Avstriyaning ochlik klinikalari.',
     season:'Bahor va kuz; Shotlandiya — may–sentabr.',
-    access:'Shengen vizasi; Buyuk Britaniya uchun — pasportga qarab viza yoki ETA elektron ruxsatnomasi, biz tekshirib beramiz.' },
+    access:'Shengen vizasi; Buyuk Britaniya uchun — pasportga qarab viza yoki ETA elektron ruxsatnomasi, biz tekshirib beramiz.',
+    why:'Yevropa — har bir yoʻnalishi uzoq tarixga ega maktabga tayangan klassika. Shotlandiyadagi Sent-Endryus golf vatani hisoblanadi: Old Courseda olti yuz yildan ortiq vaqtdan beri oʻynashadi, yonida esa yana bir nechta klassik links maydonlari bor. Mayorka va Jirona — professional velojamoalar bahorda yigʻinlarga keladigan joylar: togʻ koʻtarilishlari, tekis asfalt va moʻtadil iqlim. Mayorkada kattalar dasturiga ega tennis akademiyasi ishlaydi. Germaniya va Avstriya klinikalari yuz yilga yaqin tarixga ega Buxinger va Mayr usullari boʻyicha shifokorlar nazoratida ochlik kurslarini oʻtkazadi.',
+    months:[
+      '**Fevral–may** — Mayorka va Jironada velosport yigʻinlari mavsumi: +15…22 °C va turistik choʻqqigacha boʻsh yoʻllar.',
+      '**May–sentabr** — Shotlandiyada golf: kun uzun, iyunda deyarli soat 23 gacha yorugʻ.',
+      '**Sentabr–noyabr** — Mayorkada yana velosiped va tennis, dengiz hali iliq.',
+      '**Yil boʻyi** — Germaniya va Avstriya klinikalarida ochlik dasturlari.'
+    ],
+    route:[
+      '**Mayorka** — Palma aeroporti (PMI); orolning shimolidagi Alkudiya va Polyensa velosiped bazalarigacha taxminan bir soat.',
+      '**Jirona** — oʻz aeroporti (GRO) yoki Barselona (BCN), u yerdan taxminan 1–1,5 soat.',
+      '**Sent-Endryus** — Edinburg aeroportidan (EDI) mashinada taxminan 1,5 soat.'
+    ],
+    days:'Velosport yigʻinlari va tennis lageri — bir hafta. Ochlik dasturi — 7 kundan, tayyorgarlik kunlari va odatiy ovqatlanishga bosqichma-bosqich qaytish kunlari bilan birga. Shotlandiyada golf uchun 5–7 kun ajrating: faqat Old Course emas, Sent-Endryus atrofidagi bir nechta maydonda oʻynash uchun.',
+    faq:[
+      ['Old Courseda oʻynash mumkinmi?', 'Ha, bu hamma uchun ochiq maydon. Start vaqti oldindan bron qilinadi yoki har kungi qur’a (ballot) orqali olinadi; tasdiqlangan gandikap kerak, erkaklarda — 24 dan yuqori emas. Yakshanba kunlari Old Course odatda oʻyin uchun yopiq.'],
+      ['Ochlik xavfsizmi?', 'Ochlik faqat klinika shifokorlari nazoratida oʻtadi: boshlashdan oldin — koʻrik va tahlillar, usulning qarshi koʻrsatmalari bor. Ruxsat berish haqidagi qarorni ERKAK emas, klinika shifokori qabul qiladi.'],
+      ['Velosport yigʻinlariga qachon borgan ma’qul?', 'Fevraldan maygacha va sentabr–oktabrda. Yozda Mayorkada issiq va turistlar koʻp, qishda esa ob-havo oʻzgaruvchan.'],
+      ['Viza kerakmi?', 'Koʻplab davlatlar fuqarolariga Buyuk Britaniyaga kirish uchun ETA elektron ruxsatnomasi kerak, Shengen qoidalari esa pasportga bogʻliq. Ikkala yoʻnalish boʻyicha talablarni sizning pasportingizga qarab tekshirib beramiz.']
+    ] },
   'east-asia':{ name:'Yaponiya va Koreya', title:'Yaponiya va Koreya: onsenlar, check-up va kosmetologiya',
     intro:'Issiq buloqli yapon ryokanlari, Seulning yetakchi shifoxonalaridagi check-uplar va teri parvarishining Koreya protokollari.',
     season:'Bahor va kuz; onsenlar — noyabrdan martgacha.',
-    access:'Yaponiya va Koreyaga kirish qoidalari pasportga bogʻliq — biz tekshirib beramiz.' },
+    access:'Yaponiya va Koreyaga kirish qoidalari pasportga bogʻliq — biz tekshirib beramiz.',
+    why:'Yaponiya va Koreya — aniqlik va servisni qadrlaydiganlar uchun. Seulda yirik shifoxonalar ikki kunda batafsil check-up oʻtkazadi: tahlillar, endoskopiya, KT va MRT, kardiodiagnostika va natijalar boʻyicha konsultatsiya. Koreya kosmetologiyasi erkaklar terisi bilan azaldan ishlaydi: dermatolog konsultatsiyasi, koʻrsatmalarga koʻra apparat muolajalari va uyda bemalol davom ettirsa boʻladigan parvarish. Yaponiyada — onsenli, ya’ni issiq buloqli ryokanlar, kayseki kechki ovqati hamda hammom va dam olishning koʻp asrlik madaniyati. Ikkala mamlakatda transport jadvalga aniq amal qiladi, ular oʻrtasidagi parvoz esa ikki soatcha davom etadi.',
+    months:[
+      '**Mart–may** — bahor: sakura mart oxiri — aprel boshida gullaydi, Seulda sayr qilish va tekshiruvlardan oʻtish qulay.',
+      '**Iyun–avgust** — ikkala mamlakatda yomgʻirlar mavsumi va nam jazirama; dasturlar davom etadi, lekin safar uchun bu eng yaxshi vaqt emas.',
+      '**Sentabr–noyabr** — eng yaxshi kuz: quruq va ochiq havo, noyabrda Kioto va Hakoneda zarang barglari qizaradi.',
+      '**Dekabr–fevral** — sovuq va ochiq havo, onsenlar uchun eng yaxshi vaqt. Kosmetologiya odatda quyosh kamroq boʻladigan oktabrdan aprelgacha rejalashtiriladi.'
+    ],
+    route:[
+      '**Seul** — Inchxon aeroporti (ICN); AREX ekspressi Seul stansiyasigacha taxminan 45 daqiqa yuradi.',
+      '**Hakone** — Tokiodagi Shinjuku stansiyasidan Romancecar poyezdida taxminan 1,5 soat.',
+      '**Kioto** — Tokiodan Shinkansen poyezdida taxminan 2 soat 15 daqiqa yoki Kansay aeroportidan (KIX) Haruka ekspressida 75 daqiqa.',
+      '**Mamlakatlar oraligʻida** — Seul — Tokio parvozi taxminan 2,5 soat.'
+    ],
+    days:'Seulda check-up ikki kun oladi, lekin uch-toʻrt kun ajratgan ma’qul: shifokor konsultatsiyasi barcha natijalar tayyor boʻlganda belgilanadi. Kosmetologiyaga taxminan 5 kun, onsenlarga — 4–5 kun kerak. Ikkala mamlakat bitta safarda — 10–12 kun: avval Seulda tekshiruv va muolajalar, soʻng Yaponiyada dam olish.',
+    faq:[
+      ['Yaponiya va Koreyaga viza kerakmi?', 'Ikkala mamlakatga kirish qoidalari pasportga bogʻliq — ularni sizning pasportingiz uchun tekshirib beramiz. Ba’zi pasportlar egalariga Koreya uchun K-ETA elektron ruxsatnomasi kerak, u safardan oldin rasmiylashtiriladi.'],
+      ['Koreys tilini bilmasdan check-updan oʻtish mumkinmi?', 'Ha: yirik shifoxonalarning xalqaro markazlarida koordinatorlar va tarjimonlar ishlaydi, xulosa ingliz tilida beriladi. Biz Koreyada roʻyxatdan oʻtgan tibbiy turizm agentlari orqali ishlaymiz.'],
+      ['Tatuirovka bilan onsenga kiritishadimi?', 'Koʻplab umumiy onsenlarda tatuirovka taqiqlangan. Xususiy onsenlari bor ryokanlar ham mavjud — bu siz uchun muhim boʻlsa, aynan shularni tanlaymiz.'],
+      ['Qachon borgan ma’qul?', 'Bahor va kuzda — Seul va Yaponiya boʻylab sayohatlar uchun; noyabrdan martgacha — onsenlar uchun. Yozda issiq va nam, iyun–iyulda — yomgʻirlar mavsumi.']
+    ] },
   nepal:{ name:'Nepal' }, india:{ name:'Hindiston' }, jordan:{ name:'Iordaniya' }, maldives:{ name:'Maldiv orollari' }, istanbul:{ name:'Istanbul' }, online:{ name:'Onlayn' }
 };

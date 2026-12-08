@@ -55,7 +55,7 @@ export const ui = {
   quiz:{ back:'上一步', next:'下一步' },
   fishing:{ segCta:'定制我的方案', map:{ allowed:'允许垂钓', banned:'禁止垂钓', aria:'安达曼海示意图：合法钓点与禁钓区', phuket:'普吉岛', thailand:'泰国', sea:'安达曼海', pier:'查龙码头' } },
   tour:{ group:'人数', format:'形式', why:'为什么选这种形式', species:'目标鱼种', day:'当天安排', incl:'费用包含', excl:'费用不含', where:'钓点', upsell:'可加选', deposit:'预付款', cancel:'取消政策', cancelVal:'提前 7 天免费取消', cta:'查询档期', relKicker:'相似行程', relTitle:'这些*也可能适合您*' },
-  dest:{ programs:'项目数', dirs:'方向数', from:'起价', live:'现可预订', seasonKicker:'季节', season:'何时前往', accessKicker:'交通', access:'如何抵达', listKicker:'项目', listTitle:'{name}：*可以体验的一切*' },
+  dest:{ programs:'项目数', dirs:'方向数', from:'起价', live:'现可预订', seasonKicker:'季节', season:'何时前往', accessKicker:'交通', access:'如何抵达', listKicker:'项目', listTitle:'{name}：*可以体验的一切*', why:'为什么选择{name}', days:'安排几天合适', faqTitle:'{name}常见问题' },
   faq:{ kicker:'常见问题' },
   legal:{ kicker:'法律文件', updated:'版本日期' }
 };

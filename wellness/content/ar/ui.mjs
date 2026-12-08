@@ -56,7 +56,7 @@ export const ui = {
   quiz:{ back:'رجوع', next:'التالي' },
   fishing:{ segCta:'اطلب خيارًا مخصصًا', map:{ allowed:'الصيد مسموح', banned:'الصيد ممنوع', aria:'خريطة بحر أندامان: مواقع الصيد المسموح بها والمناطق المحظورة', phuket:'بوكيت', thailand:'تايلاند', sea:'بحر أندامان', pier:'شالونغ' } },
   tour:{ group:'المجموعة', format:'النوع', why:'لماذا هذا الخيار', species:'ماذا نصطاد', day:'كيف يمضي اليوم', incl:'مشمول', excl:'غير مشمول', where:'أين نصطاد', upsell:'إضافات اختيارية', deposit:'الدفعة المقدمة', cancel:'الإلغاء', cancelVal:'مجاني قبل 7 أيام', cta:'تحقق من توفر الموعد', relKicker:'رحلات مشابهة', relTitle:'قد *يناسبك* أيضًا' },
-  dest:{ programs:'عدد البرامج', dirs:'عدد المجالات', from:'الأسعار تبدأ من', live:'متاح للحجز الآن', seasonKicker:'الموسم', season:'متى تسافر', accessKicker:'التنقل', access:'كيف تصل', listKicker:'البرامج', listTitle:'{name}: *كل* ما يمكنك القيام به' },
+  dest:{ programs:'عدد البرامج', dirs:'عدد المجالات', from:'الأسعار تبدأ من', live:'متاح للحجز الآن', seasonKicker:'الموسم', season:'متى تسافر', accessKicker:'التنقل', access:'كيف تصل', listKicker:'البرامج', listTitle:'{name}: *كل* ما يمكنك القيام به', why:'لماذا {name}', days:'كم يومًا تحتاج', faqTitle:'أسئلة شائعة عن {name}' },
   faq:{ kicker:'أسئلة' },
   legal:{ kicker:'الوثائق', updated:'نسخة بتاريخ' }
 };
