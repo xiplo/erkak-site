@@ -42,7 +42,7 @@ export function hub(C){
 <section class="hero">
   <div class="wrap">
     <div class="hero-media">
-    ${photo('hero', { sizes:'(max-width:1240px) 100vw, 1200px', eager:true })}
+    ${photo('hero', { sizes:'(max-width:1240px) 100vw, 1200px', eager:true, alt:'ERKAK — ' + C.L.ui.brand.tag })}
     <div class="hero-copy">
       <h1 class="display">${C.code === 'zh' || C.code === 'ja' ? T(C, H.title).replace(/。(?!<\/em>)/g, '。<br>') : C.code === 'ko' ? T(C, H.title).replace(/\. (?!<\/em>)/g, '.<br>') : C.code === 'th' ? T(C, H.title).replace(/ (?![^<>]*>)/g, '<br>') : T(C, H.title)}</h1>
       <p class="lede">${T(C, I.t('hub.lede', { n:C.items.length, d:C.dirs.length }))}</p>
@@ -100,7 +100,7 @@ export function hub(C){
 <section class="sec" aria-labelledby="h-fish">
   <div class="wrap">
     <div class="feature rv">
-      <div class="feature-ph">${photo('fishing-hero', { sizes:'(max-width:900px) 100vw, 600px' })}</div>
+      <div class="feature-ph">${photo('fishing-hero', { sizes:'(max-width:900px) 100vw, 600px', alt:C.dir.fishing.name })}</div>
       <div class="feature-copy">
         <h2 class="h2" id="h-fish">${T(C, H.fish.title)}</h2>
         <p class="lede">${T(C, H.fish.lede)}</p>
@@ -189,8 +189,9 @@ export function hub(C){
   </div>
 </section>`;
   const lds = [
-    { '@context':'https://schema.org', '@type':'Organization', '@id':C.SITE.origin + '/#org', name:'ERKAK', url:C.SITE.origin + '/', logo:C.SITE.origin + '/apple-touch-icon.png', description:H.orgDesc,
-      ...(C.SITE.contacts.email ? { email:C.SITE.contacts.email } : {}), contactPoint:[{ '@type':'ContactPoint', contactType:'customer service', availableLanguage:C.langs.map(l => l.hreflang), ...(C.SITE.contacts.email ? { email:C.SITE.contacts.email } : {}) }] },
+    { '@context':'https://schema.org', '@type':'Organization', '@id':C.SITE.origin + '/#org', name:'ERKAK', url:C.SITE.origin + '/', logo:C.SITE.origin + '/icon-512.png', description:H.orgDesc, foundingDate:String(C.SITE.founded),
+      ...(C.SITE.social.length ? { sameAs:C.SITE.social } : {}),
+      ...(C.SITE.contacts.email ? { email:C.SITE.contacts.email } : {}), contactPoint:[{ '@type':'ContactPoint', contactType:'customer service', ...(C.SITE.contacts.whatsapp ? { telephone:'+' + C.SITE.contacts.whatsapp } : {}), availableLanguage:C.langs.map(l => l.hreflang), ...(C.SITE.contacts.email ? { email:C.SITE.contacts.email } : {}) }] },
     { '@context':'https://schema.org', '@type':'WebSite', '@id':C.SITE.origin + '/#site', name:'ERKAK', url:C.SITE.origin + C.path('hub'), inLanguage:C.L.meta.htmlLang, publisher:ORG(C) },
     { '@context':'https://schema.org', '@type':'ItemList', name:H.top.title.replace(/\*/g, ''), itemListElement:C.items.map(p => ({ '@type':'ListItem', position:p.rank, url:C.SITE.origin + p.href, name:p.title.replace(/\*/g, '') })) },
     faqLd(H.faq)
@@ -207,7 +208,7 @@ export function direction(C, d){
   const others = C.dirs.filter(x => x.id !== d.id);
   const body = `
 <section class="phero">
-  <div class="wrap${hasPhoto('dir/' + d.id) ? ' has-ph' : ''}">${hasPhoto('dir/' + d.id) ? `<figure class="phero-ph">${photo('dir/' + d.id, { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200 })}</figure>` : ''}
+  <div class="wrap${hasPhoto('dir/' + d.id) ? ' has-ph' : ''}">${hasPhoto('dir/' + d.id) ? `<figure class="phero-ph">${photo('dir/' + d.id, { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200, alt:d.name })}</figure>` : ''}
     <div class="phero-copy">
       ${crumbs(C, [[I.t('nav.dirs'), C.path('hub') + '#dirs'], [d.name, C.path('dir:' + d.id)]])}
       <h1 class="h1">${T(C, d.name)}</h1>
@@ -245,7 +246,7 @@ export function program(C, p){
   const cr = [[d.name, C.path('dir:' + d.id)], [p.title.replace(/\*/g, ''), p.href]];
   const body = `
 <section class="phero">
-  <div class="wrap${hasPhoto('dir/' + p.dir) ? ' has-ph' : ''}">${hasPhoto('dir/' + p.dir) ? `<figure class="phero-ph">${photo('dir/' + p.dir, { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200 })}</figure>` : ''}
+  <div class="wrap${hasPhoto('dir/' + p.dir) ? ' has-ph' : ''}">${hasPhoto('dir/' + p.dir) ? `<figure class="phero-ph">${photo('dir/' + p.dir, { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200, alt:C.dir[p.dir].name })}</figure>` : ''}
     <div class="phero-copy">
       ${crumbs(C, cr)}
       <h1 class="h1">${T(C, p.title)}</h1>
@@ -299,7 +300,7 @@ export function fishing(C){
   <div class="wrap">
     ${crumbs(C, [[d.name, C.path('dir:fishing')]])}
     <div class="hero-media">
-    ${photo('fishing-hero', { sizes:'(max-width:1240px) 100vw, 1200px', eager:true })}
+    ${photo('fishing-hero', { sizes:'(max-width:1240px) 100vw, 1200px', eager:true, alt:C.dir.fishing.name })}
     <div class="hero-copy">
       <h1 class="display">${T(C, F.title)}</h1>
       <p class="lede">${T(C, F.lede)}</p>
@@ -403,7 +404,7 @@ export function tour(C, t){
   const cr = [[d.name, C.path('dir:fishing')], [t.title, t.href]];
   const body = `
 <section class="phero">
-  <div class="wrap${hasPhoto('fishing-hero') ? ' has-ph' : ''}">${hasPhoto('fishing-hero') ? `<figure class="phero-ph">${photo('fishing-hero', { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200 })}</figure>` : ''}
+  <div class="wrap${hasPhoto('fishing-hero') ? ' has-ph' : ''}">${hasPhoto('fishing-hero') ? `<figure class="phero-ph">${photo('fishing-hero', { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200, alt:C.dir.fishing.name })}</figure>` : ''}
     <div class="phero-copy">
       ${crumbs(C, cr)}
       <h1 class="h1">${T(C, t.title)}</h1>
@@ -457,7 +458,7 @@ export function dest(C, d){
   const guides = C.guides.filter(g => g.related.some(id => list.find(p => p.id === id)));
   const cr = [[I.t('nav.places'), C.path('dests')], [d.name, C.path('dest:' + d.id)]];
   const body = `
-<section class="phero"><div class="wrap${hasPhoto('dest/' + d.id) ? ' has-ph' : ''}">${hasPhoto('dest/' + d.id) ? `<figure class="phero-ph">${photo('dest/' + d.id, { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200 })}</figure>` : ''}
+<section class="phero"><div class="wrap${hasPhoto('dest/' + d.id) ? ' has-ph' : ''}">${hasPhoto('dest/' + d.id) ? `<figure class="phero-ph">${photo('dest/' + d.id, { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200, alt:d.name })}</figure>` : ''}
   <div class="phero-copy">${crumbs(C, cr)}<h1 class="h1">${T(C, d.title)}</h1><p class="lede">${T(C, d.intro)}</p>
     <dl class="facts"><div><dt>${esc(I.t('dest.programs'))}</dt><dd>${I.num(list.length)}</dd></div><div><dt>${esc(I.t('dest.dirs'))}</dt><dd>${I.num(dirs.length)}</dd></div><div><dt>${esc(I.t('dest.from'))}</dt><dd>${I.money(Math.min(...list.map(p => p.usdEq)), 'USD')}</dd></div><div><dt>${esc(I.t('dest.live'))}</dt><dd>${I.num(list.filter(p => p.live).length)}</dd></div></dl></div>
 </div></section>
@@ -505,7 +506,7 @@ export function guide(C, g){
   const rel = g.related.map(id => C.item[id]).filter(Boolean);
   const upd = new Intl.DateTimeFormat(C.I.locale, { day:'numeric', month:'long', year:'numeric' }).format(new Date(g.updated));
   const body = `
-<section class="phero"><div class="wrap${hasPhoto(g.dir ? 'dir/' + g.dir : '') ? ' has-ph' : ''}">${hasPhoto(g.dir ? 'dir/' + g.dir : '') ? `<figure class="phero-ph">${photo(g.dir ? 'dir/' + g.dir : '', { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200 })}</figure>` : ''}
+<section class="phero"><div class="wrap${hasPhoto(g.dir ? 'dir/' + g.dir : '') ? ' has-ph' : ''}">${hasPhoto(g.dir ? 'dir/' + g.dir : '') ? `<figure class="phero-ph">${photo(g.dir ? 'dir/' + g.dir : '', { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200, alt:g.dir ? C.dir[g.dir].name : '' })}</figure>` : ''}
   <div class="phero-copy">${crumbs(C, cr)}<h1 class="h1">${T(C, G.title)}</h1><p class="lede">${T(C, G.desc)}</p>
     <p class="byline"><span>${esc(I.t('guides.by'))}</span><span>${esc(I.t('guides.updated'))} ${esc(upd)}</span><span>${esc(G.read)}</span></p></div>
 </div></section>
@@ -527,7 +528,7 @@ export function about(C){
   const I = C.I, A = C.L.about;
   const cr = [[I.t('nav.about'), C.path('about')]];
   const body = `
-<section class="phero"><div class="wrap has-ph"><figure class="phero-ph">${photo('dir/adventure', { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200 })}</figure><div class="phero-copy">
+<section class="phero"><div class="wrap has-ph"><figure class="phero-ph">${photo('dir/adventure', { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200, alt:C.dir.adventure.name })}</figure><div class="phero-copy">
   ${crumbs(C, cr)}<h1 class="h1">${T(C, A.title)}</h1><p class="lede">${T(C, A.lede)}</p>
 </div></div></section>
 <section class="sec"><div class="wrap manifest"><div class="rv"><blockquote style="margin-block-start:26px">${T(C, A.story.quote)}</blockquote></div><aside class="rv" style="--d:2">${A.story.text.map(p => `<p>${T(C, p)}</p>`).join('')}</aside></div></section>
@@ -685,7 +686,7 @@ export function privateConcierge(C){
 <section class="hero hero-private">
   <div class="wrap">
     <div class="hero-media">
-    ${photo('dest/phuket', { sizes:'(max-width:1240px) 100vw, 1200px', eager:true })}
+    ${photo('dest/phuket', { sizes:'(max-width:1240px) 100vw, 1200px', eager:true, alt:C.dest.phuket.name })}
     <div class="hero-copy">
       <span class="badge badge-glass">${esc(R.badge)}</span>
       <h1 class="display">${T(C, R.title)}</h1>

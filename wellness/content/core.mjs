@@ -13,6 +13,9 @@ export const SITE = {
   // иначе кнопка честно сообщит, что оплата недоступна, и отправит обычную заявку). deposit — доля предоплаты.
   payments: { stripe:true, deposit:1 },
   verify: { yandex:'', google:'', bing:'' },
+  // Официальные страницы бренда (Instagram, YouTube, Telegram-канал, карточка Google Maps): полные адреса.
+  // Попадают в разметку Organization (sameAs) — по ним поисковики и ИИ связывают сайт с брендом.
+  social: [],
   // Единиц валюты за 1 USD. Ориентир для «≈» на сайте; итоговая цена — в подтверждении.
   rates: { USD:1, THB:33.4, RUB:84.3, EUR:0.87, GBP:0.74, AED:3.67, SAR:3.75, CNY:7.1, JPY:150, KRW:1400, KZT:510, UZS:12600, INR:88 },
   currencies: ['USD','THB','EUR','RUB','AED','SAR','CNY','JPY','KRW','UZS','KZT','GBP','INR'],

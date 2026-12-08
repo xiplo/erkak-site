@@ -83,6 +83,12 @@ if (fs.existsSync(IMG)) for (const f of fs.readdirSync(IMG, { recursive:true }))
   const dst = f.startsWith('og/') ? path.join(OUT, 'assets', f) : path.join(OUT, f);
   fs.mkdirSync(path.dirname(dst), { recursive:true }); fs.copyFileSync(src, dst);
 }
+// /favicon.ico: его запрашивают по умолчанию Яндекс и старые браузеры. Это тот же favicon-32.png в контейнере ICO.
+if (fs.existsSync(path.join(IMG, 'favicon-32.png'))) {
+  const png = fs.readFileSync(path.join(IMG, 'favicon-32.png')), h = Buffer.alloc(22);
+  h.writeUInt16LE(1, 2); h.writeUInt16LE(1, 4); h[6] = 32; h[7] = 32; h.writeUInt16LE(1, 10); h.writeUInt16LE(32, 12); h.writeUInt32LE(png.length, 14); h.writeUInt32LE(22, 18);
+  fs.writeFileSync(path.join(OUT, 'favicon.ico'), Buffer.concat([h, png]));
+}
 
 // ── Контекст языка ──────────────────────────────────────────────────
 // Номер для подписи: +90 538 096 88 33 (Турция), +998 99 050 50 70 (Узбекистан), остальные — +код и группы по 3
@@ -216,8 +222,10 @@ fs.writeFileSync(path.join(OUT, '404.html'), rootHead('404 · ERKAK', '<meta nam
 // ── Карты сайта, robots, llms.txt, manifest, IndexNow ──────────────
 const alt = key => SITE.langs.map(c => `<xhtml:link rel="alternate" hreflang="${LANGMETA.find(l => l.code === c).hreflang}" href="${SITE.origin}${route(c, key)}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE.origin}${key === 'hub' ? '/' : route(SITE.defaultLang, key)}"/>`;
 const today = new Date().toISOString().slice(0, 10);
+// Гайды: дата правки текста (g.updated), а не дата сборки — иначе lastmod у всех страниц одинаковый и поисковик ему не верит
+const lastmod = k => k.startsWith('guide:') ? (GUIDES.find(g => 'guide:' + g.id === k) || {}).updated || today : today;
 for (const code of LANGS) {
-  fs.writeFileSync(path.join(OUT, `sitemap-${code}.xml`), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(k => `<url><loc>${SITE.origin}${route(code, k)}</loc><lastmod>${today}</lastmod>${onlyLang ? '' : alt(k)}</url>`).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(path.join(OUT, `sitemap-${code}.xml`), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(k => `<url><loc>${SITE.origin}${route(code, k)}</loc><lastmod>${lastmod(k)}</lastmod>${onlyLang ? '' : alt(k)}</url>`).join('\n')}\n</urlset>\n`);
 }
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LANGS.map(c => `<sitemap><loc>${SITE.origin}/sitemap-${c}.xml</loc><lastmod>${today}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\n# Поисковые и AI-роботы допускаются явно\nUser-agent: OAI-SearchBot\nUser-agent: PerplexityBot\nUser-agent: YandexBot\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
