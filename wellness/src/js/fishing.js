@@ -7,16 +7,15 @@
 
   // Сейчас в сезоне
   var live = $('#live span');
-  if (live && E.season) {
-    var m = new Date().getMonth();
+  var m = new Date().getMonth(), th = $$('th[scope=col][title]')[m]; // название месяца уже есть в календаре ниже
+  if (live && E.season && th) {
+    var cjk = /^(zh|ja)$/.test(E.lang), sep = cjk ? '、' : E.lang === 'ar' ? '، ' : ', ';
     // Название рыбы внутри фразы — со строчной буквы (кроме немецкого и аббревиатур вроде GT)
     var low = function(s){ return E.lang === 'de' || (s.length > 1 && s.charAt(1) !== s.charAt(1).toLocaleLowerCase(E.locale)) ? s : s.charAt(0).toLocaleLowerCase(E.locale) + s.slice(1); };
     var top = function(l){ return E.season.filter(function(r){ return r[1][m] >= l; }).map(function(r){ return low(r[0]); }); };
     var hot = top(3), good = top(2);
-    var mon = new Intl.DateTimeFormat(E.locale, { month:'long' }).format(new Date(2026, m, 15));
-    mon = mon.charAt(0).toLocaleUpperCase(E.locale) + mon.slice(1);
-    var what = hot.length ? fill(U.livePeak, { list:hot.slice(0, 2).join(', ') }) : good.length ? fill(U.liveGood, { list:good.slice(0, 2).join(', ') }) : U.liveFresh;
-    live.textContent = mon + ': ' + what + ' · ' + (E.sea[m] >= 3 ? U.liveCalm : U.liveMonsoon);
+    var what = hot.length ? fill(U.livePeak, { list:hot.slice(0, 2).join(sep) }) : good.length ? fill(U.liveGood, { list:good.slice(0, 2).join(sep) }) : U.liveFresh;
+    live.textContent = th.title + (cjk ? '：' : ': ') + what + '\u00A0· ' + (E.sea[m] >= 3 ? U.liveCalm : U.liveMonsoon);
   }
 
   // Вкладки аудиторий

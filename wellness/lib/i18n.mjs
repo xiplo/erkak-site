@@ -22,10 +22,12 @@ export function makeI18n(L, SITE){
     if (typeof forms === 'string') return forms;
     return forms[pr.select(n)] ?? forms.other ?? forms.many ?? Object.values(forms)[0];
   };
+  // подпись к числу: одна строка на все случаи или «страна|страны|стран»
+  const word = (n, s) => { const [one, few, many] = s.split('|'); return many ? plural(n, { one, few, many, other:few }) : s; };
   const nf = new Intl.NumberFormat(locale);
   const num = n => nf.format(n);
   const moneyFmt = {};
-  const money = (n, cur) => (moneyFmt[cur] ||= new Intl.NumberFormat(locale, { style:'currency', currency:cur, currencyDisplay:'narrowSymbol', maximumFractionDigits:0 })).format(n);
+  const money = (n, cur) => (moneyFmt[cur] ||= new Intl.NumberFormat(locale, { style:'currency', currency:cur, currencyDisplay:'narrowSymbol', maximumFractionDigits:0 })).format(n).replace('US$', '$');
   const toUsd = (n, cur) => n / (SITE.rates[cur] || 1);
   const conv = (n, from, to) => NICE(toUsd(n, from) * (SITE.rates[to] || 1));
   const approx = (n, from, to) => '≈ ' + money(conv(n, from, to), to);
@@ -78,7 +80,7 @@ export function makeI18n(L, SITE){
   };
 
   return {
-    L, code, locale, dir:L.meta.dir || 'ltr', t, plural, count, num, money, conv, approx, months, monthsLong, monthsRange, dur, days, group,
+    L, code, locale, dir:L.meta.dir || 'ltr', t, plural, word, count, num, money, conv, approx, months, monthsLong, monthsRange, dur, days, group,
     typo: s => typo(s, code),
     has: key => get(L.ui, key) != null
   };

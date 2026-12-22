@@ -5,6 +5,7 @@ export default {
   lead:'Auf der Karte finden Sie {n} in ganz Thailand: Meer, Angelparks und Seen. Und die Zonen, in denen Angeln verboten ist.',
   lede:'{n} auf einer Karte: Meer, Angelparks, Seen und Flüsse. Rot markiert sind die Orte, an denen Angeln verboten ist. Wählen Sie Fisch und Monat – die Karte zeigt, wo Sie richtig sind.',
   metaDesc:'Angeln in Thailand: Karte mit {n} im Meer, in Angelparks und an Seen. Saison, Preise und die Nationalparks, in denen Angeln verboten ist.',
+  hint:'Wählen Sie einen Spot auf der Karte: Fische, Saison und Anfahrt erscheinen hier.',
   where:'Wo Sie angeln', what:'Fisch', when:'Monat', anyFish:'Alle Fische', anyMonth:'Alle Monate', whole:'Ganz Thailand', count:'Spots auf der Karte: {n}',
   zoomIn:'Vergrößern', zoomOut:'Verkleinern', areaCta:'Angeln rund um {area}',
   kinds:{ all:'Alle', sea:'Meer', park:'Angelparks', fresh:'Seen und Flüsse', shore:'Vom Ufer', no:'Verboten' },

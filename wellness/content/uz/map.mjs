@@ -5,6 +5,7 @@ export default {
   lead:'Xaritada butun mamlakat boʻylab {n} bor: dengiz, pullik hovuzlar va koʻllar. Baliq ovlash mumkin boʻlmagan hududlar ham belgilangan.',
   lede:'Bu yerda {n} bor: dengiz, pullik hovuzlar, koʻllar va daryolar. Baliq ovlash taqiqlangan joylar qizil rangda. Baliq va oyni tanlang, xarita qayerga borishni koʻrsatadi.',
   metaDesc:'Tailandda baliq ovi xaritasi: {n} — dengiz, pullik hovuzlar, koʻllar, mavsumlar, narxlar va baliq ovlash taqiqlangan milliy bogʻlar.',
+  hint:'Xaritadan nuqtani tanlang: baliq, mavsum va yoʻlni koʻrsatamiz.',
   where:'Qayerda ovlash', what:'Baliq', when:'Oy', anyFish:'Istalgan baliq', anyMonth:'Istalgan oy', whole:'Butun mamlakat', count:'Xaritadagi joylar: {n}',
   zoomIn:'Yaqinlashtirish', zoomOut:'Uzoqlashtirish', areaCta:'Baliq ovi: {area}',
   kinds:{ all:'Barchasi', sea:'Dengiz', park:'Pullik hovuzlar', fresh:'Koʻllar va daryolar', shore:'Qirgʻoqdan', no:'Taqiqlangan' },

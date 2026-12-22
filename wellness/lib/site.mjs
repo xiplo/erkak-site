@@ -42,18 +42,23 @@ export function monthsBar(C, months){
 export const ticks = (C, arr, cls = '') => `<ul class="ticks ${cls}">${arr.map(x => `<li>${T(C, x)}</li>`).join('')}</ul>`;
 
 // ── Карточки ───────────────────────────────────────────────
-// Место в карточке: у программ — город («Пхукет»), у туров — точка ловли («Рача Ной»)
-export const cardPlace = p => { const s = p.type === 't' ? (String(p.where || '').split('·')[1] || p.where || '').trim() : placeShort(p.where); return s.charAt(0).toUpperCase() + s.slice(1); };
+// Место в карточке: у программ — город («Пхукет»), у туров — точка ловли («Рача Ной»). Если вместо точки стоит
+// срок или число лодок («Андаманское море · 2 дня / 1 ночь»), берём первую часть
+export const cardPlace = p => {
+  const [place = '', spot = ''] = String(p.where || '').split('·').map(x => x.trim());
+  const s = p.type !== 't' ? placeShort(p.where) : spot && !/[\p{N}/（(]/u.test(spot) && !p.durLabel.startsWith(spot) ? spot : place;
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
 
 // Бейдж: «Бронь открыта» у туров, «Хит спроса» у популярных программ
 const badge = (C, p) => p.ask ? `<span class="badge">${esc(C.L.map.status.cond)}</span>` : p.live ? `<span class="badge live">${esc(C.I.t('tag.live'))}</span>` : p.hot ? `<span class="badge">${esc(C.I.t('tag.hot'))}</span>` : '';
 export const iconTile = (tone, art, cls = '') => `<span class="itile t-${tone} ${cls}">${use(artId(art), 'art')}</span>`;
 
 // ph — с фото: только там, где в сетке одни туры
-export function card(C, p, { ph } = {}){
+export function card(C, p, { ph, wide } = {}){
   const d = C.dir[p.dir];
-  return `<article class="card rv${ph ? ' has-ph' : ''}" data-d="${p.dir}" data-cat="${p.cat || ''}" data-goals="${d.goals.join(' ')}" data-reg="${p.reg}" data-hot="${p.hot ? 1 : 0}" data-usd="${p.usdEq}" data-m="${(p.months || []).join(' ')}" data-q="${esc((p.title + ' ' + p.where + ' ' + d.name + ' ' + (p.dest ? C.dest[p.dest].name : '')).toLowerCase())}">
-  <a class="card-a" href="${p.href}">${ph ? `<span class="card-ph">${photo(p.photo, { sizes:'(max-width:760px) 104px, (max-width:1000px) 50vw, 380px', max:800 })}</span>` : ''}
+  return `<article class="card rv${ph ? ' has-ph' : ''}${wide ? ' wide' : ''}" data-d="${p.dir}" data-cat="${p.cat || ''}" data-goals="${d.goals.join(' ')}" data-reg="${p.reg}" data-hot="${p.hot ? 1 : 0}" data-usd="${p.usdEq}" data-m="${(p.months || []).join(' ')}" data-q="${esc((p.title + ' ' + p.where + ' ' + d.name + ' ' + (p.dest ? C.dest[p.dest].name : '')).toLowerCase())}">
+  <a class="card-a" href="${p.href}">${ph ? `<span class="card-ph">${photo(p.photo, { sizes:`(max-width:760px) 104px, (max-width:1000px) ${wide ? 60 : 50}vw, ${wide ? 640 : 380}px`, max:wide ? 1200 : 800 })}</span>` : ''}
     <div class="card-top"><span class="card-k">${esc(d.name)}</span>${badge(C, p)}</div>
     <h3>${T(C, p.title)}</h3><p class="card-s">${T(C, p.short)}</p>
     <ul class="meta"><li>${icon('clock')}${esc(p.durLabel)}</li><li>${icon('pin')}${esc(cardPlace(p))}</li></ul></a>
@@ -73,13 +78,13 @@ export function placeCard(C, d, n = d.count){
 }
 
 export function row(C, p){
-  return `<a class="row" href="${p.href}">${iconTile(p.tone, p.art, 'sm')}<div><strong>${T(C, p.title)}</strong><span>${esc(p.where)} · ${esc(p.durLabel)}</span></div>${price(C, p.price, p.cur, p.perLabel)}</a>`;
+  return `<a class="row" href="${p.href}">${iconTile(p.tone, p.art, 'sm')}<div><strong>${T(C, p.title)}</strong><span><bdi>${esc(p.where)}</bdi>\u00A0· <bdi>${esc(p.durLabel)}</bdi></span></div>${price(C, p.price, p.cur, p.perLabel)}</a>`;
 }
 
-export function gcard(C, g, h = 'h3'){
+export function gcard(C, g, { h = 'h3', list } = {}){
   const G = C.L.guides[g.id];
-  const k = g.dir ? 'dir/' + g.dir : '';
-  return `<a class="gcard rv${k ? ' has-ph' : ''}" href="${C.path('guide:' + g.id)}">${k ? `<span class="gcard-ph">${photo(k, { sizes:'(max-width:640px) 100vw, (max-width:1000px) 50vw, 400px', max:1200 })}</span>` : ''}<div class="card-top"><span class="card-k">${esc(G.kicker || (g.dir ? C.dir[g.dir].name : C.I.t('guides.kicker')))}</span><span class="badge soft">${esc(G.read)}</span></div><${h} class="gcard-h">${T(C, G.title)}</${h}><p class="card-s">${T(C, G.desc)}</p></a>`;
+  const k = g.ph || (g.dir ? 'dir/' + g.dir : '');
+  return `<a class="gcard rv${k ? ' has-ph' : ''}" href="${C.path('guide:' + g.id)}">${k ? `<span class="gcard-ph">${photo(k, { sizes:`(max-width:640px) ${list ? '104px' : '100vw'}, (max-width:1000px) 50vw, 400px`, max:1200 })}</span>` : ''}<div class="card-top"><span class="card-k">${esc(G.kicker || (g.dir ? C.dir[g.dir].name : C.I.t('guides.kicker')))}</span><span class="badge soft">${esc(G.read)}</span></div><${h} class="gcard-h">${T(C, G.title)}</${h}><p class="card-s">${T(C, G.desc)}</p></a>`;
 }
 
 // ── Формы ────────────────────────────────────────────────────────────
@@ -173,7 +178,8 @@ function header(C, key, navSet, pageCta){
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="${esc(I.t('a11y.menu'))}">
   <div class="menu-top"><a class="brand" href="${C.path('hub')}">${use('logo', 'mark')}<span class="word">ERKAK</span></a><button class="tool" type="button" data-menu-close aria-label="${esc(I.t('a11y.close'))}">${icon('close')}</button></div>
   <nav>${C.nav.map(([n, h]) => `<a href="${h}">${esc(n)}</a>`).join('')}</nav>
-  <div class="menu-foot">${btn(cta[0], cta[1], 'btn-primary btn-block')}<div class="menu-langs">${C.langs.map(l => `<a href="${C.pathIn(l.code, key)}" hreflang="${l.hreflang}"${l.code === C.code ? ' aria-current="true"' : ''}>${esc(l.name)}</a>`).join('')}</div></div>
+  <div class="menu-foot">${btn(cta[0], cta[1], 'btn-primary btn-block')}<div class="menu-langs">${C.langs.map(l => `<a href="${C.pathIn(l.code, key)}" hreflang="${l.hreflang}"${l.code === C.code ? ' aria-current="true"' : ''}>${esc(l.name)}</a>`).join('')}</div>
+    <div class="menu-langs" role="group" aria-label="${esc(I.t('a11y.cur'))}">${C.SITE.currencies.map(c => `<button type="button" data-cur="${c}" aria-pressed="${c === C.cur}">${c}</button>`).join('')}</div></div>
 </div>`;
 }
 
@@ -191,7 +197,7 @@ function footer(C, key){
       <div><h3>${esc(I.t('foot.places'))}</h3>${C.dests.filter(d => d.page).map(d => `<a href="${C.path('dest:' + d.id)}">${esc(d.name)}</a>`).join('')}<a href="${C.path('dests')}">${esc(I.t('foot.allPlaces'))} →</a></div>
       <div><h3>${esc(C.L.map.nav.title)}</h3>${fishNav(C).map(([n, h]) => `<a href="${h}">${esc(n)}</a>`).join('')}</div>
       <div><h3>ERKAK</h3><a href="${C.path('about')}">${esc(I.t('nav.about'))}</a><a href="${C.path('guides')}">${esc(I.t('nav.guides'))}</a><a href="${C.path('hub')}#club">${esc(I.t('nav.club'))}</a><a href="${C.path('private')}">ERKAK Private</a><a href="${C.path('ring')}">ERKAK Ring</a><a href="${C.path('about')}#visa">${esc(I.t('nav.visa'))}</a><a href="${C.path('terms')}">${esc(I.t('nav.terms'))}</a><a href="${C.path('privacy')}">${esc(I.t('nav.privacy'))}</a>
-        <h3 style="margin-block-start:34px">${esc(I.t('foot.contact'))}</h3>${m.map(x => `<a href="${x.href}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('')}${S.contacts.email ? `<a href="mailto:${S.contacts.email}">${esc(S.contacts.email)}</a>` : ''}${S.contacts.phone ? `<a href="tel:${S.contacts.phone.replace(/\s/g, '')}">${esc(S.contacts.phone)}</a>` : ''}</div>
+        <h3 class="foot-h">${esc(I.t('foot.contact'))}</h3>${m.map(x => `<a href="${x.href}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('')}${S.contacts.email ? `<a href="mailto:${S.contacts.email}">${esc(S.contacts.email)}</a>` : ''}${S.contacts.phone ? `<a href="tel:${S.contacts.phone.replace(/\s/g, '')}">${esc(S.contacts.phone)}</a>` : ''}</div>
     </div>
     <div class="foot-legal"><span>© ${new Date().getFullYear()} ERKAK${legal ? ' · ' + legal : ''}${S.analytics.ga4 || S.analytics.metrika ? ` · <button type="button" class="foot-btn" data-consent-reset>${esc(C.L.client.consentLink)}</button>` : ''}</span><span>${esc(I.t('foot.note'))}</span></div>
   </div>

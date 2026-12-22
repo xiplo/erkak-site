@@ -42,7 +42,7 @@
   var picked = [];
   function renderPicks(){
     picked = type === 'eco' ? pickEco() : pickFish();
-    $('#q-picks').innerHTML = picked.map(function(p){ return '<a href="' + p[5] + '" target="_blank" rel="noopener"><svg class="art" aria-hidden="true"><use href="' + E.sprite + '#' + (p[13].indexOf('fish-') === 0 ? p[13] : 'g-' + p[13]) + '"/></svg><div><strong>' + esc(p[4]) + '</strong><span>' + esc(((E.dirs || {})[p[2]] || [''])[0]) + ' · ' + esc(p[7]) + '</span></div><span class="pr">' + esc(U.from) + ' ' + window.ERK_money(p[8], p[9]) + '</span></a>'; }).join('');
+    $('#q-picks').innerHTML = picked.map(function(p){ return '<a href="' + p[5] + '" target="_blank" rel="noopener"><svg class="art" aria-hidden="true"><use href="' + E.sprite + '#' + (p[13].indexOf('fish-') === 0 ? p[13] : 'g-' + p[13]) + '"/></svg><div><strong>' + esc(p[4]) + '</strong><span>' + (type === 'eco' ? esc(((E.dirs || {})[p[2]] || [''])[0]) + '\u00A0· ' : '') + esc(p[7]) + '</span></div><span class="pr">' + esc(U.from) + ' ' + window.ERK_money(p[8], p[9]) + '</span></a>'; }).join('');
   }
   function ready(){ var s = steps[i].getAttribute('data-step'); return s === 'contact' ? ($('#q-contact').value.trim().length >= 4) : !!val(s); }
   function render(){

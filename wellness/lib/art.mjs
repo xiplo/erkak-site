@@ -95,7 +95,7 @@ export function sprite(){
 let SPRITE = '/assets/sprite.svg';
 export const setSprite = url => { SPRITE = url; };
 export const use = (id, cls = 'ico', label) => `<svg class="${cls}"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'} focusable="false"><use href="${SPRITE}#${id}"/></svg>`;
-export const icon = (name, cls = 'ico') => use(`i-${name}`, cls);
+export const icon = (name, cls = 'ico') => use(`i-${name}`, name.startsWith('arrow') ? cls + ' flip' : cls); // стрелки в арабской версии отражаются
 export const artId = a => a.startsWith('fish-') || a.startsWith('g-') ? a : (FISH[a] ? `fish-${a}` : `g-${a}`);
 export const isFish = a => artId(a).startsWith('fish-');
 

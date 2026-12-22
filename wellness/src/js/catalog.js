@@ -4,8 +4,8 @@
   var U = (window.ERK || {}).ui || {};
   var $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var grid = $('#catalog'); if (!grid) return;
-  var cards = $$('.card', grid), tabs = $$('.tabs [data-d]'), full = !!$('#f-q');
-  var st = { d:'', goal:'', reg:'', month:'', budget:'', hot:false, q:'', limit:full ? (innerWidth < 760 ? 6 : 9) : 999 };
+  var cards = $$('.card', grid), tabs = $$('.tabs [data-d]'), more = $('#more'), PAGE = innerWidth < 1001 ? 6 : 9; // целые ряды: 1, 2 или 3 карточки
+  var st = { d:'', goal:'', reg:'', month:'', budget:'', hot:false, q:'', limit:more ? PAGE : 999 };
   var p = new URLSearchParams(location.search);
   ['d', 'goal', 'reg', 'month'].forEach(function(k){ if (p.get(k)) st[k] = p.get(k); });
   var fill = function(s, v){ return String(s || '').replace(/\{(\w+)\}/g, function(m, k){ return v[k] != null ? v[k] : m; }); };
@@ -22,18 +22,18 @@
     cards.forEach(function(c){ c.hidden = true; });
     match.slice(0, st.limit).forEach(function(c){ c.hidden = false; c.classList.add('in'); });
     var cnt = $('#count'); if (cnt) cnt.textContent = fill(U.count, { n:Math.min(st.limit, match.length), m:match.length });
-    var more = $('#more'); if (more) more.parentNode.hidden = match.length <= st.limit;
+    if (more) more.parentNode.hidden = match.length <= st.limit;
     var empty = $('#empty'); if (empty) empty.hidden = match.length > 0;
     tabs.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-d') === st.d); });
     var set = function(id, v){ var el = $(id); if (el) { if (el.type === 'checkbox') el.checked = v; else el.value = v; } };
     set('#f-goal', st.goal); set('#f-reg', st.reg); set('#f-month', st.month); set('#f-budget', st.budget); set('#f-hot', st.hot);
   }
-  var set = function(k, v){ st[k] = v; st.limit = full ? (innerWidth < 760 ? 6 : 9) : 999; apply(); };
+  var set = function(k, v){ st[k] = v; st.limit = more ? PAGE : 999; apply(); };
   tabs.forEach(function(b){ b.addEventListener('click', function(){ set('d', b.getAttribute('data-d')); }); });
   [['#f-goal', 'goal'], ['#f-reg', 'reg'], ['#f-month', 'month'], ['#f-budget', 'budget']].forEach(function(x){ var el = $(x[0]); el && el.addEventListener('change', function(){ set(x[1], el.value); window.ERK_track && window.ERK_track('filter', { k:x[1], v:el.value }); }); });
   var hot = $('#f-hot'); hot && hot.addEventListener('change', function(){ set('hot', hot.checked); });
   var q = $('#f-q'), t; q && q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(function(){ set('q', q.value); }, 140); });
-  var more = $('#more'); more && more.addEventListener('click', function(){ st.limit += 9; apply(); });
+  more && more.addEventListener('click', function(){ st.limit += PAGE; apply(); });
   $$('[data-goal]').forEach(function(b){ b.addEventListener('click', function(){ st.d = ''; set('goal', b.getAttribute('data-goal')); var top = $('#top'); top && top.scrollIntoView({ behavior:'smooth' }); }); });
   apply();
 })();

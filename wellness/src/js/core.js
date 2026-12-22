@@ -15,7 +15,9 @@
 
   // ── Деньги ──
   var NICE = function(v){ var a = Math.abs(v), st = a < 100 ? 1 : a < 1000 ? 10 : a < 10000 ? 100 : a < 100000 ? 1000 : a < 1000000 ? 5000 : 10000; return Math.round(v / st) * st; };
-  var money = function(n, c){ try { return new Intl.NumberFormat(E.locale, { style:'currency', currency:c, currencyDisplay:'narrowSymbol', maximumFractionDigits:0 }).format(n); } catch (e) { return n + ' ' + c; } };
+  // Узбекских чисел в Chrome нет, вместо них он берёт язык браузера. Русская запись такая же: 14 990 000
+  var LOC = window.Intl && Intl.NumberFormat.supportedLocalesOf(E.locale).length ? E.locale : 'ru-RU';
+  var money = function(n, c){ try { return new Intl.NumberFormat(LOC, { style:'currency', currency:c, currencyDisplay:'narrowSymbol', maximumFractionDigits:0 }).format(n).replace('US$', '$').replace('UZS', 'soʻm'); } catch (e) { return n + ' ' + c; } };
   var conv = function(n, from, to){ var r = E.rates || {}; return NICE(n / (r[from] || 1) * (r[to] || 1)); };
   var cur = (E.curs || []).indexOf(store.get('erk_cur')) > -1 ? store.get('erk_cur') : E.cur;
   function applyCur(){
@@ -29,8 +31,9 @@
   window.ERK_conv = conv;
 
   // ── Шапка, всплывающие меню, мобильное меню ──
-  var hdr = $('#hdr');
-  var onScroll = function(){ hdr && hdr.classList.toggle('solid', window.scrollY > 24); };
+  var hdr = $('#hdr'), lastY = 0;
+  // На телефоне шапка уезжает при прокрутке вниз и возвращается при прокрутке вверх (стили — .hdr-up)
+  var onScroll = function(){ var y = window.scrollY; hdr && hdr.classList.toggle('solid', y > 24); if (Math.abs(y - lastY) > 8) { document.documentElement.classList.toggle('hdr-up', y > lastY && y > 400); lastY = y; } };
   onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
   function closePops(except){ $$('.menu-pop.open').forEach(function(p){ if (p !== except) { p.classList.remove('open'); var b = $('[aria-controls="' + p.id + '"]'); b && b.setAttribute('aria-expanded', 'false'); } }); }
   $$('[aria-controls^="pop-"]').forEach(function(b){
@@ -74,7 +77,7 @@
   } else { $$('.rv').forEach(function(el){ el.classList.add('in'); }); window.ERK_reveal = function(el){ el.classList.add('in'); }; }
 
   // ── Нижняя панель и мессенджеры прячутся у форм ──
-  var mbar = $('#mbar'), dock = $('#dock'), zones = $$('#pick, #book, .foot');
+  var mbar = $('#mbar'), dock = $('#dock'), zones = $$('#pick, #book, .foot' + (innerWidth <= 760 ? ', .fm-card' : '')); // на телефоне и под карточкой места на карте
   if ('IntersectionObserver' in window && zones.length) {
     var vis = new Set();
     var zo = new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); }); var h = vis.size > 0; mbar && mbar.classList.toggle('hide', h); dock && dock.classList.toggle('hide', h); }, { threshold:.08 });
@@ -151,6 +154,7 @@
         })
         .catch(function(){ pay.disabled = false; pay.lastChild.textContent = label; f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable:true })); });
     });
+    f.contact && f.contact.addEventListener('input', function(){ f.contact.removeAttribute('aria-invalid'); });
     f.addEventListener('submit', function(e){
       e.preventDefault();
       if (f.company && f.company.value) return;

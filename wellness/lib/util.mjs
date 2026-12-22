@@ -19,6 +19,8 @@ export function typo(s, lang){
   let out = s.replace(/ — /g, ' — ').replace(/ – /g, ' – ');
   const re = SHORT[lang];
   if (re) { out = out.replace(re, (m, a, b) => `${a}${b} `); out = out.replace(re, (m, a, b) => `${a}${b} `); }
+  if (lang === 'ru') out = out.replace(/(муай) (?=тай)/gi, '$1\u00A0')
+    .replace(/(?<=[а-яё])-(?=(?:то|нибудь|либо|за|под)(?![а-яё]))/gi, '-\u2060'); // «что-то» и «из-за» не рвутся
   out = out.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00A0'); // 26 500 не разрывается
   // цифра + единица / валюта не разрываются
   out = out.replace(/(\d) (?=(?:%|₽|\$|€|฿|кг|км|м\b|THB|USD|дн|час|мин|kg|km|m\b|h\b|days?\b|Tage?|nights?))/g, '$1 ');

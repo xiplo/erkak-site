@@ -17,10 +17,10 @@ const dlist = (C, arr) => arr && arr.length ? `<ul class="dlist">${arr.map(x => 
 const firstSentence = s => { const m = /^[\s\S]*?[.!?。！？؟](?=\s|$)/.exec(String(s).trim()); return (m ? m[0] : String(s)).trim(); };
 // «4 программы» / «12 programs» / «12 个项目»: число и существительное в нужной форме
 // Перечисление по правилам языка: «Пхукет и Бангкок», «Phuket and Bangkok», «普吉岛和曼谷»
-const listOf = (C, arr) => arr.length ? new Intl.ListFormat(C.I.locale, { style:'long', type:'conjunction' }).format(arr) : '';
+const listOf = (C, arr) => arr.join({ ar:'، ', zh:'、', ja:'、' }[C.code] || ', '); // без «и»: в названиях мест оно уже есть («Самуи и Ко Тао»)
 const NP = (C, n) => C.I.count(n, C.L.nouns.program);
 // Место для title: короткое («Пхукет»), и пустое, если оно уже есть в названии
-const whereFor = p => { const w = p.type === 't' ? String(p.where || '').split('·')[0].trim() : placeShort(p.where); const title = p.title.replace(/\*/g, '').toLowerCase(); const named = w.toLowerCase().split(/ или | or | oder | أو |または| 또는 |หรือ| yoki /).every(x => x && title.includes(x.slice(0, Math.max(3, x.length - 2)))); return named ? '' : w; };
+const whereFor = p => { const w = p.type === 't' ? String(p.where || '').split('·')[0].trim() : placeShort(p.where); const title = p.title.replace(/\*/g, '').toLowerCase(); const named = w.toLowerCase().split(/ или | or | oder | أو |または| 또는 |หรือ|或| yoki /).every(x => x && title.includes(x.slice(0, Math.max(3, x.length - 2)))); return named ? '' : w; };
 // Убрать «висящие» разделители, если подстановка оказалась пустой: «X — , от Y» → «X — от Y»
 const tidy = s => s.replace(/([,，،、])(?:\s*[,，،、])+/g, '$1').replace(/\s*([—–:|｜·])\s*[,，،、]\s*/g, ' $1 ').replace(/\s*[,，،]\s*([—–|｜])/g, ' $1').replace(/([—–])\s*([—–])/g, '$1').replace(/\(\s*\)|（\s*）/g, '').replace(/\s{2,}/g, ' ').replace(/\s+([,.，。])/g, '$1').trim();
 const idOf = s => s.toLowerCase().replace(/<[^>]+>|\*/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60);
@@ -52,27 +52,20 @@ export function hub(C){
       <div class="btns">${btn(I.t('cta.pick'), '#pick', 'btn-light btn-lg')}${btn(H.ctaAll, '#top', 'btn-glass btn-lg')}</div>
     </div>
     <dl class="hero-stats">
-      <div><dd>${C.items.length}</dd><dt>${esc(H.stat.programs)}</dt></div>
-      <div><dd>${C.dirs.length}</dd><dt>${esc(H.stat.dirs)}</dt></div>
-      <div><dd>${C.SITE.countries}</dd><dt>${esc(H.stat.countries)}</dt></div>
+      <div><dd>${C.items.length}</dd><dt>${esc(I.word(C.items.length, H.stat.programs))}</dt></div>
+      <div><dd>${C.dirs.length}</dd><dt>${esc(I.word(C.dirs.length, H.stat.dirs))}</dt></div>
+      <div><dd>${C.SITE.countries}</dd><dt>${esc(I.word(C.SITE.countries, H.stat.countries))}</dt></div>
     </dl>
     </div>
     <div class="goal-chips" role="group" aria-label="${esc(H.goals.kicker)}">${C.goals.map(g => `<button class="gchip" type="button" data-goal="${g}">${esc(goals[g][0])}</button>`).join('')}</div>
   </div>
 </section>
 
-<section class="sec-t" aria-labelledby="h-phuket">
-  <div class="wrap"><a class="private-band rv" href="${C.path('fishprices')}">
-    <div><span class="badge badge-glass">${esc(C.L.prices.home.badge)}</span><h2 class="h2" id="h-phuket">${T(C, C.boatText(C.L.prices.home.title))}</h2><p>${T(C, C.boatText(C.L.prices.home.lede))}</p></div>
-    <span class="btn btn-light btn-lg">${esc(C.L.prices.home.cta)}${icon('arrow')}</span>
-  </a></div>
-</section>
-
-<section class="sec-t" aria-labelledby="h-private">
-  <div class="wrap"><a class="private-band rv" href="${C.path('private')}">
-    <div><span class="badge badge-glass">${esc(C.L.private.badge)}</span><h2 class="h2" id="h-private">${T(C, C.L.private.home.title)}</h2><p>${T(C, C.L.private.home.lede)}</p></div>
-    <span class="btn btn-light btn-lg">${esc(C.L.private.home.cta)}${icon('arrow')}</span>
-  </a></div>
+<section class="sec-t">
+  <div class="wrap bands">
+    <a class="band rv" href="${C.path('fishprices')}"><span class="badge badge-glass">${esc(C.L.prices.home.badge)}</span><h2 class="h3">${T(C, C.boatText(C.L.prices.home.title))}</h2><p>${T(C, C.boatText(C.L.prices.home.lede))}</p><span class="btn btn-light">${esc(C.L.prices.home.cta)}${icon('arrow')}</span></a>
+    <a class="band band-soft rv" style="--d:1" href="${C.path('private')}"><span class="badge">${esc(C.L.private.badge)}</span><h2 class="h3">${T(C, C.L.private.home.title)}</h2><p>${T(C, C.L.private.home.lede)}</p><span class="btn btn-primary">${esc(C.L.private.home.cta)}${icon('arrow')}</span></a>
+  </div>
 </section>
 
 <section class="sec cv" id="dirs" aria-labelledby="h-dirs">
@@ -125,7 +118,7 @@ export function hub(C){
 <section class="sec soft" id="club" aria-labelledby="h-club">
   <div class="wrap">
     ${sh(C, 6, H.club.kicker, T(C, H.club.title), H.club.lede)}
-    <div class="club">${H.club.tiers.map((t, i) => `<article class="tier rv${i === 1 ? ' feat' : ''}${i === 2 ? ' black' : ''}" style="--d:${i}"><p class="tier-name">${esc(t.name)}</p><div class="tier-p num">${esc(t.price)}<small>${esc(t.per)}</small></div><ul>${t.points.map(x => `<li>${T(C, x)}</li>`).join('')}</ul>${btn(t.cta, '#pick', i === 1 ? 'btn-primary btn-block' : 'btn-ghost btn-block', `data-club="${['free', 'club', 'black'][i]}"`)}</article>`).join('')}</div>
+    <div class="club">${H.club.tiers.map((t, i) => `<article class="tier rv${i === 1 ? ' feat' : ''}${i === 2 ? ' black' : ''}" style="--d:${i}"><p class="tier-name">${esc(t.name)}</p><div class="tier-p num">${esc(/\d/.test(t.price) ? I.money(+t.price.replace(/\D/g, ''), 'USD') : t.price)}<small>${esc(t.per)}</small></div><ul>${t.points.map(x => `<li>${T(C, x)}</li>`).join('')}</ul>${btn(t.cta, '#pick', i === 1 ? 'btn-primary btn-block' : 'btn-ghost btn-block', `data-club="${['free', 'club', 'black'][i]}"`)}</article>`).join('')}</div>
     <p class="small" style="margin-block-start:26px">${T(C, H.club.note)}</p>
   </div>
 </section>
@@ -150,11 +143,11 @@ export function hub(C){
   <div class="wrap">
     ${sh(C, 8, H.places.kicker, T(C, H.places.title), H.places.lede)}
     <div class="places">${places.slice(0, 8).map(d => placeCard(C, d)).join('')}</div>
-    <div style="margin-block-start:36px">${btn(H.places.all, C.path('dests'), 'btn-ghost')}</div>
-    <div style="margin-block-start:clamp(80px,9vw,140px)">
+    <div class="btns after">${btn(H.places.all, C.path('dests'), 'btn-ghost')}</div>
+    <div style="margin-block-start:var(--sec)">
       ${sh(C, 9, H.guides.kicker, T(C, H.guides.title), '')}
       <div class="gcards strip">${C.guides.slice(0, 3).map(g => gcard(C, g)).join('')}</div>
-      <div style="margin-block-start:36px">${btn(H.guides.all, C.path('guides'), 'btn-ghost')}</div>
+      <div class="btns after">${btn(H.guides.all, C.path('guides'), 'btn-ghost')}</div>
     </div>
   </div>
 </section>
@@ -170,7 +163,7 @@ export function hub(C){
       <div class="q-step" data-step="budget" hidden><h3>${esc(H.quiz.q4)}</h3><p class="hint">${esc(H.quiz.h4)}</p><div class="opts">${H.budgets.map(([v, n], i) => opt('budget', v, n, '', i + 1)).join('')}</div></div>
       <div class="q-step" data-step="contact" hidden>
         <p class="kicker">${esc(H.quiz.result)}</p><div class="picks" id="q-picks"></div>
-        <h3 style="margin-block:40px 26px">${esc(H.quiz.q5)}</h3>
+        <h3 class="q-last">${esc(H.quiz.q5)}</h3>
         <div class="fields">
           <div class="field"><label for="q-name">${esc(I.t('form.name'))}</label><input id="q-name" name="name" autocomplete="given-name" placeholder="${esc(I.t('form.namePh'))}"></div>
           <div class="field"><label for="q-contact">${esc(I.t('form.contact'))}</label><input id="q-contact" name="contact" autocomplete="tel" placeholder="${esc(I.t('form.contactPh'))}"></div>
@@ -228,13 +221,13 @@ export function direction(C, d){
   </div>
 </section>
 <section class="sec stone">
-  <div class="wrap split" style="align-items:start">
-    <div class="rv"><h2 class="h2" style="margin-block:22px 30px">${T(C, I.t('dir.inclTitle'))}</h2><p class="lede">${T(C, I.t('dir.inclLede'))}</p></div>
+  <div class="wrap split">
+    <div class="rv"><h2 class="h2">${T(C, I.t('dir.inclTitle'))}</h2><p class="lede">${T(C, I.t('dir.inclLede'))}</p></div>
     <div class="rv" style="--d:2">${ticks(C, d.incl)}${d.note ? `<p class="note" style="margin-block-start:30px">${T(C, d.note)}</p>` : ''}</div>
   </div>
 </section>
 ${dests.length ? `<section class="sec"><div class="wrap">${sh(C, 2, I.t('dir.placesKicker'), T(C, I.t('dir.placesTitle')), '')}<div class="places">${dests.map(x => placeCard(C, x, list.filter(p => p.dest === x.id).length)).join('')}</div></div></section>` : ''}
-${guides.length ? `<section class="sec stone"><div class="wrap">${sh(C, 3, I.t('guides.kicker'), T(C, I.t('dir.guidesTitle')), '')}<div class="gcards">${guides.map(g => gcard(C, g)).join('')}</div></div></section>` : ''}
+${guides.length ? `<section class="sec stone"><div class="wrap">${sh(C, 3, I.t('guides.kicker'), T(C, I.t('dir.guidesTitle')), '')}<div class="gcards${guides.length > 1 ? ' strip' : ''}">${guides.map(g => gcard(C, g)).join('')}</div></div></section>` : ''}
 <section class="sec soft"><div class="wrap">${sh(C, 4, I.t('dir.othersKicker'), T(C, I.t('dir.othersTitle')), '')}<div class="dirs">${others.slice(0, 7).map((x, i) => dirTile(C, x, C.dirs.indexOf(x))).join('')}</div></div></section>`;
   const lds = [crumbsLd(C, [[I.t('nav.dirs'), C.path('hub') + '#dirs'], [d.name, C.path('dir:' + d.id)]]),
     { '@context':'https://schema.org', '@type':'ItemList', name:d.name, itemListElement:list.map((p, i) => ({ '@type':'ListItem', position:i + 1, url:C.SITE.origin + p.href, name:p.title.replace(/\*/g, '') })) }];
@@ -280,7 +273,7 @@ export function program(C, p){
     </aside>
   </div>
 </section>
-${same.length ? `<section class="sec stone"><div class="wrap">${sh(C, 1, d.name, T(C, I.t('prog.more')), '')}<div class="grid">${same.map(x => card(C, x)).join('')}</div></div></section>` : ''}`;
+${same.length ? `<section class="sec stone"><div class="wrap">${sh(C, 1, d.name, T(C, I.t('prog.more')), '')}<div class="grid rel">${same.map(x => card(C, x)).join('')}</div></div></section>` : ''}`;
   const lds = [crumbsLd(C, cr), tripLd(C, p, p.plan, 'PreOrder', p.dir)];
   return page(C, { key:'prog:' + p.id, title:tidy(I.t('meta.progTitle', { title:p.title.replace(/\*/g, ''), where:whereFor(p), price:I.money(p.price, p.cur) })), desc:I.t('meta.progDesc', { short:p.short.replace(/\*/g, ''), dur:p.durLabel, price:I.money(p.price, p.cur) }), body, lds, og:`/assets/og/${p.dir}.jpg`, mbar:[I.t('prog.waitCta'), '#book'] });
 }
@@ -311,8 +304,8 @@ export function fishing(C){
       <div class="btns">${btn(I.t('cta.pickTour'), '#pick', 'btn-light btn-lg')}${C.messengers[0] ? btn(C.messengers[0].label, C.messengers[0].href, 'btn-glass btn-lg', 'target="_blank" rel="noopener"') : ''}</div>
       <p class="hero-note" id="live"><span>${esc(F.chip)}</span></p>
     </div>
-    <dl class="hero-stats">${F.proof.map(([b, x]) => `<div><dd>${esc(b.replace('{spots}', I.num(okSpots)))}</dd><dt>${esc(x.replace('{spot}', I.plural(okSpots, C.L.nouns.spot)))}</dt></div>`).join('')}</dl>
     </div>
+    <dl class="proof">${F.proof.map(([b, x]) => `<div><dd>${esc(b.replace('{spots}', I.num(okSpots)))}</dd><dt>${esc(x.replace('{spot}', I.plural(okSpots, C.L.nouns.spot)))}</dt></div>`).join('')}</dl>
   </div>
 </section>
 <nav class="subnav" aria-label="${esc(d.name)}"><div class="wrap">${F.subnav.map(([n, h]) => `<a href="#${h}">${esc(n)}</a>`).join('')}</div></nav>
@@ -331,14 +324,14 @@ export function fishing(C){
 <section class="sec" id="tours" aria-labelledby="h-tours"><div class="wrap">
   ${sh(C, 3, F.toursBlock.kicker, T(C, F.toursBlock.title), F.toursBlock.lede)}
   <div class="tabs" role="group" aria-label="${esc(F.toursBlock.kicker)}">${F.toursBlock.filters.map(([v, n], i) => `<button type="button" aria-pressed="${i === 0}" data-f="${v}">${esc(n)}</button>`).join('')}</div>
-  <div class="grid" id="tours-grid">${tours.map(t => card(C, t, { ph:true })).join('')}</div>
+  <div class="grid" id="tours-grid">${tours.map((t, i) => card(C, t, { ph:true, wide:i === tours.length - 1 && i % 6 === 0 })).join('')}</div>
 </div></section>
 
 <section class="sec" id="concierge" aria-labelledby="h-cg"><div class="wrap">
   ${sh(C, 5, F.concierge.kicker, T(C, F.concierge.title), F.concierge.lede)}
   <div class="cgrid">${F.concierge.items.slice(0, 4).map(([ic, h, p], i) => `<div class="citem rv" style="--d:${i % 4}">${icon(ic)}<strong>${T(C, h)}</strong><span>${T(C, p)}</span></div>`).join('')}</div>
-  <div class="split sigweek" style="margin-block-start:clamp(40px,5vw,72px)">
-    <div class="rv"><h3 class="h3" style="margin-block:10px 16px">${T(C, F.concierge.sigTitle)}</h3>${ticks(C, F.concierge.sigPoints)}</div>
+  <div class="split sigweek">
+    <div class="rv"><h3 class="h3">${T(C, F.concierge.sigTitle)}</h3>${ticks(C, F.concierge.sigPoints)}</div>
     <div class="rv" style="--d:2;display:grid;gap:22px;align-content:start">${price(C, C.item['signature-week'].price, 'THB', C.item['signature-week'].perLabel)}<p class="small">${T(C, F.concierge.fee)}</p><div class="btns">${btn(F.concierge.sigCta, C.item['signature-week'].href, 'btn-primary')}${btn(I.t('cta.ask'), '#pick', 'btn-ghost', 'data-seg="vip"')}</div></div>
   </div>
 </div></section>
@@ -357,7 +350,7 @@ export function fishing(C){
   ${sh(C, 7, F.cal.kicker, T(C, F.cal.title), F.cal.lede)}
   <div class="cal rv">${cal}</div>
   <div class="cal-key">${F.levels.map((n, i) => `<span><i style="background:${['var(--l0)', 'var(--l1)', 'var(--l2)', 'var(--l3)'][i]}"></i>${esc(n)}</span>`).join('')}</div>
-  <div class="grid two" style="margin-block-start:56px">${F.cal.notes.map(([h, p]) => `<div class="rv"><h3 class="h3" style="margin-block-end:14px">${T(C, h)}</h3><p style="color:var(--ink-2)">${T(C, p)}</p></div>`).join('')}</div>
+  <div class="grid two cal-notes">${F.cal.notes.map(([h, p]) => `<div class="rv"><h3 class="h3" style="margin-block-end:10px">${T(C, h)}</h3><p style="color:var(--ink-2)">${T(C, p)}</p></div>`).join('')}</div>
 </div></section>
 
 <section class="sec soft"><div class="wrap">
@@ -377,7 +370,7 @@ export function fishing(C){
     <div class="q-step" data-step="budget" hidden><h3>${esc(q.q5)}</h3><p class="hint">${esc(q.h5)}</p><div class="opts">${optsOf('budget', q.budget)}</div></div>
     <div class="q-step" data-step="contact" hidden>
       <p class="kicker">${esc(q.result)}</p><div class="picks" id="q-picks"></div>
-      <h3 style="margin-block:40px 26px">${esc(q.q6)}</h3>
+      <h3 class="q-last">${esc(q.q6)}</h3>
       <div class="fields">
         <div class="field"><label for="q-name">${esc(I.t('form.name'))}</label><input id="q-name" name="name" autocomplete="given-name" placeholder="${esc(I.t('form.namePh'))}"></div>
         <div class="field"><label for="q-contact">${esc(I.t('form.contact'))}</label><input id="q-contact" name="contact" autocomplete="tel" placeholder="${esc(I.t('form.contactPh'))}"></div>
@@ -415,7 +408,7 @@ export function tour(C, t){
       ${crumbs(C, cr)}
       <h1 class="h1">${T(C, t.title)}</h1>
       <p class="lede">${T(C, t.short)}</p>
-      <dl class="facts"><div><dt>${esc(I.t('prog.price'))}</dt><dd>${I.t('from')} ${I.money(t.price, 'THB')} <small>${esc(t.perLabel)}</small></dd></div><div><dt>${esc(I.t('prog.where'))}</dt><dd>${esc(t.where)}</dd></div><div><dt>${esc(I.t('prog.dur'))}</dt><dd>${esc(t.durLabel)}</dd></div><div><dt>${esc(I.t('tour.group'))}</dt><dd>${esc(t.groupLabel)}</dd></div><div><dt>${esc(I.t('tour.format'))}</dt><dd>${esc(t.kind)}</dd></div></dl>
+      <dl class="facts five"><div><dt>${esc(I.t('prog.price'))}</dt><dd>${I.t('from')} ${I.money(t.price, 'THB')} <small>${esc(t.perLabel)}</small></dd></div><div><dt>${esc(I.t('prog.where'))}</dt><dd>${esc(t.where)}</dd></div><div><dt>${esc(I.t('prog.dur'))}</dt><dd>${esc(t.durLabel)}</dd></div><div><dt>${esc(I.t('tour.group'))}</dt><dd>${esc(t.groupLabel)}</dd></div><div><dt>${esc(I.t('tour.format'))}</dt><dd>${esc(t.kind)}</dd></div></dl>
     </div>
   </div>
 </section>
@@ -423,9 +416,9 @@ export function tour(C, t){
   <div class="wrap detail">
     <div class="detail-main">
       <div class="block rv"><h2>${esc(I.t('tour.why'))}</h2><p>${T(C, t.pitch)}</p></div>
-      <div class="block rv"><h2>${esc(I.t('tour.species'))}</h2>${ticks(C, t.species)}<h3 class="h3" style="margin-block:40px 18px;font-size:24px">${esc(I.t('prog.best'))}</h3>${monthsBar(C, t.months)}</div>
+      <div class="block rv"><h2>${esc(I.t('tour.species'))}</h2>${ticks(C, t.species, 'chips')}<h3 class="sub">${esc(I.t('prog.best'))}</h3>${monthsBar(C, t.months)}</div>
       <div class="block rv"><h2>${esc(I.t('tour.day'))}</h2><ol class="timeline">${t.day.map(([h, x]) => `<li><b>${esc(h)}</b><span>${T(C, x)}</span></li>`).join('')}</ol></div>
-      <div class="block rv"><h2>${esc(I.t('tour.incl'))}</h2>${ticks(C, t.incl)}<h3 class="h3" style="margin-block:40px 18px;font-size:24px">${esc(I.t('tour.excl'))}</h3>${ticks(C, t.excl, 'muted')}</div>
+      <div class="block rv"><h2>${esc(I.t('tour.incl'))}</h2>${ticks(C, t.incl)}<h3 class="sub">${esc(I.t('tour.excl'))}</h3>${ticks(C, t.excl, 'muted')}</div>
       ${spot ? `<div class="block rv"><h2>${esc(I.t('tour.where'))}</h2><p><strong>${esc(spot.name)}</strong> · ${esc(spot.run)}</p><p style="margin-block-start:8px">${T(C, spot.note)}</p>${t.ask ? '' : `<p class="note" style="margin-block-start:22px">${T(C, F.legalNote)}</p>`}${moreFish(C, spot)}</div>` : ''}
       <div class="block rv"><h2>${esc(I.t('tour.upsell'))}</h2><div class="upsell">${t.upsell.map(([a, b]) => `<div><strong>${T(C, a)}</strong><span>${T(C, b)}</span></div>`).join('')}</div></div>
       <div class="block rv"><h2>${esc(I.t('prog.faq'))}</h2>${faq(C, t.faq ? [...t.faq, ...F.faq.slice(1, 3)] : F.faq.slice(0, 4))}</div>
@@ -439,7 +432,7 @@ export function tour(C, t){
     </aside>
   </div>
 </section>
-<section class="sec stone"><div class="wrap">${sh(C, 1, I.t('tour.relKicker'), T(C, I.t('tour.relTitle')), '')}<div class="grid">${related.map(x => card(C, x, { ph:true })).join('')}</div></div></section>`;
+<section class="sec stone"><div class="wrap">${sh(C, 1, I.t('tour.relKicker'), T(C, I.t('tour.relTitle')), '')}<div class="grid rel">${related.map(x => card(C, x, { ph:true })).join('')}</div></div></section>`;
   const lds = [crumbsLd(C, cr), tripLd(C, t, t.day.map(x => x[1]), t.ask ? 'LimitedAvailability' : 'InStock', own ? 'tour-' + t.id : 'fishing'), ...(t.faq ? [faqLd(t.faq)] : [])];
   return page(C, { key:'tour:' + t.id, title:tidy(I.t('meta.tourTitle', { title:t.title, where:whereFor(t), price:I.money(t.price, 'THB') })), desc:I.t('meta.tourDesc', { short:t.short, dur:t.durLabel, group:t.groupLabel, price:I.money(t.price, 'THB') }), body, lds, og:`/assets/og/${own ? 'tour-' + t.id : 'fishing'}.jpg`, nav:'fish', mbar:[`${I.t('tour.cta')} · ${I.t('from')} ${I.money(t.price, 'THB')}`, '#book'] });
 }
@@ -453,7 +446,7 @@ export function dests(C){
   ${crumbs(C, [[I.t('nav.places'), C.path('dests')]])}<h1 class="h1">${T(C, P.title)}</h1><p class="lede">${T(C, P.lede)}</p>
 </div></div></section>
 <section class="sec"><div class="wrap">
-  <div class="gcards">${list.map((d, i) => `<a class="gcard rv${hasPhoto('dest/' + d.id) ? ' has-ph' : ''}" href="${C.path('dest:' + d.id)}">${hasPhoto('dest/' + d.id) ? `<span class="gcard-ph">${photo('dest/' + d.id, { sizes:'(max-width:640px) 100vw, (max-width:1000px) 50vw, 380px', max:1200 })}</span>` : ''}<div class="card-top"><span class="card-k">${esc(C.L.regions[d.reg])}</span><span class="badge soft">${esc(I.count(d.count, C.L.nouns.program))}</span></div><h2 class="gcard-h">${T(C, d.title)}</h2><p class="card-s">${T(C, firstSentence(d.intro))}</p></a>`).join('')}</div>
+  <div class="gcards">${list.map((d, i) => `<a class="gcard rv${hasPhoto('dest/' + d.id) ? ' has-ph' : ''}" href="${C.path('dest:' + d.id)}">${hasPhoto('dest/' + d.id) ? `<span class="gcard-ph">${photo('dest/' + d.id, { sizes:'(max-width:640px) 100vw, (max-width:1000px) 50vw, 380px', max:1200 })}</span>` : ''}<div class="card-top"><span class="card-k">${esc(I.count(d.count, C.L.nouns.program))}</span></div><h2 class="gcard-h">${T(C, d.title)}</h2><p class="card-s">${T(C, firstSentence(d.intro))}</p></a>`).join('')}</div>
 </div></section>`;
   return page(C, { key:'dests', title:P.metaTitle, desc:P.metaDesc, body, lds:[crumbsLd(C, [[I.t('nav.places'), C.path('dests')]])] });
 }
@@ -468,19 +461,20 @@ export function dest(C, d){
   <div class="phero-copy">${crumbs(C, cr)}<h1 class="h1">${T(C, d.title)}</h1><p class="lede">${T(C, d.intro)}</p>
     <dl class="facts"><div><dt>${esc(I.t('dest.programs'))}</dt><dd>${I.num(list.length)}</dd></div><div><dt>${esc(I.t('dest.dirs'))}</dt><dd>${I.num(dirs.length)}</dd></div><div><dt>${esc(I.t('dest.from'))}</dt><dd>${I.money(Math.min(...list.map(p => p.usdEq)), 'USD')}</dd></div><div><dt>${esc(I.t('dest.live'))}</dt><dd>${I.num(list.filter(p => p.live).length)}</dd></div></dl></div>
 </div></section>
-<section class="sec stone"><div class="wrap split" style="align-items:start">
-  <div class="rv"><h2 class="h3" style="margin-block:20px 18px">${esc(I.t('dest.season'))}</h2><p style="color:var(--ink-2)">${T(C, d.season)}</p>${dlist(C, d.months)}</div>
-  <div class="rv" style="--d:2"><h2 class="h3" style="margin-block:20px 18px">${esc(I.t('dest.access'))}</h2><p style="color:var(--ink-2)">${T(C, d.access)}</p>${dlist(C, d.route)}</div>
+<section class="sec stone"><div class="wrap split">
+  <div class="rv"><h2 class="h3">${esc(I.t('dest.season'))}</h2><p style="color:var(--ink-2)">${T(C, d.season)}</p>${dlist(C, d.months)}</div>
+  <div class="rv" style="--d:2"><h2 class="h3">${esc(I.t('dest.access'))}</h2><p style="color:var(--ink-2)">${T(C, d.access)}</p>${dlist(C, d.route)}</div>
 </div></section>
 <section class="sec"><div class="wrap">
   ${sh(C, 1, I.t('dest.listKicker'), T(C, I.t('dest.listTitle', { name:d.name })), '')}
   <div class="tabs" role="group" aria-label="${esc(I.t('nav.dirs'))}"><button type="button" aria-pressed="true" data-d="">${esc(C.L.hub.top.all)}</button>${dirs.map(x => `<button type="button" aria-pressed="false" data-d="${x.id}">${esc(x.name)}</button>`).join('')}</div>
   <div class="grid" id="catalog">${list.map(p => card(C, p)).join('')}</div>
+  <div class="more"><button class="btn btn-ghost" type="button" id="more">${esc(C.L.hub.top.more)}</button></div>
 </div></section>
-${guides.length ? `<section class="sec stone"><div class="wrap">${sh(C, 2, I.t('guides.kicker'), T(C, I.t('dir.guidesTitle')), '')}<div class="gcards">${guides.slice(0, 3).map(g => gcard(C, g)).join('')}</div></div></section>` : ''}
-${d.why ? `<section class="sec"><div class="wrap split" style="align-items:start">
-  <div class="rv"><h2 class="h3" style="margin-block:20px 18px">${esc(I.t('dest.why', { name:d.name }))}</h2><p style="color:var(--ink-2)">${T(C, d.why)}</p></div>
-  <div class="rv" style="--d:2"><h2 class="h3" style="margin-block:20px 18px">${esc(I.t('dest.days'))}</h2><p style="color:var(--ink-2)">${T(C, d.days)}</p></div>
+${guides.length ? `<section class="sec stone"><div class="wrap">${sh(C, 2, I.t('guides.kicker'), T(C, I.t('dir.guidesTitle')), '')}<div class="gcards${guides.length > 1 ? ' strip' : ''}">${guides.slice(0, 3).map(g => gcard(C, g)).join('')}</div></div></section>` : ''}
+${d.why ? `<section class="sec"><div class="wrap split">
+  <div class="rv"><h2 class="h3">${esc(I.t('dest.why', { name:d.name }))}</h2><p style="color:var(--ink-2)">${T(C, d.why)}</p></div>
+  <div class="rv" style="--d:2"><h2 class="h3">${esc(I.t('dest.days'))}</h2><p style="color:var(--ink-2)">${T(C, d.days)}</p></div>
 </div></section>` : ''}
 ${d.faq && d.faq.length ? `<section class="sec stone" id="faq"><div class="wrap">${sh(C, 3, '', esc(I.t('dest.faqTitle', { name:d.name })), '')}${faq(C, d.faq)}</div></section>` : ''}`;
   const lds = [crumbsLd(C, cr), { '@context':'https://schema.org', '@type':'TouristDestination', name:d.name, description:d.intro.replace(/\*/g, ''), url:C.SITE.origin + C.path('dest:' + d.id), includesAttraction:list.slice(0, 20).map(p => ({ '@type':'TouristTrip', name:p.title.replace(/\*/g, ''), url:C.SITE.origin + p.href })) }];
@@ -495,7 +489,7 @@ export function guides(C){
 <section class="phero"><div class="wrap single"><div class="phero-copy">
   ${crumbs(C, [[I.t('nav.guides'), C.path('guides')]])}<h1 class="h1">${T(C, G.title)}</h1><p class="lede">${T(C, G.lede)}</p>
 </div></div></section>
-<section class="sec"><div class="wrap"><div class="gcards">${C.guides.map(g => gcard(C, g, 'h2')).join('')}</div></div></section>`;
+<section class="sec"><div class="wrap"><div class="gcards list">${C.guides.map(g => gcard(C, g, { h:'h2', list:true })).join('')}</div></div></section>`;
   return page(C, { key:'guides', title:G.metaTitle, desc:G.metaDesc, body, lds:[crumbsLd(C, [[I.t('nav.guides'), C.path('guides')]])] });
 }
 
@@ -531,7 +525,7 @@ export function guide(C, g){
     <p class="small" style="margin-block-start:40px">${T(C, I.t('guides.disclaimer'))}</p>
   </article>
 </div></section>
-${rel.length ? `<section class="sec stone"><div class="wrap">${sh(C, 1, I.t('guides.relKicker'), T(C, I.t('guides.relTitle')), '')}<div class="grid">${rel.map(p => card(C, p, { ph:g.dir === 'fishing' })).join('')}</div></div></section>` : ''}`;
+${rel.length ? `<section class="sec stone"><div class="wrap">${sh(C, 1, I.t('guides.relKicker'), T(C, I.t('guides.relTitle')), '')}<div class="grid rel">${rel.map(p => card(C, p, { ph:g.dir === 'fishing' })).join('')}</div></div></section>` : ''}`;
   const lds = [crumbsLd(C, cr), { '@context':'https://schema.org', '@type':'Article', headline:G.title.replace(/\*/g, ''), description:G.desc.replace(/\*/g, ''), inLanguage:C.L.meta.htmlLang, datePublished:g.updated, dateModified:g.updated, author:{ '@type':'Organization', name:'ERKAK', url:C.SITE.origin + '/' }, publisher:ORG(C), mainEntityOfPage:C.SITE.origin + C.path('guide:' + g.id), image:C.SITE.origin + `/assets/og/${g.dir || 'erkak'}.jpg`, ...(g.sources && g.sources.length ? { citation:g.sources.map(([name, url]) => ({ '@type':'WebPage', name, url })) } : {}) }];
   if (G.faq && G.faq.length) lds.push(faqLd(G.faq));
   return page(C, { key:'guide:' + g.id, title:G.metaTitle || `${G.title.replace(/\*/g, '')} | ERKAK`, desc:G.desc.replace(/\*/g, ''), body, lds, og:`/assets/og/${g.dir || 'erkak'}.jpg`, ...(g.dir === 'fishing' && { nav:'fish' }) });
@@ -545,14 +539,14 @@ export function about(C){
 <section class="phero"><div class="wrap has-ph"><figure class="phero-ph">${photo('dir/adventure', { sizes:'(max-width:900px) 100vw, 560px', eager:true, max:1200, alt:C.dir.adventure.name })}</figure><div class="phero-copy">
   ${crumbs(C, cr)}<h1 class="h1">${T(C, A.title)}</h1><p class="lede">${T(C, A.lede)}</p>
 </div></div></section>
-<section class="sec"><div class="wrap manifest"><div class="rv"><blockquote style="margin-block-start:26px">${T(C, A.story.quote)}</blockquote></div><aside class="rv" style="--d:2">${A.story.text.map(p => `<p>${T(C, p)}</p>`).join('')}</aside></div></section>
+<section class="sec"><div class="wrap manifest"><div class="rv"><blockquote>${T(C, A.story.quote)}</blockquote></div><aside class="rv" style="--d:2">${A.story.text.map(p => `<p>${T(C, p)}</p>`).join('')}</aside></div></section>
 <section class="sec stone"><div class="wrap">${sh(C, 2, A.principles.kicker, T(C, A.principles.title), '')}${stepsHtml(C, A.principles.items)}</div></section>
-<section class="sec soft" id="visa"><div class="wrap split" style="align-items:start">
-  <div class="rv"><h2 class="h2" style="margin-block:22px 26px">${T(C, A.visa.title)}</h2><p class="lede">${T(C, A.visa.lede)}</p><div class="btns" style="margin-block-start:30px">${btn(A.visa.cta, C.path('guide:thailand-visa'), 'btn-primary')}</div></div>
+<section class="sec soft" id="visa"><div class="wrap split">
+  <div class="rv"><h2 class="h2">${T(C, A.visa.title)}</h2><p class="lede">${T(C, A.visa.lede)}</p><div class="btns">${btn(A.visa.cta, C.path('guide:thailand-visa'), 'btn-primary')}</div></div>
   <div class="rv" style="--d:2"><div class="rows">${A.visa.points.map(([h, p]) => `<div class="row" style="grid-template-columns:1fr"><div><strong>${T(C, h)}</strong><span>${T(C, p)}</span></div></div>`).join('')}</div><p class="small" style="margin-block-start:18px">${T(C, A.visa.note)}</p></div>
 </div></section>
 <section class="sec"><div class="wrap">${sh(C, 3, A.contact.kicker, T(C, A.contact.title), A.contact.lede)}
-  <div class="rows light">${C.messengers.map(m => `<a class="row" href="${m.href}" target="_blank" rel="noopener"><span></span><div><strong>${esc(m.label)}</strong><span>${esc(m.sub)}</span></div><span>${icon('arrow-up')}</span></a>`).join('')}${C.SITE.contacts.email ? `<a class="row" href="mailto:${C.SITE.contacts.email}"><span></span><div><strong>${esc(C.SITE.contacts.email)}</strong><span>${esc(A.contact.emailSub)}</span></div><span>${icon('arrow-up')}</span></a>` : ''}</div>
+  <div class="rows light two">${C.messengers.map(m => `<a class="row" href="${m.href}" target="_blank" rel="noopener"><span class="itile sm">${icon(m.icon)}</span><div><strong>${esc(m.label)}</strong><span>${esc(m.sub)}</span></div><span>${icon('arrow-up')}</span></a>`).join('')}${C.SITE.contacts.email ? `<a class="row" href="mailto:${C.SITE.contacts.email}"><span class="itile sm">${icon('mail')}</span><div><strong>${esc(C.SITE.contacts.email)}</strong><span>${esc(A.contact.emailSub)}</span></div><span>${icon('arrow-up')}</span></a>` : ''}</div>
 </div></section>`;
   return page(C, { key:'about', title:A.metaTitle, desc:A.metaDesc, body, lds:[crumbsLd(C, cr), { '@context':'https://schema.org', '@type':'AboutPage', name:A.metaTitle, about:ORG(C), inLanguage:C.L.meta.htmlLang }] });
 }
@@ -583,9 +577,11 @@ const KINDS = ['sea', 'park', 'fresh', 'shore', 'no'];
 export function spotRow(C, s){
   const I = C.I, X = C.L.map, t = s.tour && C.item[s.tour];
   const facts = s.ok ? [[X.fish, s.fishText], [X.season, I.monthsRange(s.m)], [X.run, s.run], [X.how, s.how], [X.price, s.priceText]].filter(f => f[1]) : [];
-  const links = [t && `<a class="link" href="${t.href}">${esc(t.title.replace(/\*/g, ''))} →</a>`, s.exact && `<a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=${s.lat},${s.lon}" target="_blank" rel="noopener nofollow">Google Maps</a>`].filter(Boolean);
-  return `<article class="spot-row" id="s-${s.id}" data-k="${s.ok ? s.kind : 'no'}" data-f="${(s.fish || []).join(' ')}" data-m="${(s.m && s.m.length ? s.m : [1,2,3,4,5,6,7,8,9,10,11,12]).join(' ')}"><span class="status ${s.ok === 1 ? 'ok' : s.ok ? 'cond' : 'no'}">${esc(X.status[s.ok === 1 ? 'ok' : s.ok ? 'cond' : 'no'])}${s.ok ? ' · ' + esc(X.one[s.kind]) : ''}</span><h3>${esc(s.name)}</h3>${facts.length ? `<dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}<p>${T(C, s.note)}</p>${links.length ? `<p class="spot-a">${links.join('')}</p>` : ''}</article>`;
+  const links = [t && `<a class="link" href="${t.href}">${esc(t.title.replace(/\*/g, ''))} ${C.I.dir === 'rtl' ? '←' : '→'}</a>`, s.exact && `<a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=${s.lat},${s.lon}" target="_blank" rel="noopener nofollow">Google Maps</a>`].filter(Boolean);
+  return `<article class="spot-row" id="s-${s.id}" data-k="${s.ok ? s.kind : 'no'}" data-f="${(s.fish || []).join(' ')}" data-m="${(s.m && s.m.length ? s.m : [1,2,3,4,5,6,7,8,9,10,11,12]).join(' ')}"><span class="status ${s.ok === 1 ? 'ok' : s.ok ? 'cond' : 'no'}">${esc(X.status[s.ok === 1 ? 'ok' : s.ok ? 'cond' : 'no'])}${s.ok ? ' · ' + esc(X.one[s.kind]) : ''}</span><h3>${esc(s.name)}</h3>${facts.length ? `<dl>${facts.map(([k, v]) => `<div${k === X.price ? ' class="f-price"' : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}<p${!s.ok && s.note === X.noNote ? ' class="same"' : ''}>${T(C, s.note)}</p>${links.length ? `<p class="spot-a">${links.join('')}</p>` : ''}</article>`;
 }
+// Места района: сначала карточки, где ловить можно, затем одной строкой — где запрещено
+const spotRows = (C, spots) => { const no = spots.filter(s => !s.ok), X = C.L.map; return `<div class="spot-rows">${spots.filter(s => s.ok).map(s => spotRow(C, s)).join('')}${no.length ? `<div class="bans"><div class="bans-t"><span class="status no">${esc(X.status.no)}</span>${no.some(s => s.note === X.noNote) ? `<p>${esc(X.noNote)}</p>` : ''}</div>${no.map(s => spotRow(C, s)).join('')}</div>` : ''}</div>`; };
 export const placesLd = (C, name, spots) => ({ '@context':'https://schema.org', '@type':'ItemList', name, itemListElement:spots.map((s, i) => ({ '@type':'ListItem', position:i + 1, item:{ '@type':'Place', name:s.name, description:String(s.note).replace(/\*/g, ''), geo:{ '@type':'GeoCoordinates', latitude:s.lat, longitude:s.lon } } })) });
 export function fishMap(C){
   const I = C.I, F = C.L.fishing, M = F.mapPage, X = C.L.map, ids = Object.keys(C.AREAS);
@@ -603,6 +599,7 @@ export function fishMap(C){
       <p class="small" id="fm-count" aria-live="polite">${esc(X.count.replace('{n}', I.num(C.spots.length)))}</p>
     </div>
     <div class="fm-card" hidden aria-live="polite"></div>
+    <p class="fm-hint">${esc(X.hint)}</p>
   </div>
   <div class="fm-view">
     ${mapSvg(C, { spots:C.spots, bounds:C.COUNTRY, ratio:.8, href:s => '#s-' + s.id, aria:X.aria, regions:ids.map(id => ({ id, name:X.areas[id][2] || X.areas[id][0], lat:C.AREAS[id].at[0], lon:C.AREAS[id].at[1], anchor:C.AREAS[id].an })) })}
@@ -614,7 +611,7 @@ export function fishMap(C){
   const regions = ids.map(id => { const A = C.AREAS[id], t = A.tour && C.item[A.tour], sp = inArea(id); if (!sp.length) return '';
     return `<section class="sec fm-reg" id="reg-${id}"><div class="wrap">
   <header class="sh rv"><h2 class="h2">${esc(X.areas[id][0])}</h2><p class="lede">${T(C, X.areas[id][1])}</p></header>
-  <div class="spot-rows">${sp.map(s => spotRow(C, s)).join('')}</div>
+  ${spotRows(C, sp)}
   <div class="btns" style="margin-block-start:24px">${A.page ? btn(X.areaCta.replace('{area}', X.areas[id][0]), C.path('area:' + A.page), 'btn-primary') : ''}${t ? btn(M.tourCta.replace('{tour}', t.title.replace(/\*/g, '')), t.href, 'btn-ghost') : ''}</div>
 </div></section>`; }).join('\n');
   const body = `
@@ -648,7 +645,7 @@ export function area(C, a){
 </div></section>
 <section class="sec soft" id="spots"><div class="wrap">
   <header class="sh rv"><h2 class="h2">${esc(X.spotsTitle)}</h2><p class="lede">${esc(X.spotsSub.replace('{n}', n))}</p></header>
-  <div class="spot-rows">${spots.map(s => spotRow(C, s)).join('')}</div>
+  ${spotRows(C, spots)}
 </div></section>
 <section class="sec"><div class="wrap article">
   <nav class="toc" aria-label="${esc(I.t('guides.toc'))}"><p>${esc(I.t('guides.toc'))}</p>${P.blocks.filter(b => b[0] === 'h2').map(b => `<a href="#${idOf(b[1])}">${T(C, b[1])}</a>`).join('')}<a href="#faq">${esc(I.t('prog.faq'))}</a></nav>
@@ -671,8 +668,10 @@ export function fishPrices(C){
   const cr = [[C.dir.fishing.name, C.path('dir:fishing')], [P.crumb, C.path('fishprices')]];
   const min = Math.min(...B.boats.flatMap(b => b.trips.map(t => t[3])));
   const write = C.messengers.map(m => btn(m.label + ' · ' + m.sub, m.href, 'btn-primary', 'target="_blank" rel="noopener"')).join('');
+  const meter = new Intl.NumberFormat(I.locale, { style:'unit', unit:'meter' });
+  const size = s => { const [l, w] = (s.match(/[\d.]+/g) || []).map(Number); return w ? `${I.num(l)} × ${meter.format(w)}`.replace(/ /g, '\u00A0') : ''; };
   const boat = b => `<article class="boat rv" id="boat-${b.id}"><header><h3>${esc(b.name)}</h3><span class="mono-cap">${esc(P.upTo.replace('{n}', I.num(b.guests)))}</span></header>
-    <p class="small">${esc([P.kinds[b.kind], b.size].filter(Boolean).join(' · '))}</p>
+    <p class="small">${esc([P.kinds[b.kind], size(b.size)].filter(Boolean).join('\u00A0· '))}</p>
     <table class="ptable"><tbody>${b.trips.map(([r, d, time, pr]) => `<tr><th scope="row">${esc(P.routes[r])} · ${esc(P[d])}<small>${esc(time)}</small></th><td>${thb(pr)}</td></tr>`).join('')}</tbody></table></article>`;
   const S = B.shared;
   const body = `

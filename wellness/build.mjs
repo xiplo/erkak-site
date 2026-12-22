@@ -223,7 +223,9 @@ for (const code of LANGS) {
 }
 
 // ── Корень: выбор языка (x-default) и 404 ───────────────────────────
-const rootLinks = LANGMETA.map(l => `<a href="/${l.code}/" hreflang="${l.hreflang}" lang="${l.htmlLang}" dir="${l.dir}"><strong>${esc(l.name)}</strong><span>${esc(CONTENT[l.code].ui.brand.tag)}</span></a>`).join('');
+// фразы через точку: не рвутся посередине, точка остаётся в конце строки
+const phrases = list => list.map((x, i) => `<span class="nb">${x}${i < list.length - 1 ? ' ·' : ''}</span>`).join(' ');
+const rootLinks = LANGMETA.map(l => `<a href="/${l.code}/" hreflang="${l.hreflang}" lang="${l.htmlLang}" dir="${l.dir}"><strong>${esc(l.name)}</strong><span>${phrases(CONTENT[l.code].ui.brand.tag.split(' · ').map(esc))}</span></a>`).join('');
 const rootHead = (title, extra = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>
 <meta name="description" content="ERKAK — men's wellness worldwide: Muay Thai, check-ups, retreats, adventure and trophy fishing, in ${LANGMETA.length} languages.">
 ${extra}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#FFFFFF">
@@ -234,7 +236,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), rootHead('ERKAK — Men’s welln
 <script>(function(){var L=${JSON.stringify(SITE.langs)},s;try{s=localStorage.getItem('erk_lang')}catch(e){}if(!s){var n=(navigator.languages||[navigator.language||'']);for(var i=0;i<n.length&&!s;i++){var c=String(n[i]).toLowerCase().split('-')[0];if(L.indexOf(c)>-1)s=c}}if(s&&L.indexOf(s)>-1)location.replace('/'+s+'/'+location.hash)})()</script>`) +
   rootBody(`<p class="mono-cap" style="color:var(--gold)">Men’s wellness · Worldwide</p>`) + `</body></html>`);
 fs.writeFileSync(path.join(OUT, '404.html'), rootHead('404 · ERKAK', '<meta name="robots" content="noindex">') +
-  rootBody(`<p class="h3" style="color:var(--bone)">404</p><p class="mono-cap" style="color:var(--bone-3)">${LANGMETA.map(l => esc(CONTENT[l.code].ui.notFound)).join(' · ')}</p>`) + `</body></html>`);
+  rootBody(`<p class="h3" style="color:var(--bone)">404</p><p class="mono-cap" style="color:var(--bone-3)">${phrases(LANGMETA.map(l => `<bdi lang="${l.htmlLang}" dir="${l.dir}">${esc(CONTENT[l.code].ui.notFound)}</bdi>`))}</p>`) + `</body></html>`);
 
 // ── Карты сайта, robots, llms.txt, manifest, IndexNow ──────────────
 const alt = key => SITE.langs.map(c => `<xhtml:link rel="alternate" hreflang="${LANGMETA.find(l => l.code === c).hreflang}" href="${SITE.origin}${route(c, key)}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE.origin}${key === 'hub' ? '/' : route(SITE.defaultLang, key)}"/>`;

@@ -5,6 +5,7 @@ export default {
   lead:'The map has {n} across the country: sea, fishing parks and lakes. It also shows the zones where you can’t fish.',
   lede:'Here are {n}: sea, fishing parks, lakes and rivers. Places where fishing is banned are marked in red. Pick a fish and a month, and the map will show you where to go.',
   metaDesc:'Thailand fishing map: {n} at sea, in fishing parks and on lakes. Seasons, prices and the national parks where fishing is banned.',
+  hint:'Choose a spot on the map to see its fish, season and how to get there.',
   where:'Where to fish', what:'Fish', when:'Month', anyFish:'Any fish', anyMonth:'Any month', whole:'Whole country', count:'Spots on the map: {n}',
   zoomIn:'Zoom in', zoomOut:'Zoom out', areaCta:'Fishing in {area}',
   kinds:{ all:'All', sea:'Sea', park:'Fishing parks', fresh:'Lakes and rivers', shore:'From shore', no:'No fishing' },

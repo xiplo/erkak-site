@@ -4,7 +4,13 @@
   var root = document.getElementById('fm'); if (!root) return;
   var $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var svg = $('.fm-svg', root), card = $('.fm-card', root), pins = $$('.pin', svg), rows = $$('.spot-row[data-k]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var info = {}; rows.forEach(function(r){ info[r.id.slice(2)] = r; });
+  var info = {}, html = {}; rows.forEach(function(r){ info[r.id.slice(2)] = r; html[r.id] = r.innerHTML; });
+  // На телефоне карточки мест под картой свёрнуты: статус, название и цена; остальное — по нажатию
+  if (innerWidth <= 760) rows.forEach(function(r){
+    if (r.getAttribute('data-k') === 'no') return;
+    var h = $('h3', r), b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.textContent = h.textContent; h.textContent = ''; h.appendChild(b); r.classList.add('fold');
+    b.addEventListener('click', function(){ b.setAttribute('aria-expanded', !r.classList.toggle('fold')); });
+  });
   root.classList.add('js');
 
   // ── Вид: прямоугольник карты [x, y, ширина, высота] ──
@@ -56,7 +62,7 @@
   var open = '';
   function show(id, move){
     var r = info[id]; if (!r) return;
-    open = id; card.innerHTML = r.innerHTML; card.hidden = false;
+    open = id; card.innerHTML = html[r.id]; card.hidden = false;
     var x = document.createElement('button'); x.type = 'button'; x.className = 'fm-x'; x.setAttribute('aria-label', root.getAttribute('data-close')); x.innerHTML = '&times;'; x.addEventListener('click', hide); card.appendChild(x);
     pins.forEach(function(p){ var on = p.getAttribute('data-id') === id; p.classList.toggle('on', on); if (on) { p.parentNode.appendChild(p); focus(p, move); } });
     try { history.replaceState(null, '', '#s-' + id); } catch (e) {}
@@ -65,7 +71,7 @@
   function focus(p, move){
     var m = p.transform.baseVal[0].matrix, over = innerWidth <= 980 ? card.offsetHeight / svg.clientHeight : 0, y = (m.f - cur[1]) / cur[3], x = (m.e - cur[0]) / cur[2];
     if (!move && cur[2] <= 420 && x > .06 && x < .94 && y > .14 && y < .94 - over) return labels();
-    var w = Math.min(cur[2], 240), h = w / ratio(); go([m.e - w / 2, m.f - h * (1.1 - over) / 2, w, h]);
+    mark(''); var w = Math.min(cur[2], 240), h = w / ratio(); go([m.e - w / 2, m.f - h * (1.1 - over) / 2, w, h]);
   }
   function hide(){ open = ''; card.hidden = true; card.innerHTML = ''; pins.forEach(function(p){ p.classList.remove('on'); }); labels(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
 
