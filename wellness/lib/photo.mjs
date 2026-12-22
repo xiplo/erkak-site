@@ -12,7 +12,8 @@ const LOCAL = new Set(fs.existsSync(DIR) ? fs.readdirSync(DIR) : []);
 // Свои кадры (tools/photos.mjs из photos-src/): их размер и BlurHash важнее данных Unsplash
 const OWN_META = path.join(DIR, '..', '..', '..', 'content/photos-local.json');
 const OWN = fs.existsSync(OWN_META) ? JSON.parse(fs.readFileSync(OWN_META, 'utf8')) : {};
-const PHOTOS = Object.fromEntries(Object.entries(BASE).map(([k, p]) => [k, OWN[k] ? { ...p, ...OWN[k] } : p]));
+// Кадры туров (tour/<id>) есть только свои, без запасного снимка с Unsplash
+const PHOTOS = { ...Object.fromEntries(Object.entries(BASE).map(([k, p]) => [k, OWN[k] ? { ...p, ...OWN[k] } : p])), ...Object.fromEntries(Object.entries(OWN).filter(([k]) => !BASE[k])) };
 export const fileName = (key, w) => `${key.replace(/\//g, '-')}-${w}.webp`;
 const blur = new Map();
 

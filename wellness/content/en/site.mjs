@@ -19,7 +19,7 @@ export const hub = {
       { name:'ERKAK Club', price:'$490', per:'per year', points:['10% off every program in the ecosystem','Priority on peak dates','Your concierge on WhatsApp or Telegram','Members-only club trips'], cta:'Join the club' },
       { name:'ERKAK Black', price:'$4,900', per:'per year', points:['Personal concierge 24/7','Annual plan: health, sport, travel','15% off every program','VIP meet-and-greet at partner airports'], cta:'Discuss Black' }],
     note:'The club opens in stages. The first members get founder terms.' },
-  how:{ kicker:'How it works', title:'You choose the goal. *We handle the rest.*', lede:'', steps:[['Request in 60 seconds','A quiz or a message: goal, dates, budget.'],['Three options','Programs with vetted partners, dates and prices. Within 15 minutes during business hours.'],['Book with a 30% deposit','Contract, confirmation and a trip checklist.'],['Concierge at hand','On call 24/7 during the program, then a plan for your next step.']] },
+  how:{ kicker:'How it works', title:'You choose the goal. *We handle the rest.*', lede:'', steps:[['Request in 60 seconds','A quiz or a message: goal, dates, budget.'],['Three options','Programs with vetted partners, dates and prices. Within 15 minutes during business hours.'],['Book with a 30% deposit','Fishing trips: 100%. Contract, confirmation and a trip checklist.'],['Concierge at hand','On call 24/7 during the program, then a plan for your next step.']] },
   places:{ kicker:'Geography', title:'Where we *take you*', lede:'From Phuket to the Caucasus and Africa. Each page covers the season, logistics and what to do.', all:'All destinations' },
   guides:{ kicker:'Guides', title:'Read *before you go*', all:'All guides' },
   quiz:{ kicker:'Matched in 60 seconds', title:'Let’s build *your program*', lede:'Four questions, and a concierge will send you three options with dates and prices.',
@@ -31,7 +31,7 @@ export const hub = {
     ['What is ERKAK?','A men’s wellness ecosystem: sport, health, recovery and adventure around the world. ‘Erkak’ means ‘man’ in Uzbek. We match you with a program, vet the partners and look after you from your first request to your return home.'],
     ['Do you run the programs yourselves?','Programs are run by vetted partners: camps, accredited clinics, licensed guides and captains. We are responsible for selection, organization and support, and for making sure everything goes as promised.'],
     ['What does “early access” mean?','The discipline is getting ready to launch. Leave a request to get priority on dates, an early-bird price and a program built around your group. Fishing can already be booked.'],
-    ['How do I pay?','A 30% deposit, with the balance before the start. International cards, bank transfer, USDT or cash on site (THB/USD). Invoice and contract in English; company invoices available.'],
+    ['How do I pay?','A 30% deposit, with the balance before the start. Fishing trips are paid in full up front. International cards, bank transfer, USDT or cash on site (THB/USD). Invoice and contract in English; company invoices available.'],
     ['Can I combine several disciplines in one trip?','Yes — that’s the main advantage of the ecosystem. For example: a check-up in Bangkok, four weeks of Muay Thai in Phuket and a day of fishing at the end. One concierge, one invoice.'],
     ['Do I need a visa for Thailand?','As of September 15, 2026, citizens of 60 countries — including EU member states, the UK, the US and the GCC states — can stay 30 days visa-free. Rules depend on your passport: citizens of Uzbekistan, for example, need a visa. For longer programs we help with visas, including the DTV for Muay Thai.'],
     ['Are the medical programs safe?','We work only with accredited clinics. Treatment decisions are made by a doctor after a consultation; we handle the logistics, accompany you and translate where needed. ERKAK is a concierge, not a medical provider.']
@@ -40,7 +40,7 @@ export const hub = {
 
 export const site = {
   pays:['International cards','Bank transfer','USDT','Cash on site (THB/USD)','Company invoice'],
-  howShort:[['Request','Your goal, dates and group size — via the form or a messenger.'],['Proposal','Three options with vetted partners and prices.'],['Booking','A 30% deposit, contract and trip checklist.'],['Program','Your concierge on call 24/7.']],
+  howShort:[['Request','Your goal, dates and group size — via the form or a messenger.'],['Proposal','Three options with vetted partners and prices.'],['Booking','A 30% deposit (100% for fishing), contract and trip checklist.'],['Program','Your concierge on call 24/7.']],
   pricesAsOf:'September 2026'
 };
 
@@ -75,8 +75,8 @@ export const legal = {
     sections:[
       ['Who we are','ERKAK is a concierge service: we select programs, book partners’ services and accompany guests. Programs are delivered by partners — tour operators, clinics, camps, guides and captains operating under the licenses of their own countries. In Thailand, tours are run by licensed tour operators with licensed Thai guides.'],
       ['Request and confirmation','A request on the website creates no obligation. A booking is confirmed once the program, price and dates have been agreed in writing and the deposit has been received.'],
-      ['Prices and payment','Prices on the website are shown as “from” prices and are indicative; the final price is fixed in the confirmation. The deposit is 30%, with the balance due before the program starts or on the day of departure, unless stated otherwise. Conversions into other currencies on the website are for reference only.'],
-      ['Cancellation and rescheduling','Fishing tours: free cancellation up to 7 days before departure; after that, rescheduling within the season at no extra cost. If the captain cancels a trip because of the weather, you get free rescheduling or a full refund of the deposit. For other programs, cancellation terms are stated in the confirmation and depend on the partner’s policy.'],
+      ['Prices and payment','Prices on the website are shown as “from” prices and are indicative; the final price is fixed in the confirmation. The deposit is 30%, with the balance due before the program starts. Fishing tours are paid in full at booking. Conversions into other currencies on the website are for reference only.'],
+      ['Cancellation and rescheduling','Fishing tours: free cancellation up to 7 days before departure; after that, rescheduling within the season at no extra cost. If the captain cancels a trip because of the weather, you get free rescheduling or a full refund of your payment. For other programs, cancellation terms are stated in the confirmation and depend on the partner’s policy.'],
       ['Health and safety','Guests disclose their health conditions, contraindications and limitations before the program begins. Medical decisions are made by doctors at partner clinics; ERKAK does not provide medical services. Guests follow the instructions of guides, captains, coaches and doctors.'],
       ['Insurance','We recommend a policy that covers active pursuits, high altitude and medical evacuation. Standard policies usually do not cover elective medical procedures.'],
       ['Liability','ERKAK is responsible for organization and support to the extent stated in the confirmation. Partners are responsible for their own services. We are not liable for decisions of government authorities, the weather or force majeure, but we will help find a solution.'],

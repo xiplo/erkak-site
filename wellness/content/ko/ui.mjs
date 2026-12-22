@@ -22,8 +22,7 @@ export const nouns = {
 };
 
 export const ui = {
-  fishmap:{ aria:'태국 지도: 낚시 구역과 포인트' },
-  pay:{ cta:'카드로 {p}% 선금 결제', note:'Stripe를 통한 안전한 결제입니다. 잔금은 출항 당일에 결제합니다.', doneTitle:'선금이 결제되었습니다', doneText:'감사합니다. 업무 시간에는 15분 이내에 컨시어지가 날짜를 확정하고 일정 세부 사항을 보내 드립니다.', doneBack:'낚시 페이지로 돌아가기' },
+  pay:{ cta:'카드로 결제', note:'Stripe를 통한 안전한 결제입니다.', doneTitle:'결제가 완료되었습니다', doneText:'감사합니다. 업무 시간에는 15분 이내에 컨시어지가 날짜를 확정하고 일정 세부 사항을 보내 드립니다.', doneBack:'낚시 페이지로 돌아가기' },
   time:{ min:'{n}분', h:'{n}시간' },
   from:'최저', allYear:'연중', notFound:'페이지를 찾을 수 없습니다',
   suggest:['이 사이트는 한국어로도 제공됩니다', '전환'],
@@ -47,14 +46,14 @@ export const ui = {
     dirsTitle:'*남성 웰니스* {n}개 분야', topLede:'{date} 기준 최저가, 항공권 제외. 인기 프로그램부터 보여 드립니다.', count:'{m}개 중 {n}개 표시' },
   meta:{ dirTitle:'남성을 위한 {name} — 전 세계 {n}개 프로그램 | ERKAK', dirDesc:'{short} 프로그램 {n}개, 영어 컨시어지, 검증된 파트너.',
     progTitle:'{title} — {where}, {price}부터 | ERKAK', progDesc:'{short} {dur}. {price}부터. 영어 컨시어지, 검증된 파트너, 사전 신청 가능.',
-    tourTitle:'{title} — {where} 낚시, {price}부터 | ERKAK', tourDesc:'{short} {dur}, {group}. {price}부터. 면허 가이드, 픽업, 장비, 보험 포함.',
+    tourTitle:'{title} — {where} 낚시, {price}부터 | ERKAK', tourDesc:'{short} {dur}, {group}. {price}부터. 7일 전까지 무료 취소.',
     destTitle:'{title} | ERKAK', destDesc:'{name}: 남성을 위한 프로그램 {n}개 — 스포츠, 건강, 회복, 모험. 영어 컨시어지.' },
   prog:{ fly:'도착', flyVal:'{a} · 현지까지 약 {t}', where:'장소', dur:'기간', when:'추천 시기', price:'가격', about:'프로그램 소개', plan:'진행 방식', stage:'{n}단계', incl:'포함 사항', inclNote:'정확한 포함 내역과 파트너는 희망 날짜에 맞춘 제안서에서 확정합니다. 항공권은 포함되지 않습니다.',
     best:'추천 시기', bestNote:'날씨, 시즌, 파트너 일정에 맞춰 날짜를 정합니다.', who:'이런 분께 맞습니다', how:'진행 절차', combine:'함께하기 좋은 프로그램', faq:'자주 묻는 질문',
     waitNote:'이 분야는 오픈을 준비하고 있습니다. 지금 요청을 남기시면 날짜 우선 배정, 얼리버드 가격, 그룹 맞춤 프로그램을 받으실 수 있습니다.', waitCta:'먼저 신청하기', more:'이 *분야*의 다른 프로그램' },
   quiz:{ back:'이전', next:'다음' },
-  fishing:{ segCta:'나에게 맞게 구성하기', map:{ allowed:'낚시 허용', banned:'낚시 금지', aria:'안다만해 지도: 허용 포인트와 낚시 금지 구역', phuket:'푸켓', thailand:'태국', sea:'안다만해', pier:'찰롱' } },
-  tour:{ group:'인원', format:'형식', why:'이 형식을 권하는 이유', species:'대상 어종', day:'하루 일정', incl:'포함', excl:'불포함', where:'낚시 장소', upsell:'추가 옵션', deposit:'선금', cancel:'취소', cancelVal:'7일 전까지 무료', cta:'날짜 확인하기', relKicker:'비슷한 형식', relTitle:'이런 투어도 *어울립니다*' },
+  fishing:{ segCta:'나에게 맞게 구성하기' },
+  tour:{ group:'인원', format:'형식', why:'이 형식을 권하는 이유', species:'대상 어종', day:'하루 일정', incl:'포함', excl:'불포함', where:'낚시 장소', upsell:'추가 옵션', deposit:'선결제', cancel:'취소', cancelVal:'7일 전까지 무료', cta:'날짜 확인하기', relKicker:'비슷한 형식', relTitle:'이런 투어도 *어울립니다*' },
   dest:{ programs:'프로그램', dirs:'분야', from:'최저가', live:'지금 예약 가능', seasonKicker:'시즌', season:'언제 가면 좋을까', accessKicker:'교통', access:'가는 방법', listKicker:'프로그램', listTitle:'{name}에서 할 수 있는 *모든 것*', why:'왜 {name}인가', days:'며칠 일정이 좋을까', faqTitle:'{name} 자주 묻는 질문' },
   faq:{ kicker:'질문' },
   legal:{ kicker:'법적 고지', updated:'최종 수정일' }
@@ -68,8 +67,7 @@ export const client = {
   failTitle:'한 단계만 남았습니다', failText:'메신저로 요청을 보내 주세요. 내용은 이미 준비되어 있습니다.',
   planSummary:'여러 프로그램으로 구성한 여행', planAdd:'내 여행에 추가', planAdded:'내 여행에 담김', planRemove:'내 여행에서 빼기',
   livePeak:'{list} 성수기', liveGood:'{list} 입질이 좋은 시기', liveFresh:'민물낚시 시즌', liveCalm:'바다가 잔잔함', liveMonsoon:'몬순 시기, 날씨가 좋은 날에 출항',
-  allowed:'낚시 허용', banned:'낚시 금지', spotRun:'이동 시간', spotFish:'어종', spotHow:'낚시 방법', spotCta:'여기로 가고 싶어요',
-  payCancel:'결제가 완료되지 않았거나 취소되었습니다. 대신 요청을 보내 주시면 컨시어지가 결제 링크를 보내 드립니다.', consentText:'분석용 쿠키를 허용하시겠습니까? 사이트 개선에 도움이 됩니다.', consentOk:'허용', consentNo:'나중에', consentLink:'쿠키 설정'
+    payCancel:'결제가 완료되지 않았거나 취소되었습니다. 대신 요청을 보내 주시면 컨시어지가 결제 링크를 보내 드립니다.', consentText:'방문 통계를 위한 쿠키를 허용하시겠습니까?', consentOk:'예', consentNo:'아니요', consentLink:'쿠키 설정'
 };
 
 export const goals = {

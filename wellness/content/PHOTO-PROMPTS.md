@@ -1,10 +1,10 @@
 # Фото для ERKAK: промпты для генерации
 
-37 кадров: первый экран, рыбалка, клуб, 14 направлений и 20 мест. Промпты на английском: Gemini и ChatGPT по-английски рисуют точнее.
+50 кадров: первый экран, рыбалка, клуб, 14 направлений, 20 мест и 13 туров. Промпты на английском: Gemini и ChatGPT по-английски рисуют точнее.
 
 ## Как сгенерировать и вставить
 
-**Автоматически:** `./wellness/photos.sh` из корня репозитория сгенерирует все недостающие кадры по этим промптам (бесплатно через Pollinations, модель Flux; или через Gemini, если задан `GEMINI_API_KEY`), нарежет их, перерисует картинки для соцсетей и соберёт сайт. Не понравился кадр — удалите его из `photos-src/` и запустите снова, или `node tools/generate.mjs --only=dir-golf --force`.
+**Автоматически:** `./wellness/photos.sh` из корня репозитория сгенерирует все недостающие кадры по этим промптам (бесплатно через Pollinations, модель Flux; через Gemini, если задан `GEMINI_API_KEY`; или через kie.ai: `KIE_API_KEY` и `--provider=kie`), нарежет их, перерисует картинки для соцсетей и соберёт сайт. Не понравился кадр — удалите его из `photos-src/` и запустите снова, или `node tools/generate.mjs --only=dir-golf --force`.
 
 **Вручную** (Gemini или ChatGPT в браузере):
 
@@ -56,6 +56,26 @@ Editorial documentary photograph, natural light, realistic skin and textures, sh
 | `dir-nutrition` | Питание и добавки | Top-down photograph of a healthy breakfast on a dark stone table: grilled fish, eggs, avocado, greens, berries, black coffee, a man’s hands reaching for a cup, natural light. |
 | `dir-family` | Отец и сын | Father in his forties and his ten-year-old son on a small boat at sunset, the son holding a fishing rod while the father points at the water, both laughing, seen from the side. |
 | `dir-business` | Для компаний и друзей | Group of six men in their thirties and forties on the deck of a boat at sunset, toasting with glasses of juice or water, relaxed and friendly, sea and islands behind. |
+
+## Туры (шапка страницы тура и картинка для соцсетей)
+
+Имя файла — `tour-` и id тура из `core.mjs`. Без своего файла тур показывает кадр из поля `ph` в `core.mjs`, а если и его нет, `fishing-hero`. Рыбу держим в воде, гостей не выдаём за настоящих клиентов.
+
+| Файл | Тур | Промпт |
+|---|---|---|
+| `tour-first-strike` | Первый страйк | Wide photograph of a simple Thai wooden fishing boat with a canvas shade roof drifting off a small green tropical island, six anglers of different ages standing along the rail with rods, one rod bent, clear turquoise water, bright morning light. |
+| `tour-family-half` | Семейный день | Father in his forties and his eight-year-old daughter, both in orange life vests, on the stern of a small private boat in a calm turquoise bay, the girl reeling in a small reef fish with a light rod, a white-sand island beach in the background, seen from the side. |
+| `tour-khaolak-longtail` | Лонгтейл из Као Лака | Traditional Thai longtail boat with colourful ribbons on the bow on the open blue Andaman Sea, an angler on board fighting a golden-green mahi-mahi that jumps out of the water, a small bamboo raft buoy floating nearby, jungle-covered hills far on the horizon, morning light. |
+| `tour-pro-gt` | Pro Day | Angler in his thirties with a heavy popping rod at the bow of a speedboat, a giant trevally smashing a surface popper in an explosion of white water in front of him, deep blue offshore sea, seen from behind the angler. |
+| `tour-bigame-day` | Big Game | Sailfish leaping clear out of deep blue offshore water with its dorsal fin raised, a white sportfishing boat with outriggers in the background, spray frozen in the air, clear morning light. |
+| `tour-overnight-shelf` | Ночь на шельфе | White sportfishing boat with its deck lights on drifting on the open ocean at blue hour after sunset, two anglers sitting in the cockpit with rods in the water, a thin orange line on the horizon, long calm swell. |
+| `tour-expedition-khaolak` | Экспедиция | Three anglers jigging along the rail of an expedition fishing boat at dawn, one of them bringing a yellowfin tuna to the side of the boat, endless open ocean, low sun and light mist. |
+| `tour-gulf-private` | Сиамский залив | Small private fishing boat in the Gulf of Thailand at dusk with green squid lights glowing on the water, three friends with light rods on deck, lights of a distant coast on the horizon. |
+| `tour-phuket-lake` | Озеро на Пхукете | Angler kneeling in shallow lake water beside a large arapaima with red-edged scales that stays half submerged, a Thai fishing guide next to him, palm trees and green hills behind, soft morning light. |
+| `tour-bangkok-monsters` | Гиганты Бангкока | Angler on a low wooden pier with a fully bent rod, a huge grey Mekong catfish breaking the surface of a calm lake, a Thai guide ready with a large landing net, wooden fishing huts on stilts along the water, late golden light. |
+| `tour-khaosok-jungle` | Кхао Сок | Longtail boat on an emerald lake between sheer limestone cliffs and flooded dead trees, an angler at the bow casting a lure towards the shore, morning mist, jungle reflected in the water. |
+| `tour-tournament` | Турнир | Four identical white sportfishing boats running side by side out to the open sea at sunrise, wakes crossing, green tropical island behind them, aerial view. |
+| `tour-signature-week` | Signature Week | Open terrace of a modern tropical villa above the Andaman Sea at golden hour, two fishing rods and a linen hat resting by a long table set with grilled fish, a white sportfishing yacht moored in the bay below. |
 
 ## Места (карточки на главной, список мест, шапки страниц мест)
 

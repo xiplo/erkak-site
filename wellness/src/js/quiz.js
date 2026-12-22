@@ -33,8 +33,8 @@
       : goal === 'billfish' ? ((b === 'b3' && exp === 'trophy') ? 'overnight-shelf' : 'bigame-day')
       : where === 'bkk' && (goal === 'fun' || goal === 'gt') ? 'gulf-private'
       : goal === 'gt' ? ((where === 'khaolak' && b === 'b3') ? 'expedition-khaolak' : 'pro-gt')
-      : goal === 'fresh' ? (exp === 'trophy' ? 'stingray' : where === 'bkk' ? 'bangkok-monsters' : 'khaosok-jungle')
-      : (b === 'b1' || who === 'solo') ? 'first-strike' : 'family-half';
+      : goal === 'fresh' ? (where === 'bkk' || exp === 'trophy' ? 'bangkok-monsters' : where === 'khaolak' ? 'khaosok-jungle' : 'phuket-lake')
+      : where === 'khaolak' && b !== 'b1' ? 'khaolak-longtail' : (b === 'b1' || who === 'solo') ? 'first-strike' : 'family-half';
     var m = ITEMS[main], tours = rows.filter(function(p){ return p[1] === 't' && p[0] !== main; });
     tours.sort(function(a, c){ return Math.abs(a[15] - m[15]) - Math.abs(c[15] - m[15]); });
     return [m].concat(tours.slice(0, 2));

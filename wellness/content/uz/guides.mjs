@@ -101,53 +101,54 @@ export default {
 
   'fishing-legal':{
     title:'Puketda baliq ovi: *qayerda ovlash mumkin*, mavsumlar va narxlar',
-    metaTitle:'Puketda baliq ovi 2026: qayerda mumkin, mavsum, narxlar | ERKAK',
-    desc:'Puketda qayerda baliq ovlash mumkin va qayerda taqiqlangan: Similan, Phi Phi, Koh Rok. Racha Yai va Racha Noi, yelkanbaliq va GT mavsumlari, chiqishlar narxi.',
+    metaTitle:'Puketda baliq ovi 2026: qayerda mumkin, mavsum, narx | ERKAK',
+    desc:'Puketda qayerda baliq ovlash mumkin va qayerda taqiqlangan: Similan, Phi Phi, Koh Rok. Racha Yai va Racha Noi, yelkanbaliq va GT mavsumlari, narxlar.',
     read:'10 daqiqa',
     blocks:[
       ['p', 'Puketdagi sayyohning asosiy xatosi — «Similan orollarida baliq ovi» yoki «Phi Phi orollarida baliq ovi»ni sotib olish. Bu orollar — dengiz milliy bogʻlari, u yerda baliq ovlash taqiqlangan. Javobgarlik faqat kapitanda emas: milliy bogʻlar toʻgʻrisidagi qonunga koʻra jarima va javobgarlik baliqchilarning oʻziga ham tahdid soladi. Qayerda qonuniy ovlash mumkinligi, qachon borish kerakligi va bu qancha turishini koʻrib chiqamiz.'],
       ['h2', 'Baliq ovlash qayerda taqiqlangan'],
-      ['p', 'Tailandning dengiz milliy bogʻlarida har qanday baliq ovi yil boʻyi taqiqlangan, jumladan catch & release ham. Puket atrofida bular:'],
+      ['p', 'Tailand milliy bogʻlarida har qanday baliq ovi yil boʻyi taqiqlangan, baliqni qoʻyib yuborsangiz ham. Puket atrofida bular:'],
       ['ul', [
         '**Similan orollari** — jumladan Koh Bon va Koh Tachai.',
         '**Surin** va Richelieu rifi.',
         '**Phi Phi** (Noppharat Thara – Phi Phi milliy bogʻi) — jumladan Bamboo oroli va «4 orol».',
         '**Mu Ko Lanta** — Koh Rok, Koh Haa, Hin Daeng va Hin Muang.',
-        '**Shark Point va Anemone Reef** — 1992-yildan beri dengiz qoʻriqlanadigan hududi.'
+        '**Racha Yai va Racha Noi** — milliy bogʻ emas, lekin 2023-yil martidan beri qirgʻoqdan rifning tashqi chetigacha ovlash mumkin emas.'
       ]],
-      ['p', 'Agar operator shu joylarda baliq ovini va’da qilsa, bu xariddan voz kechish uchun asos. Qonuniy marshrut har doim bogʻlar chegarasidan tashqarida oʻtadi.'],
+      ['p', 'Agar operator shu joylarda baliq ovini va’da qilsa, bu xariddan voz kechish uchun asos. Qonuniy marshrut har doim bogʻlar chegarasidan tashqarida oʻtadi. Taqiqlar va jarimalar — [qoidalar haqidagi qoʻllanmada](../fishing-rules-thailand/), asosiy hududlar esa [xaritada](../../fishing/map/) belgilangan.'],
       ['h2', 'Qayerda qonuniy ovlash mumkin'],
       ['table', { head:['Joy', 'Yoʻl', 'Qanday baliq ovlanadi', 'Qachon'], rows:[
-        ['Racha Yai', 'Chalongdan 30–45 daqiqa', 'Barrakuda, makrel, lutsian, gruper', 'Yil boʻyi, eng yaxshisi noyabr–aprel'],
-        ['Racha Noi', 'taxminan bir soat', 'GT, sariq qanotli tunets, vahu, amberjek', 'Noyabr–may'],
+        ['Racha Yai rifidan narida', 'Chalongdan 30–45 daqiqa', 'Barrakuda, makrel, vahu, karanks', 'Eng yaxshisi noyabr–aprel'],
+        ['Racha Noi rifidan narida', 'taxminan bir soat', 'GT, sariq qanotli tunets, vahu, amberjek', 'Noyabr–may'],
         ['Shelf va FAD', '1,5–2,5 soat', 'Yelkanbaliq, marlin, vahu, korifena', 'Noyabr–aprel'],
         ['Khao Lak FAD nuqtalari', 'Tap Lamu pirsidan', 'Korifena, vahu, GT, yelkanbaliq', 'Noyabr–aprel, qat’iy ravishda bogʻ chegarasigacha'],
         ['Phang Nga qoʻltigʻi', 'Bang Rongdan', 'Barrakuda, trevalli, gruper', 'Yil boʻyi, mussonda zaxira reja'],
-        ['Cheow Lan (Khao Sok)', 'quruqlik orqali 2,5 soat', 'Ilonbosh, hampala', 'Yil boʻyi, faqat mahalliy qayiqchilar bilan']
+        ['Puket hovuzlari', 'Chalong va Rawai, Patongdan taxminan 30 daqiqa', 'Arapayma, Mekong laqqasi, Siam zogʻorasi', 'Yil boʻyi']
       ] }],
       ['h2', 'Mavsumlar'],
-      ['p', 'Andaman dengizi musson qonuniyatiga boʻysunadi. Noyabrdan aprelgacha — quruq mavsum: dengiz sokin, shelfga uzoq chiqishlar mumkin. Maydan oktyabrgacha janubi-gʻarbiy musson esadi: toʻlqin 2–3 metrgacha yetadi, uzoq chiqishlar koʻpincha bekor qilinadi, shamoldan pana joylar va chuchuk suv qoladi.'],
+      ['p', 'Andaman dengizi musson qonuniyatiga boʻysunadi. Noyabrdan aprelgacha — quruq mavsum: dengiz sokin, shelfga uzoq chiqishlar mumkin. Maydan oktabrgacha janubi-gʻarbiy musson esadi: toʻlqin 2–3 metrgacha yetadi, uzoq chiqishlar koʻpincha bekor qilinadi, shamoldan pana joylar va chuchuk suv qoladi.'],
       ['ul', [
         '**Yelkanbaliq** — yil boʻyi, choʻqqisi dekabrdan martgacha.',
-        '**Marlin** — oktyabrdan aprelgacha, eng yaxshisi dekabr–mart.',
+        '**Marlin** — oktabrdan aprelgacha, eng yaxshisi dekabr–mart.',
         '**GT** — yil boʻyi, choʻqqisi iyun–iyulda, ob-havo oynalarida.',
         '**Sariq qanotli tunets** — mart–may, choʻqqisi aprel–mayda.',
-        '**Vahu** — yil boʻyi, choʻqqisi oktyabrdan dekabrgacha.',
-        '**Makrel** — oktyabrdan aprelgacha, choʻqqisi noyabr–yanvar.'
+        '**Vahu** — yil boʻyi, choʻqqisi oktabrdan dekabrgacha.',
+        '**Makrel** — oktabrdan aprelgacha, choʻqqisi noyabr–yanvar.'
       ]],
       ['h2', 'Puketda baliq ovi qancha turadi'],
+      ['p', 'Bozor narxlari, kapitanlar saytlaridan 2026-yil 21–22-dekabrda yigʻilgan.'],
       ['table', { head:['Format', 'Narx, THB', 'Izoh'], rows:[
-        ['Guruh bilan chiqish', 'kishi boshiga 2 300–2 900', '15–40 kishilik katta qayiqlar, tubdan ovlash'],
-        ['Bir kunlik xususiy qayiq', 'qayiq uchun 12 500–20 000', 'Longteyl yoki kichik kater, 4–6 kishi'],
-        ['Bir kunlik spidbot', 'qayiq uchun 21 000–24 000', 'Uzoq nuqtalarga tezroq yetib boradi'],
-        ['44 futlik sportfisher', 'qayiq uchun taxminan 69 000', 'Big game, oltita baliqchigacha, professional jamoa'],
-        ['Tunashli chiqish', 'qayiq uchun 59 000 dan', 'Shelf va FAD, ikki kun']
+        ['Umumiy qayiqda joy', 'kishi boshiga 1 700–3 000', 'Racha Yai, odatda 10–40 kishi, tubdan ovlash'],
+        ['Bir kunlik xususiy qayiq', 'qayiq uchun 12 000–43 000', 'Koʻpincha 20 000 atrofida, narx odatda 1–4 mehmon uchun'],
+        ['Bir kunlik spidbot', 'qayiq uchun 22 000–54 000', 'Uzoq nuqtalarga tezroq yetib boradi'],
+        ['Bir kunlik sportfisher', 'qayiq uchun 31 000–77 000', 'Yirik baliq, kreslo, jamoa'],
+        ['Ikki kun va bir tun', 'qayiq uchun 46 000–83 000', 'Kayutalar, tongda ov']
       ] }],
-      ['p', 'Narxdagi farq — bu qayiq, anjomlar va jamoa. Arzon guruh chiqishi — qarmoq bilan sayr, xolos. Trofey baliq ovi sportfisher, jiddiy anjomlar va baliq bugun qayerdaligini biladigan shkiperni talab qiladi.'],
+      ['p', 'Narx farqi qayiq, anjomlar va jamoaga bogʻliq. Umumiy qayiq — qarmoq bilan sayr, xolos. Trofey uchun jiddiy anjomlar va baliq bugun qayerdaligini biladigan kapitan kerak. Boshqa hududlarni [narxlar haqidagi qoʻllanmada](../fishing-thailand-prices/) solishtirdik.'],
       ['h2', 'Toʻlovdan oldin qayiqni qanday tekshirish kerak'],
       ['ul', [
         'TAT turoperator litsenziyasi hamda ismingiz va sana koʻrsatilgan shartnoma.',
-        'Bortda litsenziyali tailandlik gid — bu qonun talabi.',
+        'Litsenziyali tailandlik gid: chet elliklarga bu ishga ruxsat berilmaydi.',
         'Yoʻlovchilar sugʻurtasi va har bir kishiga qutqaruv nimchasi.',
         'Xaritadagi marshrut: barcha nuqtalar — milliy bogʻlardan tashqarida.',
         'Maqsadli baliqqa mos anjomlar: gʻaltaklar, iplar, xoʻraklar.',
@@ -158,9 +159,247 @@ export default {
     ],
     faq:[
       ['Similan orollarida baliq ovlash mumkinmi?', 'Yoʻq. Similan orollari — milliy bogʻ, u yerda baliq ovlash yil boʻyi taqiqlangan, jumladan Koh Bon va Koh Tachai atrofida ham. Bunday baliq ovini taklif qilish — qonunbuzarlik.'],
-      ['Sayyohga baliq ovlash litsenziyasi kerakmi?', 'Litsenziyali kemadan dengizda baliq ovlash uchun sayyohga alohida litsenziya kerak emas: chiqishni operator rasmiylashtiradi. Suv omborlari va chuchuk suvda qoidalar joyga bogʻliq — ularni sanangiz uchun tekshiramiz.'],
+      ['Sayyohga baliq ovlash litsenziyasi kerakmi?', 'Sayyoh uchun alohida litsenziyani baliqchilik toʻgʻrisidagi qonunda ham, idoralar saytlarida ham topmadik. Hujjatlar turfirma, gid va qayiqqa kerak. Batafsil — [qoidalar haqidagi qoʻllanmada](../fishing-rules-thailand/).'],
       ['Yelkanbaliq uchun eng yaxshi mavsum qachon?', 'Yelkanbaliq yil boʻyi ilinadi, choʻqqisi — dekabrdan martgacha, bu paytda dengiz sokin va uzoq chiqishlar ochiq boʻladi.'],
       ['Oʻljani olib ketsa boʻladimi?', 'Yelkanbaliq va marlinni har doim qoʻyib yuboramiz. Tunets, vahu, korifena va barrakudani me’yorida olib ketish mumkin: pirs yonidagi restoran oshpazi oʻljani oʻsha kuni kechqurun tayyorlab beradi.']
+    ]
+  },
+
+  'fishing-rules':{
+    title:'Tailandda baliq ovi qoidalari: *ruxsatnoma, taqiqlar, jarimalar*',
+    metaTitle:'Tailandda baliq ovlash uchun ruxsatnoma kerakmi? | ERKAK',
+    desc:'Turistga litsenziya kerakmi, qayerda ovlash mumkin emas, qaysi baliqlar himoyada, urchish mavsumi qachon, jarimalar qancha. Qonunlarga havolalar bilan.',
+    read:'7 daqiqa',
+    blocks:[
+      ['p', '**Qisqasi:** qarmoq bilan ovlaydigan turist uchun alohida litsenziya topmadik. Lekin milliy bogʻlarda baliq ovlash umuman mumkin emas, Racha orollari riflarining oʻz taqiqi bor, bir nechta baliq turi esa butun mamlakatda himoyalangan. Bu yerda faqat mehmonga tegishli qoidalar. 2026-yil 22-dekabrda tekshirilgan.'],
+      ['h2', 'Turistga litsenziya kerakmi'],
+      ['p', 'Baliqchilik toʻgʻrisidagi qonunni 2025-yilgi oʻzgartirishlari bilan oʻqib chiqdik, idoralar saytlarini ham koʻrdik. Turist sotib olishi kerak boʻlgan litsenziya ularda yoʻq. Lekin «litsenziya kerak emas» degan aniq gapni ham topmadik, shuning uchun borini boricha aytyapmiz. Hujjatlar sizni olib boradiganlarga kerak.'],
+      ['table', { head:['Qayerda ovlaysiz', 'Sizga nima kerak', 'Tashkilotchiga nima kerak'], rows:[
+        ['Dengizda, qayiqdan', 'Alohida hujjat talabini topmadik', 'Turfirma litsenziyasi, litsenziyali gid, baliqchilarni olib chiqishga ruxsati bor qayiq'],
+        ['Pullik hovuzda', 'Park chiptasi', 'Parkning oʻz qoidalari bor'],
+        ['Daryo yoki koʻlda', 'Qarmoqqa ruxsat bor, urchish mavsumida koʻp ilgakli ipga yoʻq', 'Gid yoki mahalliy qayiqchi'],
+        ['Milliy bogʻda', 'Ovlash mumkin emas', 'Ovlash mumkin emas']
+      ] }],
+      ['p', 'Tailandda faqat mamlakat fuqarosi gid boʻlib ishlay oladi. 2026-yil may oyida Chalong qoʻltigʻida turistlarni kishi boshiga 3 000 THB dan baliq oviga olib ketayotgan chet ellik ushlangan.'],
+      ['h2', 'Qayerda baliq ovlash mumkin emas'],
+      ['p', 'Milliy bogʻlarda har qanday baliq ovi taqiqlangan, baliqni darrov qoʻyib yuborsangiz ham. U yerga anjomlar bilan kirish ham mumkin emas. Taqiq Similan, Surin, Phi Phi, Koh Hong, Mu Ko Lanta, Ang Thong, Koh Chang, Koh Samet va boshqa bogʻlarda amal qiladi. Asosiy hududlar [xaritada](../../fishing/map/) qizil rangda belgilangan.'],
+      ['table', { head:['Qoidabuzarlik', 'Qonun boʻyicha jazo'], rows:[
+        ['Milliy bogʻda baliq ovlash', '5 yilgacha qamoq, 500 000 THB gacha jarima yoki ikkalasi birga'],
+        ['Milliy bogʻ ichida baliq ovi anjomlari', '10 000 THB gacha jarima'],
+        ['Racha orollari yonida rif ustida ovlash', '2 yilgacha qamoq, 200 000 THB gacha jarima yoki ikkalasi birga'],
+        ['Himoyalangan baliqni istalgan joyda ovlash', '10 yilgacha qamoq, 1 000 000 THB gacha jarima yoki ikkalasi birga']
+      ] }],
+      ['p', 'Bu eng yuqori chegara, jazoni sud belgilaydi. Anjomlar va qayiqni olib qoʻyishlari mumkin. Turistlar ham kapitan bilan teng javob beradi: 2019-yilda Similan orollari yonida 46,5 kg oʻlja bilan olti kishi ushlangan, ulardan ikkitasi Italiyadan kelgan edi.'],
+      ['h2', 'Racha orollari'],
+      ['p', 'Bu milliy bogʻ emas, lekin 2023-yil martidan beri Racha Yai va Racha Noida qirgʻoqdan rifning tashqi chetigacha ovlash mumkin emas. Langar tashlash ham mumkin emas: qayiqlar buylarga bogʻlanib turadi. Qoida besh yilga moʻljallangan. Rifdan narida, chuqurlikda trolling va jig taqiqlanmagan.'],
+      ['h2', 'Qaysi baliqlar himoyalangan'],
+      ['ul', [
+        '**Gigant chuchuk suv skati.** Skat oviga turlar noqonuniy, [batafsil bu yerda](../../fishing/stingray/).',
+        '**Manta va mobulalar.**',
+        '**Akulalar:** kit akulasi, leopard akulasi va bolgʻabosh akulaning barcha turlari. Kit akulasi uchun jazo ogʻirroq: 3 yildan 15 yilgacha qamoq, 300 000 dan 1 500 000 THB gacha jarima yoki ikkalasi birga.',
+        '**Arrabaliq.**'
+      ]],
+      ['p', 'Bular ovda uchrashi mumkin boʻlgan baliqlar, rasmiy roʻyxat esa uzunroq. Tasodifan ilinib qolsa, darrov qoʻyib yuboring va surat uchun bortga koʻtarmang. Yelkanbaliq, marlin, GT, mahsir va Mekong laqqasi bu roʻyxatda yoʻq. Yelkanbaliq va marlinni baribir qoʻyib yuboramiz.'],
+      ['h2', 'Daryo va koʻllarda urchish mavsumi'],
+      ['table', { head:['Qachon', 'Qayerda'], rows:[
+        ['16-may — 15-avgust', '33 viloyat: Puket, Phang Nga, Krabi, Surat Thani, Kanchanaburi va boshqalar'],
+        ['1-iyun — 31-avgust', '39 viloyat: Bangkok, Chonburi, Chachoengsao va boshqalar'],
+        ['1-sentabr — 30-noyabr', 'Janubdagi 5 viloyat']
+      ] }],
+      ['p', 'Bu oylarda ilgakli oddiy qarmoqqa ruxsat bor. Koʻp ilgakli ip (peremyot) qoʻyish va baliqni yonidan ilgakka ilib tortish taqiqlangan. Jarima — 5 000 dan 50 000 THB gacha yoki oʻlja qiymatining besh barobari. Pullik hovuzlar yil boʻyi ishlaydi.'],
+      ['h2', 'Qirgʻoqdan va pirsdan ovlash'],
+      ['p', 'Qirgʻoqdan qarmoq bilan ovlashga umumiy taqiqni topmadik. Milliy bogʻlar ichida esa taqiq aniq bor, masalan, Puketning shimoli-gʻarbidagi Sirinat plyajlarida. Ayrim pirslarning oʻz lavhalari boʻladi, ularga qarang.'],
+      ['h2', 'Toʻlovdan oldin nimani soʻrash kerak'],
+      ['ul', [
+        'Turfirma litsenziyasining raqami.',
+        'Xaritadagi nuqtalar: hammasi bogʻlar chegarasidan tashqarida boʻlishi kerak.',
+        'Gid kim va uning litsenziyasi bormi.',
+        'Sugʻurta va har bir kishiga qutqaruv nimchasi bormi.',
+        'Ob-havo yomon boʻlsa nima boʻladi: boshqa kunmi yoki pul qaytariladimi.'
+      ]],
+      ['callout', 'Biz yurist emasmiz, Tailand qonunlarining tarjimalari ham norasmiy. Masala jiddiy boʻlsa, tailandlik advokatdan soʻrang. Xato topsangiz, bizga yozing, tuzatamiz.']
+    ],
+    faq:[
+      ['Turist ham jarima toʻlaydimi yoki faqat kapitanmi?', 'Ikkalasi ham javobgar boʻlishi mumkin. 2022-yilda Phi Phi orollarida chet ellik mehmonga ham, qayiq kapitaniga ham ayblov qoʻyilgan.'],
+      ['Milliy bogʻda baliqni tutib, qoʻyib yuborsa boʻladimi?', 'Yoʻq. Qonun baliqni faqat olib chiqishni emas, tutishning oʻzini ham taqiqlaydi.'],
+      ['Suv osti miltigʻi bilan ov qilsa boʻladimi?', 'Milliy bogʻlarda mumkin emas. Boshqa joylarda ruxsat bor-yoʻqligini aniqlay olmadik, shuning uchun bunday ovni tashkil qilmaymiz.'],
+      ['Cheow Lan koʻlida baliq ovlash qonuniymi?', 'Koʻl Khao Sok milliy bogʻi ichida joylashgan, baliq oviga rasmiy ruxsat borligi haqida ma’lumot topmadik. Toʻlovdan oldin bogʻ ma’muriyatidan sizning sanangizni soʻraymiz.']
+    ]
+  },
+
+  'fishing-prices-th':{
+    title:'Tailandda baliq ovi narxi: *hududlar boʻyicha*',
+    metaTitle:'Tailandda baliq ovi narxi 2026–27: dengiz va koʻllar | ERKAK',
+    desc:'Umumiy qayiqda joy, bir kunlik xususiy qayiq, dengizda tun va koʻlda bir kun qancha turadi: Puket, Khao Lak, Krabi, Samui, Pattaya, Hua Hin, Bangkok.',
+    read:'6 daqiqa',
+    blocks:[
+      ['p', '**Qisqasi:** umumiy qayiqda joy 1 300 dan 3 000 THB gacha turadi, xususiy qayiq bir kunga koʻpincha 8 000 dan 30 000 THB gacha, hovuzda yarim kun 1 290 THB dan. Narxlarni 2026-yil 21–22-dekabrda kapitanlar va parklar saytlaridan yigʻdik. Bular bozor narxlari, bizning narxlarimiz emas.'],
+      ['h2', 'Dengiz: xususiy va umumiy qayiq'],
+      ['table', { head:['Qayerda', 'Umumiy qayiqda joy, THB', 'Xususiy qayiq, bir kun, THB'], rows:[
+        ['Puket', '1 700–3 000', '12 000–43 000'],
+        ['[Khao Lak](../../fishing/khao-lak/)', '—', 'longteyl 5 500–8 500, spidbot 26 500–33 000'],
+        ['[Krabi](../../fishing/krabi/)', '—', '12 800–22 000, uzoqqa chiqish 25 000–35 000'],
+        ['[Samui](../../fishing/koh-samui/)', '1 450–1 800', '10 500–15 000, yaxta 29 900 dan'],
+        ['Phangan va Tao', '—', 'Phangan 5 000–10 000, Tao 18 500'],
+        ['[Pattaya](../../fishing/pattaya/)', '2 500', '8 000–22 000, yaxta 25 000 dan'],
+        ['Samae San va Rayong', '—', '3 500–8 000'],
+        ['[Hua Hin va Cha Am](../../fishing/hua-hin/)', '2 500–2 600', 'yarim kun 6 000–9 800, toʻliq kun 7 500'],
+        ['Koh Chang', '1 300', '3 000–11 000']
+      ] }],
+      ['p', 'Bitta portdagi narx farqi qayiqning oʻziga bogʻliq. Soyabonli yogʻoch qayiq bilan marlin uchun kreslosi bor sportfisher yonma-yon turadi, lekin narxi bir necha barobar farq qiladi.'],
+      ['h2', 'Yirik baliq va dengizda tun'],
+      ['table', { head:['Chiqish', 'Qayiq narxi, THB'], rows:[
+        ['Bir kunlik sportfisher, Puket', '31 000–77 000'],
+        ['Ikki kun va bir tun, Puket', '46 000–83 000'],
+        ['Dengizda bir sutka, Pattaya', '26 000–38 000']
+      ] }],
+      ['h2', 'Koʻllar va hovuzlar'],
+      ['table', { head:['Qayerda', 'Yarim kun, THB', 'Toʻliq kun, THB'], rows:[
+        ['[Puket, uchta park](../phuket-fishing-parks/)', '2 500', '3 100–4 500'],
+        ['Krabi', '1 290', '1 990'],
+        ['Samui', '3 800–4 500', '7 000–7 500'],
+        ['Pattaya', '2 500', '1 400–3 900'],
+        ['Hua Hin va Cha Am', '2 200–3 800', '2 800–7 700'],
+        ['[Bangkok yaqinidagi Bungsamran](../bungsamran-fishing-park/)', '—', '6 000, kechasi 6 500'],
+        ['Palm Tree Lagoon, Ratchaburi', '—', '4 500–5 500']
+      ] }],
+      ['p', 'Odatda bu bitta baliqchi uchun narx, qarmoq va xoʻrak bilan birga. Samui Fishing Clubda narx birdaniga ikki kishiga. Narxlar turli parklar va kapitanlardan olingan, shuning uchun bir joydagi yarim kun boshqa joydagi toʻliq kundan qimmatroq boʻlishi mumkin.'],
+      ['h2', 'Nimalar uchun alohida toʻlanadi'],
+      ['ul', [
+        '**Toʻrttadan ortiq mehmon.** Koʻp qayiqlar narxni 1–4 kishi uchun koʻrsatadi.',
+        '**Transfer.** Puketda Patong, Kata, Karon va Chalongdan transfer koʻpincha narxga kiradi. Uzoq hududlardan qoʻshimcha haq toʻlanadi.',
+        '**Ingliz tilida gaplashadigan gid, elektr gʻaltak, jig uchun xoʻraklar.**',
+        '**Arapayma.** Bungsamranda va Samuida uni ovlash uchun alohida haq olishadi, bu qimmatga tushadi.'
+      ]],
+      ['h2', 'Ortiqcha toʻlamaslik uchun'],
+      ['ul', [
+        'Yolgʻiz yoki ikki kishi boʻlsangiz, umumiy qayiqdan joy oling.',
+        'Toʻrt kishi boʻlsangiz, xususiy qayiqni hisoblab koʻring. Pattaya va Samae Sanda u umumiy qayiqdagi toʻrtta joydan qimmatga tushmasligi mumkin. Faqat anjomlar va ovqat narxga kiradimi, tekshirib oling.',
+        'Narxning oʻzini emas, unga nima kirishini solishtiring: tushlik, anjomlar, transfer, sugʻurta.',
+        'Arzon «Similan orollarida baliq ovi» — rad etish uchun sabab: [u yerda ovlash taqiqlangan](../fishing-rules-thailand/).'
+      ]],
+      ['h2', 'Bizning narximizga nima kiradi'],
+      ['p', 'Narxlarimiz ochiq: [Puket qayiqlari](../../fishing/prices/) va [barcha turlar](../../fishing/#tours). Ularga konsyerj ishi ham kiradi: baliq va sanaga mos qayiq tanlaymiz, hammasini oʻz tilingizda kelishamiz, kapitan ob-havo sababli chiqishni bekor qilsa, pulni qaytaramiz. Sizga umumiy qayiq yetarli boʻlsa, buni ochiq aytamiz.']
+    ],
+    faq:[
+      ['Narx kishi boshigami yoki butun qayiq uchunmi?', 'Xususiy qayiqda — butun qayiq uchun, odatda toʻrt mehmongacha. Umumiy qayiqda — kishi boshiga.'],
+      ['Zakalat berish kerakmi?', 'Deyarli hamma joyda ha: 1 000 THB dan narxning yarmigacha. Kapitan chiqishni bekor qilsa, uni qaytarishadimi, soʻrab oling.'],
+      ['Nega ayrim qayiqlar uch barobar qimmat?', 'Hajmi, motori, anjomlari va jamoasi tufayli. Birinchi marta uchun oddiy qayiq yetadi. Marlin va yelkanbaliq uchun esa sportfisher kerak.']
+    ]
+  },
+
+  'phuket-parks':{
+    title:'Puketda baliq ovi hovuzlari: *narxlar va qaysi birini tanlash*',
+    metaTitle:'Puketda baliq ovi hovuzlari: narxlar va arapayma | ERKAK',
+    desc:'Puket baliq ovi parklarini solishtirdik: yarim kun, toʻliq kun va kechki narxlar, qanday baliq bor, bolalar bilan borsa boʻladimi, chiptaga nima kiradi.',
+    read:'5 daqiqa',
+    blocks:[
+      ['p', 'Puketda arapayma, Mekong laqqasi va Siam zogʻorasi boqiladigan hovuzlar bor. Dengizga chiqish shart emas, toʻlqin xalaqit bermaydi, baliq esa koʻpchilik dengiz chiqishlaridagidan yirikroq. 2026-yil 22-dekabrda toʻrtta parkni ularning saytlari boʻyicha solishtirdik.'],
+      ['h2', 'Narxlar va ish kunlari'],
+      ['table', { head:['Park', 'Yarim kun, THB', 'Toʻliq kun, THB', 'Kechqurun, THB', 'Dam olish kuni'], rows:[
+        ['Chalong Fishing Park, Rawai', '2 500', '3 100', '—', 'Yakshanba'],
+        ['Phuket Monster, Rawai', '2 500', '4 500, ikki kishiga 7 800', '4 500', 'Yakshanba haqida soʻrang'],
+        ['Arapaima Fishing Park, Chalong', '2 500', '4 000, ikki kishiga 8 000', '3 500, bron bilan', 'Yakshanba haqida soʻrang'],
+        ['AC’s, Thalang', 'e’lon qilmaydi', 'e’lon qilmaydi', '—', 'Dam olish kunisiz']
+      ] }],
+      ['p', 'Narx bitta baliqchi uchun. Dastlabki uchta parkda unga qarmoqlar, xoʻrak va yordamchi kiradi. Yoʻl haqini alohida hisoblang.'],
+      ['h2', 'Qaysi birini tanlash kerak'],
+      ['ul', [
+        '**Arapayma uchun borsangiz** — Arapaima Fishing Park yoki Phuket Monster.',
+        '**Butun kunni arzonroq oʻtkazmoqchi boʻlsangiz** — Chalong, toʻliq kun u yerda hammasidan arzon.',
+        '**Issiqni yoqtirmasangiz** — Monster va Arapaima parklarida kechki seanslar bor.',
+        '**Orolning shimolida tursangiz** — AC’s yaqinroq, lekin avval narxini soʻrang.',
+        '**Bolalar bilan borsangiz** — yosh chegarasini aniqlang. Chalongda oʻn yoshgacha ovlash mumkin emas, 10 yoshdan 12 yoshgacha esa 50% chegirma bor.'
+      ]],
+      ['h2', 'Hovuzlardagi qoidalar'],
+      ['ul', [
+        'Baliq qoʻyib yuboriladi. Arapaimada u bilan suvning oʻzida suratga tushiladi.',
+        'Chalong va Monsterda bir kishiga ikkita qarmoq beriladi, Arapaimada yolgʻiz baliqchiga uchta.',
+        '**Eng qattiq qoidalar Chalongda:** ilgaklar faqat teskari tishsiz, troynik va sunʼiy xoʻraklar taqiqlangan. Qarmoqni almashib ovlash va ovqat olib kirish mumkin emas, oʻz anjomlaringizni tekshirishadi.',
+        'Monster va AC’s qoidalarini topa olmadik, bron qilayotganda soʻrang.'
+      ]],
+      ['h2', 'U yerda qanday baliqlar bor'],
+      ['p', '**Arapayma** asli Amazonkadan. U havodan nafas oladi, shuning uchun tez-tez suv yuzasiga chiqib turadi. **Mekong laqqasi** uzoq va ogʻir tortadi, u bilan olishuv chidam talab qiladi. **Siam zogʻorasi** ehtiyotkor, uni yem tashlangan joyda poylashadi.'],
+      ['h2', 'Qachon borish kerak'],
+      ['p', 'Istalgan oyda. Hovuz koʻpincha maydan oktabrgacha, dengizda boʻron boʻlib, qayiqlar chiqmay turganda jonga oro kiradi. Ertalab unchalik issiq emas, shuning uchun kunning birinchi yarmini koʻproq olishadi.'],
+      ['callout', 'Oʻzingiz qoʻngʻiroq qilgingiz yoʻqmi? [«Arapaymali koʻl»](../../fishing/phuket-lake/) turida parkni biz tanlaymiz, joyni bron qilamiz, sizni olib borib, olib kelamiz.']
+    ],
+    faq:[
+      ['Tajriba kerakmi?', 'Yoʻq. Yordamchi anjomni sozlaydi, tashlab beradi va baliqni qanday tortib olishni koʻrsatadi.'],
+      ['Baliqni olib ketsa boʻladimi?', 'Yoʻq, yirik baliq qoʻyib yuboriladi.'],
+      ['Yarim kunmi yoki butun kun?', 'Birinchi marta uchun yarim kun yetadi, bu toʻrt–besh soat. Katta arapayma uchun butun kunga borgan yaxshi.']
+    ]
+  },
+
+  'bungsamran':{
+    title:'Bungsamran: *park ochiqmi*, narxlar va Bangkokdan yoʻl',
+    metaTitle:'Bungsamran baliq ovi parki: ochiqmi, narxlar, manzil | ERKAK',
+    desc:'2026-yil oktabrida Bungsamran suv toshqini sababli yopilgan edi. Hozir ochiqmi, bir kun qancha turadi, Bangkokdan yoʻl, yopiq boʻlsa, qayerga borasiz.',
+    read:'5 daqiqa',
+    blocks:[
+      ['p', '**2026-yil 22-dekabr holatiga koʻra** parkning Google Maps’dagi sahifasi uning kechayu kunduz ochiqligini koʻrsatmoqda; ish vaqtini park noyabrda tasdiqlagan. Park qayta ochilgani haqida yangilik topmadik, shuning uchun yoʻlga chiqishdan oldin u yerga qoʻngʻiroq qiling. Oʻz mehmonlarimizni faqat qoʻngʻiroqdan keyin olib boramiz.'],
+      ['h2', 'Oktabrda nima boʻldi'],
+      ['p', 'Oktabr oʻrtasiga kelib park deyarli toʻrt haftadan beri suv ostida edi. Yoʻlaklar, bungalolar va restoranni suv bosdi, egasi ishni toʻxtatdi. Hovuzlardan uzunligi ikki–uch metr keladigan 300 dan ortiq zirhli choʻrtan chiqib ketdi, oʻshanda ularning faqat 40–50 tasini qaytarib olishdi.'],
+      ['h2', 'Manzil: bu endi Bangkok emas'],
+      ['p', 'Shahardagi eski koʻl endi ishlamaydi. Yangi Bungsamran 2017-yil martida Chachoengsao viloyatining Bang Nam Priao tumanida ochilgan. U yer Suvarnabhumi aeroportidan 35 km, Bangkokdan taksida bir yarim soatcha. Haydovchiga nomini emas, [xaritadagi](../../fishing/map/#s-bungsamran) nuqtani koʻrsating.'],
+      ['h2', 'Bu qancha turadi'],
+      ['table', { head:['Chipta', 'Narx, THB', 'Nima kiradi'], rows:[
+        ['Yirik baliq, kunduzi: 08:00–20:00', '6 000', 'Anjomlar, xoʻrak, 8 soatga gid'],
+        ['Yirik baliq, kechasi: 20:00–08:00', '6 500', 'Xuddi shuning oʻzi'],
+        ['Ikkinchi kishi', '+2 000', 'Oʻsha chiptaga qoʻshimcha'],
+        ['Yirtqich baliq va arapayma, faqat kunduzi', '15 000', 'Yangi xoʻrak'],
+        ['Oʻz anjomingiz, sun’iy xoʻrak bilan ov', '8 000', 'Chipta 06:00 dan 18:00 gacha'],
+        ['Bungalo', '1 000–5 000', 'Bitta seansga']
+      ] }],
+      ['p', 'Bular parkning chet ellik mehmonlar uchun narxlari, uning saytidan olingan. Yoʻl haqi kirmaydi.'],
+      ['h2', 'Qanday baliq ovlanadi'],
+      ['p', 'Bu yerning asosiy baligʻi — Mekong laqqasi. Shu koʻlda Siam zogʻorasi va Chao Phraya laqqasi ham yashaydi. Arapayma, zirhli choʻrtan va qizil dumli laqqa yirtqich baliq chiptasiga kiradi.'],
+      ['h2', 'Park qoidalari'],
+      ['ul', [
+        'Har kishiga bitta qarmoq, almashib ovlash mumkin emas.',
+        'Oʻz ovqatingiz, ichimligingiz va xoʻragingizni olib kirish mumkin emas.',
+        'Yirik baliq qoʻyib yuboriladi. Maydasini, masalan, tilapiyani sotib olsa boʻladi.'
+      ]],
+      ['h2', 'Oʻzingiz borasizmi yoki biz bilan'],
+      ['p', '**Oʻzingiz** borsangiz, arzonroq: borish-kelish taksisi va chipta. Parkka oldindan qoʻngʻiroq qiling, qaytish yoʻlini ham haydovchi bilan kelishib oling. **Biz bilan** borsangiz, mehmonxonadan transfer, chipta va gid bitta narxga kiradi. Park yopilib qolsa, boshqa koʻl taklif qilamiz yoki pulni qaytaramiz. Batafsil: [«Bangkok gigantlari»](../../fishing/bangkok-monsters/).'],
+      ['h2', 'Yopiq boʻlsa, qayerga borish mumkin'],
+      ['ul', [
+        '**Pilot 111**, Bangkokdan taxminan bir soat. Ilonbosh va barramundi, faqat sun’iy xoʻrak va fly-fishing.',
+        '**Palm Tree Lagoon**, Ratchaburi, ikki soatgacha. Arapayma va Siam zogʻorasi, butun kunga gid.',
+        '**Giant Bang Len**, taxminan bir yarim soat. Mekong laqqasi va zogʻora, suv boʻyida bungalolar bor.'
+      ]]
+    ],
+    faq:[
+      ['Yangi boshlovchiga mos keladimi?', 'Ha. Gid anjomni sozlaydi, yem tashlaydi va baliqni tortib olishga yordam beradi.'],
+      ['Kunduzimi yoki kechasi?', 'Kechasi unchalik issiq emas, narxi esa deyarli bir xil. Kunduzi yoʻl ham, suratga tushish ham osonroq.'],
+      ['Uchib ketishdan oldin ulgursa boʻladimi?', 'Ha, reys kech oqshomda boʻlsa: Suvarnabhumigacha 35 km. Tirbandlik uchun zaxira vaqt qoldiring.']
+    ]
+  },
+
+  'stingray':{
+    title:'Tailanddagi gigant skat: *nega bu turni olib tashladik*',
+    metaTitle:'Tailandda gigant skat ovi: nega taqiqlangan | ERKAK',
+    desc:'Gigant chuchuk suv skati himoyalangan: qoʻyib yuborsangiz ham ovlash mumkin emas. Jazosi qanday, Mae Klongdagi turlarga nima boʻldi, oʻrniga nima ovlanadi.',
+    read:'3 daqiqa',
+    blocks:[
+      ['p', 'Ilgari Mae Klong daryosida gigant skat ovini taklif qilardik. Keyin qonunni tekshirib, bu turni sotuvdan oldik. Bu skat qonun himoyasida, «tutdim-u, qoʻyib yubordim» degan qoida hech narsani oʻzgartirmaydi.'],
+      ['h2', 'Qonunda nima deyilgan'],
+      ['p', 'Gigant chuchuk suv skati davlatning himoyalangan hayvonlar roʻyxatiga kiritilgan. Ularni ovlash mumkin emas, qonun esa tutishni ham, xoʻrak bilan jalb qilishni ham ov deb hisoblaydi. Jazosi — 10 yilgacha qamoq, 1 000 000 THB gacha jarima yoki ikkalasi birga.'],
+      ['p', 'Mae Klong oqib oʻtadigan Samut Songkhram viloyatida 2010-yildan beri skat ovlashga mahalliy taqiq ham bor.'],
+      ['h2', 'Turlarga nima boʻldi'],
+      ['p', '2017-yil iyunida chet elliklarni skat oviga olib boradigan toʻrt kishi ushlangan. Ular baliqni suratga olgandan keyin qoʻyib yuborishlarini aytishgan. Baliqchilik departamenti bunday turlarni noqonuniy deb atagan.'],
+      ['h2', 'Skat oʻrniga nima ovlash mumkin'],
+      ['ul', [
+        '**Mekong laqqasi va Siam zogʻorasi** — [«Bangkok gigantlari»](../bangkok-monsters/), shahardan bir yarim soatcha.',
+        '**Arapayma** — [Puket parklari](../phuket-lake/), yarim kunlik safar.',
+        '**Yelkanbaliq va marlin** — [Chalongdan sportfisher](../bigame-day/), eng yaxshisi dekabrdan martgacha.'
+      ]],
+      ['callout', 'Sizga skat oviga tur taklif qilishsa, uning nimasi xavfli ekanini endi bilasiz. Asosiy himoyalangan baliqlar — [qoidalar haqidagi qoʻllanmada](../../guides/fishing-rules-thailand/).']
+    ],
+    faq:[
+      ['Suratga olib, qoʻyib yuborsa-chi?', 'Bu ham qoidabuzarlik. Qonun tutishning oʻzini ham, xoʻrak bilan jalb qilishni ham taqiqlaydi.'],
+      ['Turistga nima xavf bor?', 'Qonunda turistlar uchun istisno yoʻq: kim ovlasa, oʻsha javob beradi.'],
+      ['Boshqa skatlarni ovlasa boʻladimi?', 'Manta va mobulalar ham himoyalangan. Skat oviga umuman tur qilmaymiz.']
     ]
   },
 

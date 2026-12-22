@@ -16,7 +16,9 @@
 //   заявки с сайта;
 //   сообщения, которые клиенты пишут боту (ответ на такое сообщение в группе уходит клиенту от имени бота);
 //   заказы магазина: магазин ходит в Telegram через /tg/bot<TG_HUB_KEY>/<метод> этого сервиса, у бота один получатель обновлений.
-// Оплата: POST /api/checkout — предоплата 30% за тур через Stripe Checkout; POST /api/stripe — вебхук Stripe.
+// Кому звонить: DATA_DIR/partners.json — { "<тур или area-район>": ["Оператор · цена · контакт", …] }; строки добавляются в карточку заявки.
+//   Файл живёт только на сервере: репозиторий публичный, контакты и закупочные цены в него не кладём.
+// Оплата: POST /api/checkout — оплата тура через Stripe Checkout (доля — deposit в prices.json); POST /api/stripe — вебхук Stripe.
 // Цены берутся только из prices.json (его пишет build.mjs), а не из запроса браузера.
 import http from 'node:http';
 import crypto from 'node:crypto';
@@ -101,8 +103,9 @@ async function tgCall(method, payload, ms = 15_000){
 const tg = (text, extra = {}) => groupId() ? tgCall('sendMessage', { chat_id:groupId(), text, parse_mode:'HTML', disable_web_page_preview:true, ...extra }) : Promise.resolve({ ok:false, description:'LEADS_TG_CHAT не задан' });
 
 // ── Заявка с сайта ──────────────────────────────────────────────────
+const partnersFor = key => { try { const a = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'partners.json'), 'utf8'))[key]; return Array.isArray(a) ? a.slice(0, 4) : []; } catch { return []; } };
 function leadCard(lead, id){
-  const u = lead.utm || {};
+  const u = lead.utm || {}, who = partnersFor(lead.tour);
   return [
     `${({ waitlist:'📝', eco:'🧭', plan:'🗺', private:'💎' })[lead.type] || '🎣'} <b>Заявка #${id}</b> · ${esc(lead.type)} · ${esc((lead.lang || '?').toUpperCase())}`,
     lead.received && `Получена: ${esc(lead.received)}`,
@@ -115,7 +118,8 @@ function leadCard(lead, id){
     lead.summary && `Квиз: ${esc(lead.summary)}`,
     lead.guide && 'Хочет гайд по Андаману',
     (u.utm_source || u.ref) && `Источник: ${esc([u.utm_source, u.utm_campaign, u.ref].filter(Boolean).join(' / '))}`,
-    lead.page && `Страница: ${esc(lead.page)}`
+    lead.page && `Страница: ${esc(lead.page)}`,
+    who.length && `\n<b>Кому звонить</b>\n${who.map(x => '• ' + esc(x)).join('\n')}`
   ].filter(Boolean).join('\n');
 }
 async function notify(lead, id){

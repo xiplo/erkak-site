@@ -1,10 +1,9 @@
 // ERKAK · de · страница «Рыбалка на Пхукете: цены лодок» (/fishing/prices/). Данные — BOATS в core.mjs.
 export default {
- "home": {"badge": "Phuket · Saison 2026–27", "title": "Angeln auf Phuket — *Boote ab {min}*", "lede": "Privates Boot mit Kapitän und Crew für 1–4 Gäste, Hoteltransfer, Ausrüstung und Mittagessen. Geteilte Ausfahrt ab 4.900 THB pro Person.", "cta": "Bootspreise ansehen"},
- "link": "Bootspreise: ab 27.800 THB pro Boot →",
+ "home": {"badge": "Phuket · Saison 2026–27", "title": "Angeln auf Phuket — *Boote ab {min}*", "lede": "Privates Boot mit Kapitän und Crew für 1–4 Gäste, Hoteltransfer, Ausrüstung und Mittagessen. Geteilte Ausfahrt ab {shared} pro Person.", "cta": "Bootspreise ansehen"},
  "crumb": "Preise",
  "metaTitle": "Angeln auf Phuket – Preise 2026–27: Boote ab {min} | ERKAK",
- "metaDesc": "Private Angelboote auf Phuket: Coral Island, Racha Yai, Racha Noi und Offshore. Preise pro Boot für 1–4 Gäste ab {min}, geteilte Ausfahrt ab 4.900 THB pro Person. Hoteltransfer, Ausrüstung und Mittagessen inklusive.",
+ "metaDesc": "Private Angelboote auf Phuket: Coral Island, Racha Yai, Racha Noi, Offshore. Ab {min} pro Boot für 1–4 Gäste, geteilte Ausfahrt ab {shared}.",
  "title": "Angeln auf Phuket: *Bootspreise 2026–27*",
  "lede": "Privates Boot mit Kapitän und Crew ab {min} pro Boot für 1–4 Gäste, jeder weitere Gast {extra}. Abfahrt am Chalong Pier, Hoteltransfer, Ausrüstung und Mittagessen inklusive. Nennen Sie uns Ihr Datum – wir bestätigen Boot und Preis.",
  "termsTitle": "So buchen Sie",

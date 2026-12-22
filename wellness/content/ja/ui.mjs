@@ -22,8 +22,7 @@ export const nouns = {
 };
 
 export const ui = {
-  fishmap:{ aria:'タイの地図：釣りエリアとポイント' },
-  pay:{ cta:'カードで {p}% の前払い金を支払う', note:'Stripe による安全な決済です。残金は出航当日にお支払いください。', doneTitle:'前払い金を受け付けました', doneText:'ありがとうございます。営業時間内であれば、15 分以内にコンシェルジュが日程を確定し、詳細をお送りします。', doneBack:'釣りのページに戻る' },
+  pay:{ cta:'カードで支払う', note:'Stripe による安全な決済です。', doneTitle:'お支払いを受け付けました', doneText:'ありがとうございます。営業時間内であれば、15 分以内にコンシェルジュが日程を確定し、詳細をお送りします。', doneBack:'釣りのページに戻る' },
   time:{ min:'{n} 分', h:'{n} 時間' },
   from:'最低料金', allYear:'通年', notFound:'ページが見つかりません',
   suggest:['このサイトは日本語でもご覧いただけます', '切り替える'],
@@ -47,13 +46,13 @@ export const ui = {
     dirsTitle:'*メンズウェルネス*の {n} 分野', topLede:'{date}時点の最低料金です。航空券は含みません。人気順に表示しています。', count:'{m} 件中 {n} 件を表示' },
   meta:{ dirTitle:'男性のための{name} — 世界の {np} | ERKAK', dirDesc:'{short}{np}。英語対応のコンシェルジュと厳選パートナー。',
     progTitle:'{title} — {where}、{price}〜 | ERKAK', progDesc:'{short}期間 {dur}。{price}〜。英語対応のコンシェルジュ、厳選パートナー、先行登録受付中。',
-    tourTitle:'{title}：{where}の釣り、{price}〜 | ERKAK', tourDesc:'{short}期間 {dur}、{group}。{price}〜。ライセンスを持つガイド、送迎、タックル、保険付き。',
+    tourTitle:'{title}：{where}釣りツアー、{price}〜 | ERKAK', tourDesc:'{short}期間 {dur}、{group}。{price}〜。7日前までキャンセル無料。',
     destTitle:'{title} | ERKAK', destDesc:'{name}：男性向けの {np}。スポーツ、健康、リカバリー、冒険。英語対応のコンシェルジュ。' },
   prog:{ fly:'到着', flyVal:'{a} · 現地まで約 {t}', where:'場所', dur:'期間', when:'ベストシーズン', price:'料金', about:'プログラムについて', plan:'流れ', stage:'ステージ {n}', incl:'含まれるもの', inclNote:'正確な内容とパートナーは、ご希望の日程に合わせたご提案で確定します。航空券は含まれません。',
     best:'ベストシーズン', bestNote:'天候、季節、パートナーの空き状況に合わせて日程を組みます。', who:'こんな方に', how:'ご利用の流れ', combine:'組み合わせにおすすめ', faq:'よくある質問',
     waitNote:'この分野は開始準備中です。リクエストをお送りいただくと、日程の優先確保、早期料金、グループに合わせたプログラムをご用意します。', waitCta:'先行登録する', more:'この*分野*のほかのプログラム' },
   quiz:{ back:'戻る', next:'次へ' },
-  fishing:{ segCta:'自分向けにアレンジする', map:{ allowed:'釣り可能', banned:'釣り禁止', aria:'アンダマン海の地図：釣り可能なポイントと禁漁区域', phuket:'プーケット', thailand:'タイ', sea:'アンダマン海', pier:'チャロン' } },
+  fishing:{ segCta:'自分向けにアレンジする' },
   tour:{ group:'人数', format:'スタイル', why:'このスタイルを選ぶ理由', species:'ターゲット魚種', day:'1 日の流れ', incl:'含まれるもの', excl:'含まれないもの', where:'釣り場', upsell:'追加オプション', deposit:'前払い金', cancel:'キャンセル', cancelVal:'7 日前まで無料', cta:'空き状況を確認する', relKicker:'似たスタイル', relTitle:'こちらも*おすすめ*です' },
   dest:{ programs:'プログラム数', dirs:'分野数', from:'最低料金', live:'予約受付中', seasonKicker:'シーズン', season:'行く時期', accessKicker:'アクセス', access:'行き方', listKicker:'プログラム', listTitle:'{name}で*できること*のすべて', why:'{name}を選ぶ理由', days:'滞在日数の目安', faqTitle:'{name}のよくある質問' },
   faq:{ kicker:'よくある質問' },
@@ -68,8 +67,7 @@ export const client = {
   failTitle:'あと一歩です', failText:'メッセンジャーでリクエストをお送りください。文面は用意してあります。',
   planSummary:'複数プログラムの旅程', planAdd:'旅程に追加', planAdded:'旅程に追加済み', planRemove:'旅程から外す',
   livePeak:'{list}のハイシーズン', liveGood:'{list}が好調', liveFresh:'淡水シーズン', liveCalm:'海は穏やか', liveMonsoon:'モンスーン期、天候の合間に出航',
-  allowed:'釣り可能', banned:'釣り禁止', spotRun:'移動時間', spotFish:'魚種', spotHow:'釣法', spotCta:'ここで釣りたい',
-  payCancel:'決済が完了しなかったか、キャンセルされました。リクエストをお送りいただければ、コンシェルジュが決済リンクをお送りします。', consentText:'分析用 Cookie を許可しますか。サイトの改善点を把握するのに役立ちます。', consentOk:'許可する', consentNo:'今はしない', consentLink:'Cookie 設定'
+    payCancel:'決済が完了しなかったか、キャンセルされました。リクエストをお送りいただければ、コンシェルジュが決済リンクをお送りします。', consentText:'アクセス統計のための Cookie を許可しますか。', consentOk:'はい', consentNo:'いいえ', consentLink:'Cookie 設定'
 };
 
 export const goals = {

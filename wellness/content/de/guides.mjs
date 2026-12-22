@@ -102,28 +102,28 @@ export default {
   'fishing-legal':{
     title:'Angeln auf Phuket: *wo es erlaubt ist*, Saisons und Preise',
     metaTitle:'Angeln auf Phuket 2026: wo es erlaubt ist, Saison, Preise | ERKAK',
-    desc:'Wo Sie auf Phuket angeln dürfen und wo nicht: Similan-Inseln, Phi Phi, Koh Rok. Racha Yai, Racha Noi, Saison für Segelfisch und GT, Preise pro Person und Boot.',
+    desc:'Wo Sie auf Phuket angeln dürfen und wo nicht: Similan-Inseln, Phi Phi, Koh Rok. Racha Yai, Racha Noi, Segelfisch- und GT-Saison, Preise pro Platz und Boot.',
     read:'10 Min. Lesezeit',
     blocks:[
-      ['p', 'Der häufigste Fehler von Touristen auf Phuket: „Angeln an den Similan-Inseln“ oder „bei Phi Phi“ zu buchen. Diese Inseln sind Meeresnationalparks, und Angeln ist dort verboten. Verantwortlich ist nicht nur der Kapitän: Nach dem Nationalparkgesetz drohen auch den Anglern selbst Bußgelder und strafrechtliche Folgen. Wir zeigen, wo Sie legal angeln, wann Sie reisen sollten und was es kostet.'],
+      ['p', 'Der häufigste Fehler von Touristen auf Phuket: „Angeln an den Similan-Inseln“ oder „bei Phi Phi“ zu buchen. Diese Inseln sind Meeresnationalparks, und Angeln ist dort verboten. Verantwortlich ist nicht nur der Kapitän: Nach dem Nationalparkgesetz drohen auch den Anglern selbst Geldstrafen und strafrechtliche Folgen. Wir zeigen, wo Sie legal angeln, wann Sie reisen sollten und was es kostet.'],
       ['h2', 'Wo Angeln verboten ist'],
-      ['p', 'In Thailands Meeresnationalparks ist jede Form des Angelns ganzjährig verboten, auch Catch & Release. Rund um Phuket betrifft das:'],
+      ['p', 'In Thailands Nationalparks ist jede Form des Angelns ganzjährig verboten, auch wenn Sie die Fische zurücksetzen. Rund um Phuket betrifft das:'],
       ['ul', [
         '**Similan-Inseln** – einschließlich Koh Bon und Koh Tachai.',
         '**Surin** und das Riff Richelieu Rock.',
         '**Phi Phi** (Nationalpark Noppharat Thara – Phi Phi) – einschließlich Bamboo Island und der „4 Inseln“.',
         '**Mu Ko Lanta** – Koh Rok, Koh Haa, Hin Daeng und Hin Muang.',
-        '**Shark Point und Anemone Reef** – Meeresschutzgebiet seit 1992.'
+        '**Racha Yai und Racha Noi** – kein Nationalpark, aber seit März 2023 ist Angeln zwischen Ufer und Außenkante des Riffs verboten.'
       ]],
-      ['p', 'Wenn ein Anbieter Angeln an diesen Orten verspricht, ist das ein Grund, nicht zu buchen. Eine legale Route verläuft immer außerhalb der Parks.'],
+      ['p', 'Wenn ein Anbieter Angeln an diesen Orten verspricht, ist das ein Grund, nicht zu buchen. Eine legale Route verläuft immer außerhalb der Parks. Verbote und Strafen stehen im [Ratgeber zu den Regeln](../fishing-rules-thailand/), die wichtigsten Zonen sind auf der [Karte](../../fishing/map/) markiert.'],
       ['h2', 'Wo Sie legal angeln'],
       ['table', { head:['Ort', 'Anfahrt', 'Zielfische', 'Wann'], rows:[
-        ['Racha Yai', '30–45 Minuten ab Chalong', 'Barrakuda, Makrele, Schnapper, Zackenbarsch', 'Ganzjährig, am besten November–April'],
-        ['Racha Noi', 'etwa eine Stunde', 'GT, Gelbflossen-Thun, Wahoo, Amberjack', 'November–Mai'],
+        ['Hinter dem Riff von Racha Yai', '30–45 Minuten ab Chalong', 'Barrakuda, Makrele, Wahoo, Stachelmakrele', 'Am besten November–April'],
+        ['Hinter dem Riff von Racha Noi', 'etwa eine Stunde', 'GT, Gelbflossen-Thun, Wahoo, Amberjack', 'November–Mai'],
         ['Schelf und FADs', '1,5–2,5 Stunden', 'Segelfisch, Marlin, Wahoo, Goldmakrele', 'November–April'],
         ['FADs vor Khao Lak', 'ab dem Pier von Tap Lamu', 'Goldmakrele, Wahoo, GT, Segelfisch', 'November–April, strikt bis zur Parkgrenze'],
         ['Bucht von Phang Nga', 'ab Bang Rong', 'Barrakuda, Stachelmakrele, Zackenbarsch', 'Ganzjährig, Plan B im Monsun'],
-        ['Cheow Lan (Khao Sok)', '2,5 Stunden über Land', 'Schlangenkopf, Hampala', 'Ganzjährig, nur mit lokalen Bootsführern']
+        ['Angelseen auf Phuket', 'Chalong und Rawai, etwa 30 Minuten ab Patong', 'Arapaima, Mekong-Riesenwels, Siam-Riesenkarpfen', 'Ganzjährig']
       ] }],
       ['h2', 'Saisons'],
       ['p', 'Die Andamanensee richtet sich nach dem Monsun. Von November bis April ist Trockenzeit: Das Meer ist ruhig, weite Ausfahrten auf den Schelf sind möglich. Von Mai bis Oktober weht der Südwestmonsun: Wellen bis 2–3 Meter, weite Ausfahrten fallen oft aus, geschützte Spots und Süßwasser bleiben möglich.'],
@@ -136,18 +136,19 @@ export default {
         '**Makrele** – von Oktober bis April, Höhepunkt November–Januar.'
       ]],
       ['h2', 'Was Angeln auf Phuket kostet'],
+      ['p', 'Marktpreise, am 21. und 22. Dezember 2026 von den Websites der Kapitäne zusammengetragen.'],
       ['table', { head:['Format', 'Preis, THB', 'Kommentar'], rows:[
-        ['Gruppenausfahrt', '2.300–2.900 pro Person', 'Große Boote für 15–40 Personen, Grundangeln'],
-        ['Privatboot für einen Tag', '12.500–20.000 pro Boot', 'Longtail oder kleines Motorboot, 4–6 Personen'],
-        ['Speedboat für einen Tag', '21.000–24.000 pro Boot', 'Schneller an entfernten Spots'],
-        ['Sportfischerboot, 44 Fuß', 'etwa 69.000 pro Boot', 'Big Game, bis zu sechs Angler, professionelle Crew'],
-        ['Ausfahrt mit Übernachtung', 'ab 59.000 pro Boot', 'Schelf und FADs, zwei Tage']
+        ['Platz auf einem geteilten Boot', '1.700–3.000 pro Person', 'Racha Yai, meist 10–40 Personen, Grundangeln'],
+        ['Privatboot für einen Tag', '12.000–43.000 pro Boot', 'Meistens um 20.000, der Preis gilt in der Regel für 1–4 Gäste'],
+        ['Speedboat für einen Tag', '22.000–54.000 pro Boot', 'Schneller an entfernten Spots'],
+        ['Sportfischerboot für einen Tag', '31.000–77.000 pro Boot', 'Große Fische, Kampfstuhl, Crew'],
+        ['Zwei Tage und eine Nacht', '46.000–83.000 pro Boot', 'Kabinen, Angeln bei Sonnenaufgang']
       ] }],
-      ['p', 'Der Preisunterschied liegt in Boot, Gerät und Crew. Eine günstige Gruppenausfahrt ist ein Bootsausflug mit Angel. Trophäenangeln braucht ein Sportfischerboot, ernsthaftes Gerät und einen Skipper, der weiß, wo der Fisch heute steht.'],
+      ['p', 'Der Preisunterschied liegt in Boot, Gerät und Crew. Ein geteiltes Boot ist ein Bootsausflug mit Angel. Für eine Trophäe brauchen Sie ordentliches Gerät und einen Kapitän, der weiß, wo der Fisch heute steht. Andere Regionen haben wir im [Preisratgeber](../fishing-thailand-prices/) verglichen.'],
       ['h2', 'So prüfen Sie ein Boot vor der Zahlung'],
       ['ul', [
         'TAT-Lizenz des Veranstalters und ein Vertrag mit Ihrem Namen und Datum.',
-        'Ein lizenzierter thailändischer Guide an Bord – das schreibt das Gesetz vor.',
+        'Thailändischer Guide mit Lizenz: Ausländer dürfen diese Arbeit nicht machen.',
         'Passagierversicherung und Schwimmwesten für alle an Bord.',
         'Route auf der Karte: Alle Spots liegen außerhalb der Nationalparks.',
         'Gerät für den Zielfisch: Rollen, Schnüre, Köder.',
@@ -158,9 +159,247 @@ export default {
     ],
     faq:[
       ['Darf man an den Similan-Inseln angeln?', 'Nein. Die Similan-Inseln sind ein Nationalpark, Angeln ist dort ganzjährig verboten, auch bei Koh Bon und Koh Tachai. Wer solche Angeltouren anbietet, verstößt gegen das Gesetz.'],
-      ['Braucht ein Tourist eine Angellizenz?', 'Beim Meeresangeln von einem lizenzierten Boot aus brauchen Touristen keine eigene Lizenz: Die Formalitäten für die Ausfahrt erledigt der Veranstalter. An Stauseen und im Süßwasser hängen die Regeln vom Ort ab – wir prüfen sie für Ihren Termin.'],
+      ['Brauche ich als Tourist einen Angelschein?', 'Einen eigenen Angelschein für Touristen haben wir weder im Fischereigesetz noch auf den Websites der Behörden gefunden. Papiere brauchen Veranstalter, Guide und Boot. Mehr dazu im [Ratgeber zu den Regeln](../fishing-rules-thailand/).'],
       ['Wann ist die beste Saison für Segelfisch?', 'Segelfisch beißt ganzjährig, Höhepunkt ist von Dezember bis März, wenn das Meer ruhig ist und weite Ausfahrten möglich sind.'],
       ['Darf ich den Fang behalten?', 'Segelfisch und Marlin lassen wir immer frei. Thun, Wahoo, Goldmakrele und Barrakuda dürfen Sie in vernünftigen Mengen mitnehmen: Der Koch im Restaurant am Pier bereitet den Fang noch am selben Abend zu.']
+    ]
+  },
+
+  'fishing-rules':{
+    title:'Angeln in Thailand: *Angelschein, Verbote, Strafen*',
+    metaTitle:'Angelschein in Thailand? Regeln und Strafen 2026 | ERKAK',
+    desc:'Brauchen Touristen einen Angelschein? Wo ist Angeln verboten, welche Fische sind geschützt, wann ist Laichzeit, was droht? Mit Links zu den Gesetzen.',
+    read:'7 Min. Lesezeit',
+    blocks:[
+      ['p', '**Kurz gesagt:** Einen eigenen Angelschein für Touristen, die mit der Rute angeln, haben wir nicht gefunden. In Nationalparks ist Angeln aber komplett verboten, an den Riffen der Racha-Inseln gilt ein eigenes Verbot, und einige Fische sind im ganzen Land geschützt. Hier stehen nur die Regeln, die Sie als Gast betreffen. Geprüft am 22. Dezember 2026.'],
+      ['h2', 'Brauchen Touristen einen Angelschein?'],
+      ['p', 'Wir haben das Fischereigesetz mit den Änderungen von 2025 und die Websites der Behörden gelesen. Von einem Angelschein, den Touristen kaufen müssen, steht dort nichts. Den klaren Satz „Sie brauchen keinen Angelschein“ haben wir aber auch nicht gefunden, deshalb sagen wir es so, wie es ist. Papiere brauchen diejenigen, die Sie mitnehmen.'],
+      ['table', { head:['Wo Sie angeln', 'Was Sie brauchen', 'Was der Veranstalter braucht'], rows:[
+        ['Meer, vom Boot aus', 'Eine Pflicht zu eigenen Papieren haben wir nicht gefunden', 'Lizenz als Reiseveranstalter, Guide mit Lizenz, Boot, das Angler mitnehmen darf'],
+        ['Angelpark', 'Ticket des Parks', 'Eigene Regeln des Parks'],
+        ['Fluss oder See', 'Rute erlaubt, Langleine in der Laichzeit nicht', 'Guide oder einheimischer Bootsführer'],
+        ['Nationalpark', 'Angeln verboten', 'Angeln verboten']
+      ] }],
+      ['p', 'Als Guide dürfen in Thailand nur thailändische Staatsbürger arbeiten. Im Mai 2026 wurde in der Bucht von Chalong ein Ausländer festgenommen, der Touristen für 3.000 THB pro Person zum Angeln hinausfuhr.'],
+      ['h2', 'Wo Angeln verboten ist'],
+      ['p', 'In Nationalparks ist jedes Angeln verboten, auch wenn Sie die Fische sofort zurücksetzen. Sie dürfen nicht einmal Angelgerät mitbringen. Tabu sind die Similan-Inseln, Surin, Phi Phi, Koh Hong, Mu Ko Lanta, Ang Thong, Koh Chang, Koh Samet und weitere Parks. Auf der [Karte](../../fishing/map/) sind die wichtigsten Zonen rot markiert.'],
+      ['table', { head:['Verstoß', 'Was laut Gesetz droht'], rows:[
+        ['Angeln im Nationalpark', 'Bis zu 5 Jahre Haft oder eine Geldstrafe bis 500.000 THB, oder beides'],
+        ['Angelgerät im Nationalpark', 'Geldstrafe bis 10.000 THB'],
+        ['Angeln über dem Riff der Racha-Inseln', 'Bis zu 2 Jahre Haft oder eine Geldstrafe bis 200.000 THB, oder beides'],
+        ['Fang geschützter Fische, egal wo', 'Bis zu 10 Jahre Haft oder eine Geldstrafe bis 1.000.000 THB, oder beides']
+      ] }],
+      ['p', 'Das sind Höchststrafen, im Einzelfall entscheidet das Gericht. Gerät und Boot können eingezogen werden. Touristen werden genauso belangt wie der Kapitän: 2019 wurden bei den Similan-Inseln sechs Personen mit 46,5 kg Fang festgenommen, zwei von ihnen kamen aus Italien.'],
+      ['h2', 'Die Racha-Inseln'],
+      ['p', 'Sie sind kein Nationalpark. Trotzdem ist Angeln bei Racha Yai und Racha Noi seit März 2023 zwischen Ufer und Außenkante des Riffs verboten. Ankern dürfen die Boote dort auch nicht, sie machen an Bojen fest. Die Regelung ist auf fünf Jahre angelegt. Weiter draußen, im tiefen Wasser hinter dem Riff, sind Schleppangeln und Jigging nicht verboten.'],
+      ['h2', 'Welche Fische geschützt sind'],
+      ['ul', [
+        '**Riesen-Süßwasserstechrochen.** Angeltouren auf ihn sind illegal, [hier die Einzelheiten](../../fishing/stingray/).',
+        '**Mantas und Teufelsrochen (Mobulas).**',
+        '**Haie:** Walhai, Leopardenhai und alle Hammerhaie. Beim Walhai ist die Strafe höher: 3 bis 15 Jahre Haft, eine Geldstrafe von 300.000 bis 1.500.000 THB oder beides.',
+        '**Sägefische.**'
+      ]],
+      ['p', 'Diese Arten können Ihnen beim Angeln begegnen, die amtliche Liste ist länger. Hängt so ein Fisch zufällig am Haken, lassen Sie ihn sofort frei und holen Sie ihn nicht fürs Foto an Bord. Segelfisch, Marlin, GT, Mahseer und Mekong-Riesenwels stehen nicht auf der Liste. Segelfisch und Marlin setzen wir trotzdem zurück.'],
+      ['h2', 'Laichzeit in Flüssen und Seen'],
+      ['table', { head:['Wann', 'Wo'], rows:[
+        ['16. Mai – 15. August', '33 Provinzen: Phuket, Phang Nga, Krabi, Surat Thani, Kanchanaburi und andere'],
+        ['1. Juni – 31. August', '39 Provinzen: Bangkok, Chonburi, Chachoengsao und andere'],
+        ['1. September – 30. November', '5 Provinzen im Süden']
+      ] }],
+      ['p', 'Mit Rute und Haken dürfen Sie in diesen Monaten angeln. Verboten sind Langleinen und das Reißen, bei dem der Haken den Fisch von außen in die Seite trifft. Die Geldstrafe beträgt 5.000 bis 50.000 THB oder das Fünffache des Fangwerts. Angelparks haben das ganze Jahr geöffnet.'],
+      ['h2', 'Angeln vom Ufer und vom Pier'],
+      ['p', 'Ein allgemeines Verbot, vom Ufer aus zu angeln, haben wir nicht gefunden. In Nationalparks gilt es auf jeden Fall, zum Beispiel an den Stränden von Sirinat im Nordwesten von Phuket. An manchen Piers hängen eigene Schilder, schauen Sie dort nach.'],
+      ['h2', 'Was Sie vor dem Bezahlen fragen sollten'],
+      ['ul', [
+        'Die Lizenznummer des Veranstalters.',
+        'Die Spots auf der Karte: Alle müssen außerhalb der Parkgrenzen liegen.',
+        'Wer der Guide ist und ob er eine Lizenz hat.',
+        'Ob es eine Versicherung und für jeden eine Schwimmweste gibt.',
+        'Was bei schlechtem Wetter passiert: ein anderer Tag oder Geld zurück.'
+      ]],
+      ['callout', 'Wir sind keine Juristen, und die Übersetzungen der thailändischen Gesetze sind inoffiziell. Wenn es ernst wird, fragen Sie einen thailändischen Anwalt. Sie haben einen Fehler gefunden? Schreiben Sie uns, wir korrigieren ihn.']
+    ],
+    faq:[
+      ['Trifft die Strafe den Touristen oder nur den Kapitän?', 'Es kann beide treffen. 2022 wurde bei Phi Phi gegen einen ausländischen Gast und gegen den Kapitän Anzeige erstattet.'],
+      ['Ist Catch & Release im Nationalpark erlaubt?', 'Nein. Das Gesetz verbietet schon den Fang selbst, nicht nur das Mitnehmen der Fische.'],
+      ['Darf man mit der Harpune jagen?', 'In Nationalparks nicht. Ob es anderswo erlaubt ist, konnten wir nicht bestätigen, deshalb organisieren wir das nicht.'],
+      ['Ist Angeln am Cheow-Lan-See legal?', 'Der See liegt im Nationalpark Khao Sok, und eine offizielle Angelerlaubnis haben wir nicht gefunden. Bevor Sie bezahlen, fragen wir bei der Parkverwaltung nach, ob es an Ihrem Termin geht.']
+    ]
+  },
+
+  'fishing-prices-th':{
+    title:'Was Angeln in Thailand kostet: *Preise nach Regionen*',
+    metaTitle:'Angeln in Thailand: Preise 2026–27 für Meer und Seen | ERKAK',
+    desc:'Preise für geteilte Boote, Privatboote, eine Nacht auf See und einen Tag am Angelsee: Phuket, Khao Lak, Krabi, Koh Samui, Pattaya, Hua Hin, Bangkok.',
+    read:'6 Min. Lesezeit',
+    blocks:[
+      ['p', '**Kurz gesagt:** Ein Platz auf einem geteilten Boot kostet 1.300 bis 3.000 THB, ein Privatboot für einen Tag meistens 8.000 bis 30.000 THB, ein halber Tag am Angelsee ab 1.290 THB. Wir haben die Preise am 21. und 22. Dezember 2026 von den Websites der Kapitäne und Parks zusammengetragen. Das sind Marktpreise, nicht unsere Preisliste.'],
+      ['h2', 'Meer: Privatboot und geteiltes Boot'],
+      ['table', { head:['Wo', 'Platz auf dem geteilten Boot, THB', 'Privatboot für einen Tag, THB'], rows:[
+        ['Phuket', '1.700–3.000', '12.000–43.000'],
+        ['[Khao Lak](../../fishing/khao-lak/)', '—', 'Longtail 5.500–8.500, Speedboat 26.500–33.000'],
+        ['[Krabi](../../fishing/krabi/)', '—', '12.800–22.000, weite Ausfahrt 25.000–35.000'],
+        ['[Koh Samui](../../fishing/koh-samui/)', '1.450–1.800', '10.500–15.000, Yacht ab 29.900'],
+        ['Koh Phangan und Koh Tao', '—', 'Koh Phangan 5.000–10.000, Koh Tao 18.500'],
+        ['[Pattaya](../../fishing/pattaya/)', '2.500', '8.000–22.000, Yacht ab 25.000'],
+        ['Samae San und Rayong', '—', '3.500–8.000'],
+        ['[Hua Hin und Cha-am](../../fishing/hua-hin/)', '2.500–2.600', 'Halber Tag 6.000–9.800, ganzer Tag 7.500'],
+        ['Koh Chang', '1.300', '3.000–11.000']
+      ] }],
+      ['p', 'Preisunterschiede im selben Hafen kommen vom Boot. Das Holzboot mit Sonnendach und das Sportfischerboot mit Kampfstuhl für Marlin liegen nebeneinander, aber das zweite kostet ein Vielfaches.'],
+      ['h2', 'Große Fische und eine Nacht auf See'],
+      ['table', { head:['Ausfahrt', 'Preis pro Boot, THB'], rows:[
+        ['Sportfischerboot für einen Tag, Phuket', '31.000–77.000'],
+        ['Zwei Tage und eine Nacht, Phuket', '46.000–83.000'],
+        ['24 Stunden auf See, Pattaya', '26.000–38.000']
+      ] }],
+      ['h2', 'Angelseen und Angelparks'],
+      ['table', { head:['Wo', 'Halber Tag, THB', 'Ganzer Tag, THB'], rows:[
+        ['[Phuket, drei Parks](../phuket-fishing-parks/)', '2.500', '3.100–4.500'],
+        ['Krabi', '1.290', '1.990'],
+        ['Koh Samui', '3.800–4.500', '7.000–7.500'],
+        ['Pattaya', '2.500', '1.400–3.900'],
+        ['Hua Hin und Cha-am', '2.200–3.800', '2.800–7.700'],
+        ['[Bungsamran bei Bangkok](../bungsamran-fishing-park/)', '—', '6.000, Nacht 6.500'],
+        ['Palm Tree Lagoon, Ratchaburi', '—', '4.500–5.500']
+      ] }],
+      ['p', 'Meist ist das der Preis für einen Angler, Rute und Köder inklusive. Im Samui Fishing Club gilt er gleich für zwei. Die Preise stammen von verschiedenen Parks und Kapitänen, deshalb kostet ein halber Tag an einem Ort manchmal mehr als ein ganzer Tag an einem anderen.'],
+      ['h2', 'Was extra kostet'],
+      ['ul', [
+        '**Jeder Gast ab dem fünften.** Viele Boote nennen den Preis für 1–4 Personen.',
+        '**Transfer.** Auf Phuket ist er ab Patong, Kata, Karon und Chalong oft inklusive. Aus weiter entfernten Gegenden kostet er Aufpreis.',
+        '**Englischsprachiger Guide, Elektrorolle, Köder zum Jigging.**',
+        '**Arapaima.** Am Bungsamran und auf Koh Samui kostet das Angeln auf ihn extra, und zwar viel.'
+      ]],
+      ['h2', 'So zahlen Sie nicht zu viel'],
+      ['ul', [
+        'Sie sind allein oder zu zweit: Nehmen Sie einen Platz auf einem geteilten Boot.',
+        'Sie sind zu viert: Rechnen Sie ein Privatboot durch. In Pattaya und Samae San kostet es unter Umständen nicht mehr als vier Plätze auf dem geteilten Boot. Prüfen Sie nur, ob Gerät und Essen dabei sind.',
+        'Vergleichen Sie nicht den Preis, sondern was drin ist: Mittagessen, Gerät, Transfer, Versicherung.',
+        'Billiges „Angeln an den Similan-Inseln“ ist ein Grund, Nein zu sagen: [Dort ist Angeln verboten](../fishing-rules-thailand/).'
+      ]],
+      ['h2', 'Was in unserem Preis steckt'],
+      ['p', 'Unsere Preise stehen offen auf der Website: [Boote auf Phuket](../../fishing/prices/) und [alle Touren](../../fishing/#tours). Die Arbeit des Concierge ist enthalten: Wir suchen das Boot passend zu Fisch und Termin aus, klären alles mit dem Kapitän und erstatten Ihr Geld, wenn er die Ausfahrt wegen des Wetters absagt. Wenn Ihnen ein geteiltes Boot reicht, sagen wir Ihnen das auch.']
+    ],
+    faq:[
+      ['Gilt der Preis pro Person oder pro Boot?', 'Beim Privatboot für das ganze Boot, meist mit bis zu vier Gästen. Beim geteilten Boot pro Person.'],
+      ['Muss ich eine Anzahlung leisten?', 'Fast überall ja: von 1.000 THB bis zur Hälfte des Preises. Fragen Sie, ob Sie das Geld zurückbekommen, wenn der Kapitän die Ausfahrt absagt.'],
+      ['Warum sind manche Boote dreimal so teuer?', 'Wegen Größe, Motor, Gerät und Crew. Fürs erste Mal reicht ein einfaches Boot. Für Marlin und Segelfisch brauchen Sie ein Sportfischerboot.']
+    ]
+  },
+
+  'phuket-parks':{
+    title:'Angelparks auf Phuket: *Preise und welcher zu Ihnen passt*',
+    metaTitle:'Angelpark Phuket: 4 Parks, Preise, Arapaima | ERKAK',
+    desc:'Angelparks auf Phuket im Vergleich: halber Tag, ganzer Tag, Abend, Fische, Angeln mit Kindern, Leistungen. Arapaima, Mekong-Riesenwels, Siam-Riesenkarpfen.',
+    read:'5 Min. Lesezeit',
+    blocks:[
+      ['p', 'Auf Phuket gibt es Seen mit Arapaima, Mekong-Riesenwels und Siam-Riesenkarpfen. Aufs Meer müssen Sie dafür nicht, Wellen stören nicht, und die Fische sind größer als bei den meisten Ausfahrten. Wir haben vier Parks anhand ihrer Websites verglichen, Stand 22. Dezember 2026.'],
+      ['h2', 'Preise und Öffnungszeiten'],
+      ['table', { head:['Park', 'Halber Tag, THB', 'Ganzer Tag, THB', 'Abend, THB', 'Ruhetag'], rows:[
+        ['Chalong Fishing Park, Rawai', '2.500', '3.100', '—', 'Sonntag'],
+        ['Phuket Monster, Rawai', '2.500', '4.500, zu zweit 7.800', '4.500', 'Für Sonntag nachfragen'],
+        ['Arapaima Fishing Park, Chalong', '2.500', '4.000, zu zweit 8.000', '3.500 mit Reservierung', 'Für Sonntag nachfragen'],
+        ['AC’s, Thalang', 'nicht veröffentlicht', 'nicht veröffentlicht', '—', 'Kein Ruhetag']
+      ] }],
+      ['p', 'Der Preis gilt für einen Angler. In den ersten drei Parks sind Ruten, Köder und ein Helfer dabei. Die Anfahrt rechnen Sie extra.'],
+      ['h2', 'Welcher Park zu Ihnen passt'],
+      ['ul', [
+        '**Sie wollen einen Arapaima:** Arapaima Fishing Park oder Phuket Monster.',
+        '**Sie wollen günstig den ganzen Tag angeln:** Chalong, dort kostet der Tag am wenigsten.',
+        '**Sie mögen keine Hitze:** Abendsessions gibt es bei Monster und Arapaima.',
+        '**Sie wohnen im Norden der Insel:** AC’s liegt näher, fragen Sie aber zuerst nach dem Preis.',
+        '**Sie kommen mit Kindern:** Fragen Sie nach dem Mindestalter. In Chalong darf man erst ab zehn Jahren angeln, von 10 bis 12 gibt es 50 % Rabatt.'
+      ]],
+      ['h2', 'Regeln an den Seen'],
+      ['ul', [
+        'Der Fang wird zurückgesetzt. Bei Arapaima macht man Fotos direkt im Wasser.',
+        'In Chalong und bei Monster gibt es zwei Ruten pro Person, bei Arapaima bekommt ein einzelner Angler drei.',
+        '**Am strengsten ist Chalong:** nur Haken ohne Widerhaken, keine Drillinge, keine Kunstköder. Ruten teilen und eigenes Essen mitbringen ist nicht erlaubt, eigenes Gerät wird geprüft.',
+        'Für Monster und AC’s haben wir keine Regeln gefunden. Fragen Sie bei der Buchung nach.'
+      ]],
+      ['h2', 'Welche Fische hier schwimmen'],
+      ['p', 'Der **Arapaima** kommt aus dem Amazonas. Er atmet Luft und zeigt sich deshalb immer wieder an der Oberfläche. Der **Mekong-Riesenwels** zieht lange und schwer, da ist Ausdauer gefragt. Der **Siam-Riesenkarpfen** ist vorsichtig, auf ihn wartet man am Futterplatz.'],
+      ['h2', 'Beste Zeit'],
+      ['p', 'Das geht in jedem Monat. Am häufigsten rettet ein See den Tag von Mai bis Oktober, wenn das Meer stürmisch ist und die Boote im Hafen bleiben. Morgens ist es nicht so heiß, deshalb wird die erste Tageshälfte öfter gebucht.'],
+      ['callout', 'Sie möchten nicht selbst anrufen? Bei der Tour [„Angelsee mit Arapaima“](../../fishing/phuket-lake/) suchen wir den Park aus, reservieren den Platz und fahren Sie hin und zurück.']
+    ],
+    faq:[
+      ['Brauche ich Erfahrung?', 'Nein. Der Helfer macht das Gerät fertig, wirft aus und zeigt Ihnen, wie Sie den Fisch drillen.'],
+      ['Darf ich den Fisch mitnehmen?', 'Nein, große Fische werden zurückgesetzt.'],
+      ['Halber oder ganzer Tag?', 'Fürs erste Mal reicht ein halber Tag, das sind vier bis fünf Stunden. Für einen großen Arapaima nehmen Sie besser den ganzen Tag.']
+    ]
+  },
+
+  'bungsamran':{
+    title:'Bungsamran: *Ist der Park geöffnet?* Preise und Anfahrt ab Bangkok',
+    metaTitle:'Bungsamran Fishing Park Bangkok: geöffnet? Preise | ERKAK',
+    desc:'Im Oktober 2026 war Bungsamran wegen Hochwasser geschlossen. Wie es jetzt aussieht, was ein Tag auf Riesenwels kostet, Anfahrt ab Bangkok, Alternativen.',
+    read:'5 Min. Lesezeit',
+    blocks:[
+      ['p', '**Stand 22. Dezember 2026:** Laut Eintrag bei Google Maps ist der Park rund um die Uhr geöffnet. Die Zeiten hat der Park im November bestätigt. Eine Nachricht über die Wiedereröffnung selbst haben wir nicht gefunden, rufen Sie deshalb vor der Fahrt dort an. Unsere Gäste fahren wir erst nach einem Anruf hin.'],
+      ['h2', 'Was im Oktober passiert ist'],
+      ['p', 'Mitte Oktober stand der Park schon fast vier Wochen unter Wasser. Wege, Bungalows und Restaurant waren überflutet, der Besitzer stellte den Betrieb ein. Aus den Teichen entkamen mehr als 300 Alligatorhechte von zwei bis drei Metern Länge, nur 40–50 ließen sich damals zurückholen.'],
+      ['h2', 'Die Adresse: nicht mehr in Bangkok'],
+      ['p', 'Der alte See in der Stadt ist nicht mehr in Betrieb. Das neue Bungsamran wurde im März 2017 im Bezirk Bang Nam Priao eröffnet, in der Provinz Chachoengsao. Vom Flughafen Suvarnabhumi sind es 35 km, von Bangkok etwa anderthalb Stunden mit dem Taxi. Zeigen Sie dem Fahrer den Punkt auf der [Karte](../../fishing/map/#s-bungsamran), nicht den Namen.'],
+      ['h2', 'Was es kostet'],
+      ['table', { head:['Ticket', 'Preis, THB', 'Was enthalten ist'], rows:[
+        ['Große Fische, Tag: 08:00–20:00', '6.000', 'Gerät, Köder, Guide für 8 Stunden'],
+        ['Große Fische, Nacht: 20:00–08:00', '6.500', 'Dasselbe'],
+        ['Zweite Person', '+2.000', 'Zum selben Ticket'],
+        ['Raubfische und Arapaima, nur tagsüber', '15.000', 'Frischer Naturköder'],
+        ['Eigenes Gerät, Angeln mit Kunstködern', '8.000', 'Ticket von 06:00 bis 18:00'],
+        ['Bungalow', '1.000–5.000', 'Für eine Session']
+      ] }],
+      ['p', 'Das sind die Preise des Parks für ausländische Gäste, von seiner Website und ohne Anfahrt.'],
+      ['h2', 'Welche Fische im See sind'],
+      ['p', 'Der wichtigste Fisch ist hier der Mekong-Riesenwels. Im selben See leben Siam-Riesenkarpfen und Chao-Phraya-Welse. Arapaima, Alligatorhecht und Rotschwanzwels gehören zum Raubfisch-Ticket.'],
+      ['h2', 'Regeln im Park'],
+      ['ul', [
+        'Eine Rute pro Person, Teilen geht nicht.',
+        'Eigenes Essen, eigene Getränke und eigene Köder dürfen Sie nicht mitbringen.',
+        'Große Fische werden zurückgesetzt. Kleine, zum Beispiel Tilapia, können Sie kaufen.'
+      ]],
+      ['h2', 'Auf eigene Faust oder mit uns'],
+      ['p', '**Auf eigene Faust** ist es günstiger: Taxi hin und zurück plus Ticket. Rufen Sie vorher im Park an und vereinbaren Sie mit dem Fahrer die Rückfahrt. **Mit uns** stecken Transfer ab Hotel, Ticket und Guide in einem Preis. Schließt der Park, schlagen wir einen anderen See vor oder erstatten Ihr Geld. Hier geht es zur Tour [„Monsterfische von Bangkok“](../../fishing/bangkok-monsters/).'],
+      ['h2', 'Alternativen, wenn der Park geschlossen ist'],
+      ['ul', [
+        '**Pilot 111**, etwa eine Stunde ab Bangkok. Schlangenkopf und Barramundi, nur Kunstköder und Fliege.',
+        '**Palm Tree Lagoon** in Ratchaburi, bis zu zwei Stunden. Arapaima und Siam-Riesenkarpfen, Guide für den ganzen Tag.',
+        '**Giant Bang Len**, etwa anderthalb Stunden. Mekong-Riesenwels und Karpfen, am Wasser stehen Bungalows.'
+      ]]
+    ],
+    faq:[
+      ['Ist das etwas für Einsteiger?', 'Ja. Der Guide macht das Gerät fertig, füttert an und hilft beim Drill.'],
+      ['Tag oder Nacht?', 'Nachts ist es nicht so heiß, und der Preis ist fast gleich. Tagsüber sind Anfahrt und Fotos einfacher.'],
+      ['Schaffe ich das vor dem Abflug?', 'Ja, wenn Sie spät am Abend fliegen: Bis Suvarnabhumi sind es 35 km. Planen Sie Reserve für Staus ein.']
+    ]
+  },
+
+  'stingray':{
+    title:'Riesenrochen in Thailand: *warum wir diese Tour gestrichen haben*',
+    metaTitle:'Riesenrochen angeln in Thailand: warum verboten | ERKAK',
+    desc:'Riesenrochen sind gesetzlich geschützt, auch Catch & Release ist verboten. Was droht, was aus den Touren am Mae Klong wurde, worauf Sie stattdessen angeln.',
+    read:'3 Min. Lesezeit',
+    blocks:[
+      ['p', 'Früher haben wir Angeln auf Riesenrochen am Fluss Mae Klong angeboten. Dann haben wir das Gesetz geprüft und die Tour aus dem Programm genommen. Dieser Rochen ist geschützt, und Catch & Release ändert daran nichts.'],
+      ['h2', 'Was das Gesetz sagt'],
+      ['p', 'Der Riesen-Süßwasserstechrochen steht auf der staatlichen Liste der geschützten Tiere. Die Jagd auf sie ist verboten, und als Jagd gelten laut Gesetz auch das Fangen und das Anlocken. Die Strafe: bis zu 10 Jahre Haft oder eine Geldstrafe bis 1.000.000 THB, oder beides.'],
+      ['p', 'In der Provinz Samut Songkhram, durch die der Mae Klong fließt, gilt seit 2010 außerdem ein eigenes Fangverbot für den Rochen.'],
+      ['h2', 'Was aus den Touren wurde'],
+      ['p', 'Im Juni 2017 wurden vier Personen festgenommen, die mit Ausländern auf Rochen angelten. Sie erklärten, sie würden die Fische nach dem Foto wieder freilassen. Die Fischereibehörde bezeichnete solche Touren als illegal.'],
+      ['h2', 'Worauf Sie stattdessen angeln können'],
+      ['ul', [
+        '**Mekong-Riesenwels und Siam-Riesenkarpfen** – [„Monsterfische von Bangkok“](../bangkok-monsters/), etwa anderthalb Stunden von der Stadt.',
+        '**Arapaima** – [Angelparks auf Phuket](../phuket-lake/), eine Halbtagestour.',
+        '**Segelfisch und Marlin** – [Sportfischerboot ab Chalong](../bigame-day/), am besten von Dezember bis März.'
+      ]],
+      ['callout', 'Wenn Ihnen jemand eine Tour auf Riesenrochen anbietet, wissen Sie jetzt, was daran riskant ist. Die wichtigsten geschützten Fische stehen im [Ratgeber zu den Regeln](../../guides/fishing-rules-thailand/).']
+    ],
+    faq:[
+      ['Und wenn ich ihn nur fotografiere und wieder freilasse?', 'Auch das ist ein Verstoß. Das Gesetz verbietet schon das Fangen und das Anlocken.'],
+      ['Was riskieren Touristen?', 'Für Touristen macht das Gesetz keine Ausnahme: Verantwortlich ist, wer fängt.'],
+      ['Darf man andere Rochen fangen?', 'Mantas und Teufelsrochen (Mobulas) sind ebenfalls geschützt. Touren auf Rochen bieten wir gar nicht an.']
     ]
   },
 

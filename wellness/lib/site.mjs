@@ -46,13 +46,14 @@ export const ticks = (C, arr, cls = '') => `<ul class="ticks ${cls}">${arr.map(x
 export const cardPlace = p => { const s = p.type === 't' ? (String(p.where || '').split('·')[1] || p.where || '').trim() : placeShort(p.where); return s.charAt(0).toUpperCase() + s.slice(1); };
 
 // Бейдж: «Бронь открыта» у туров, «Хит спроса» у популярных программ
-const badge = (C, p) => p.live ? `<span class="badge live">${esc(C.I.t('tag.live'))}</span>` : p.hot ? `<span class="badge">${esc(C.I.t('tag.hot'))}</span>` : '';
+const badge = (C, p) => p.ask ? `<span class="badge">${esc(C.L.map.status.cond)}</span>` : p.live ? `<span class="badge live">${esc(C.I.t('tag.live'))}</span>` : p.hot ? `<span class="badge">${esc(C.I.t('tag.hot'))}</span>` : '';
 export const iconTile = (tone, art, cls = '') => `<span class="itile t-${tone} ${cls}">${use(artId(art), 'art')}</span>`;
 
-export function card(C, p){
+// ph — с фото: только там, где в сетке одни туры
+export function card(C, p, { ph } = {}){
   const d = C.dir[p.dir];
-  return `<article class="card rv" data-d="${p.dir}" data-cat="${p.cat || ''}" data-goals="${d.goals.join(' ')}" data-reg="${p.reg}" data-hot="${p.hot ? 1 : 0}" data-usd="${p.usdEq}" data-m="${(p.months || []).join(' ')}" data-q="${esc((p.title + ' ' + p.where + ' ' + d.name + ' ' + (p.dest ? C.dest[p.dest].name : '')).toLowerCase())}">
-  <a class="card-a" href="${p.href}">
+  return `<article class="card rv${ph ? ' has-ph' : ''}" data-d="${p.dir}" data-cat="${p.cat || ''}" data-goals="${d.goals.join(' ')}" data-reg="${p.reg}" data-hot="${p.hot ? 1 : 0}" data-usd="${p.usdEq}" data-m="${(p.months || []).join(' ')}" data-q="${esc((p.title + ' ' + p.where + ' ' + d.name + ' ' + (p.dest ? C.dest[p.dest].name : '')).toLowerCase())}">
+  <a class="card-a" href="${p.href}">${ph ? `<span class="card-ph">${photo(p.photo, { sizes:'(max-width:760px) 104px, (max-width:1000px) 50vw, 380px', max:800 })}</span>` : ''}
     <div class="card-top"><span class="card-k">${esc(d.name)}</span>${badge(C, p)}</div>
     <h3>${T(C, p.title)}</h3><p class="card-s">${T(C, p.short)}</p>
     <ul class="meta"><li>${icon('clock')}${esc(p.durLabel)}</li><li>${icon('pin')}${esc(cardPlace(p))}</li></ul></a>
@@ -82,6 +83,12 @@ export function gcard(C, g, h = 'h3'){
 }
 
 // ── Формы ────────────────────────────────────────────────────────────
+// Главные страницы рыбалки: карта, цены, правила, районы. Ссылки стоят в подвале и на страницах туров и гайдов
+export function fishNav(C){
+  const N = C.L.map.nav;
+  return [[N.map, C.path('fishmap')], [N.prices, C.path('fishprices')], [N.legal, C.path('guide:fishing-rules')], ...Object.values(C.AREAS).filter(a => a.page).map(a => [C.L.map.areas[a.id][0], C.path('area:' + a.page)])];
+}
+
 export function leadForm(C, { type, id = '', title = '', fields = ['date', 'guests', 'contact'], submit, light = false, pay = false }){
   const F = {
     name:`<div class="field"><label for="f-name-${id}">${esc(C.I.t('form.name'))}</label><input id="f-name-${id}" name="name" autocomplete="given-name" placeholder="${esc(C.I.t('form.namePh'))}"></div>`,
@@ -182,6 +189,7 @@ function footer(C, key){
         <div class="foot-langs">${C.langs.map(l => `<a href="${C.pathIn(l.code, key)}" hreflang="${l.hreflang}" lang="${l.htmlLang}"${l.code === C.code ? ' aria-current="true"' : ''}>${esc(l.name)}</a>`).join('')}</div></div>
       <div><h3>${esc(I.t('foot.dirs'))}</h3>${C.dirs.map(d => `<a href="${C.path('dir:' + d.id)}">${esc(d.name)}</a>`).join('')}</div>
       <div><h3>${esc(I.t('foot.places'))}</h3>${C.dests.filter(d => d.page).map(d => `<a href="${C.path('dest:' + d.id)}">${esc(d.name)}</a>`).join('')}<a href="${C.path('dests')}">${esc(I.t('foot.allPlaces'))} →</a></div>
+      <div><h3>${esc(C.L.map.nav.title)}</h3>${fishNav(C).map(([n, h]) => `<a href="${h}">${esc(n)}</a>`).join('')}</div>
       <div><h3>ERKAK</h3><a href="${C.path('about')}">${esc(I.t('nav.about'))}</a><a href="${C.path('guides')}">${esc(I.t('nav.guides'))}</a><a href="${C.path('hub')}#club">${esc(I.t('nav.club'))}</a><a href="${C.path('private')}">ERKAK Private</a><a href="${C.path('ring')}">ERKAK Ring</a><a href="${C.path('about')}#visa">${esc(I.t('nav.visa'))}</a><a href="${C.path('terms')}">${esc(I.t('nav.terms'))}</a><a href="${C.path('privacy')}">${esc(I.t('nav.privacy'))}</a>
         <h3 style="margin-block-start:34px">${esc(I.t('foot.contact'))}</h3>${m.map(x => `<a href="${x.href}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('')}${S.contacts.email ? `<a href="mailto:${S.contacts.email}">${esc(S.contacts.email)}</a>` : ''}${S.contacts.phone ? `<a href="tel:${S.contacts.phone.replace(/\s/g, '')}">${esc(S.contacts.phone)}</a>` : ''}</div>
     </div>

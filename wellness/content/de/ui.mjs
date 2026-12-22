@@ -22,8 +22,7 @@ export const nouns = {
 };
 
 export const ui = {
-  fishmap:{ aria:'Karte von Thailand: Angelgebiete und Spots' },
-  pay:{ cta:'{p} % Anzahlung per Karte', note:'Sichere Zahlung über Stripe. Der Rest wird am Tag der Ausfahrt bezahlt.', doneTitle:'Anzahlung erhalten', doneText:'Vielen Dank! Ihr Concierge bestätigt den Termin und sendet die Details innerhalb von 15 Minuten während der Geschäftszeiten.', doneBack:'Zurück zum Angeln' },
+  pay:{ cta:'Mit Karte bezahlen', note:'Sichere Zahlung über Stripe.', doneTitle:'Zahlung erhalten', doneText:'Vielen Dank! Ihr Concierge bestätigt den Termin und sendet die Details innerhalb von 15 Minuten während der Geschäftszeiten.', doneBack:'Zurück zum Angeln' },
   time:{ min:'{n} Min.', h:'{n} Std.' },
   from:'ab', allYear:'Ganzjährig', notFound:'Seite nicht gefunden',
   suggest:['Diese Seite gibt es auf Deutsch', 'Wechseln'],
@@ -47,14 +46,14 @@ export const ui = {
     dirsTitle:'{n} Bereiche für *Männer-Wellness*', topLede:'Ab-Preise, Stand {date}, ohne Flug. Die gefragtesten zuerst.', count:'{n} von {m} angezeigt' },
   meta:{ dirTitle:'{name} für Männer – {np} weltweit | ERKAK', dirDesc:'{short} {np}, Concierge auf Englisch, geprüfte Partner.',
     progTitle:'{title} – {where}, ab {price} | ERKAK', progDesc:'{short} {dur}. Ab {price}. Concierge auf Englisch, geprüfte Partner, Vormerkung möglich.',
-    tourTitle:'{title}: Angeln {where} – ab {price} | ERKAK', tourDesc:'{short} {dur}, {group}. Ab {price}. Lizenzierter Guide, Transfer, Ausrüstung, Versicherung.',
+    tourTitle:'{title}: Angeln {where} – ab {price} | ERKAK', tourDesc:'{short} {dur}, {group}. Ab {price}. Bis 7 Tage vorher kostenlos stornierbar.',
     destTitle:'{title} | ERKAK', destDesc:'{name}: {np} für Männer – Sport, Gesundheit, Regeneration, Abenteuer. Concierge auf Englisch.' },
   prog:{ fly:'Anreise', flyVal:'{a} · ca. {t} bis zum Ort', where:'Wo', dur:'Dauer', when:'Beste Reisezeit', price:'Preis', about:'Über das Programm', plan:'Ablauf', stage:'Phase {n}', incl:'Was enthalten ist', inclNote:'Den genauen Leistungsumfang und die Partner legen wir im Angebot für Ihre Termine fest. Flüge sind nicht enthalten.',
     best:'Beste Reisezeit', bestNote:'Die Termine planen wir nach Wetter, Saison und Verfügbarkeit der Partner.', who:'Für wen es passt', how:'So funktioniert es', combine:'Gut kombinierbar mit', faq:'Häufige Fragen',
     waitNote:'Dieser Bereich wird gerade für den Start vorbereitet. Hinterlassen Sie eine Anfrage – Sie erhalten Vorrang bei den Terminen, einen Frühbucherpreis und ein Programm für Ihre Gruppe.', waitCta:'Als Erster dabei sein', more:'Mehr aus diesem *Bereich*' },
   quiz:{ back:'Zurück', next:'Weiter' },
-  fishing:{ segCta:'Meine Tour zusammenstellen', map:{ allowed:'Angeln erlaubt', banned:'Angeln verboten', aria:'Karte der Andamanensee: erlaubte Spots und Sperrzonen', phuket:'PHUKET', thailand:'THAILAND', sea:'ANDAMANENSEE', pier:'CHALONG' } },
-  tour:{ group:'Gruppe', format:'Format', why:'Warum dieses Format', species:'Zielfische', day:'Tagesablauf', incl:'Inklusive', excl:'Nicht inklusive', where:'Wo wir angeln', upsell:'Optional zubuchbar', deposit:'Anzahlung', cancel:'Stornierung', cancelVal:'kostenlos bis 7 Tage vorher', cta:'Verfügbarkeit prüfen', relKicker:'Ähnliche Formate', relTitle:'Das könnte *auch passen*' },
+  fishing:{ segCta:'Meine Tour zusammenstellen' },
+  tour:{ group:'Gruppe', format:'Format', why:'Warum dieses Format', species:'Zielfische', day:'Tagesablauf', incl:'Inklusive', excl:'Nicht inklusive', where:'Wo wir angeln', upsell:'Optional zubuchbar', deposit:'Vorauszahlung', cancel:'Stornierung', cancelVal:'kostenlos bis 7 Tage vorher', cta:'Verfügbarkeit prüfen', relKicker:'Ähnliche Formate', relTitle:'Das könnte *auch passen*' },
   dest:{ programs:'Programme', dirs:'Bereiche', from:'Preise ab', live:'Jetzt buchbar', seasonKicker:'Saison', season:'Die beste Reisezeit', accessKicker:'Logistik', access:'Anreise', listKicker:'Programme', listTitle:'{name}: *alles*, was möglich ist', why:'Warum {name}', days:'Wie viele Tage einplanen', faqTitle:'Häufige Fragen: {name}' },
   faq:{ kicker:'Fragen' },
   legal:{ kicker:'Rechtliches', updated:'Fassung vom' }
@@ -68,8 +67,7 @@ export const client = {
   failTitle:'Nur noch ein Schritt', failText:'Senden Sie die Anfrage per Messenger – der Text ist bereits vorbereitet.',
   planSummary:'Reise aus mehreren Programmen', planAdd:'Zur Reise', planAdded:'Hinzugefügt', planRemove:'Aus der Reise entfernen',
   livePeak:'Hochsaison für {list}', liveGood:'gute Chancen auf {list}', liveFresh:'Süßwassersaison', liveCalm:'ruhige See', liveMonsoon:'Monsun, wir angeln in Wetterfenstern',
-  allowed:'Angeln erlaubt', banned:'Angeln verboten', spotRun:'Anfahrt', spotFish:'Zielfische', spotHow:'Methode', spotCta:'Diesen Spot anfragen',
-  payCancel:'Die Zahlung wurde nicht abgeschlossen. Senden Sie stattdessen eine Anfrage – Ihr Concierge schickt Ihnen einen Zahlungslink.', consentText:'Dürfen wir Analyse-Cookies verwenden? Sie helfen uns zu verstehen, was wir auf der Website verbessern können.', consentOk:'Zulassen', consentNo:'Ablehnen', consentLink:'Cookie-Einstellungen'
+    payCancel:'Die Zahlung wurde nicht abgeschlossen. Senden Sie stattdessen eine Anfrage – Ihr Concierge schickt Ihnen einen Zahlungslink.', consentText:'Cookies für die Besuchsstatistik erlauben?', consentOk:'Ja', consentNo:'Nein', consentLink:'Cookie-Einstellungen'
 };
 
 export const goals = {

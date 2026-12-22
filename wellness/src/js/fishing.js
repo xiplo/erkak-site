@@ -1,9 +1,8 @@
-// ERKAK · раздел рыбалки: «сейчас в сезоне», вкладки аудиторий, фильтр туров, карта спотов.
+// ERKAK · раздел рыбалки: «сейчас в сезоне», вкладки аудиторий, фильтр туров.
 (function(){
   'use strict';
   var E = window.ERK || {}, U = E.ui || {};
   var $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
   var fill = function(s, v){ return String(s || '').replace(/\{(\w+)\}/g, function(m, k){ return v[k] != null ? v[k] : m; }); };
 
   // Сейчас в сезоне
@@ -35,20 +34,4 @@
     var f = b.getAttribute('data-f');
     $$('.card', grid).forEach(function(c){ c.hidden = f !== 'all' && c.getAttribute('data-cat') !== f; if (!c.hidden) c.classList.add('in'); });
   }); });
-
-  // Карта спотов
-  var card = $('#spot');
-  function show(id){
-    var s = (E.spots || {})[id]; if (!s || !card) return;
-    card.innerHTML = '<span class="status ' + (s.ok ? 'ok' : 'no') + '">' + esc(s.ok ? U.allowed : U.banned) + '</span><h3>' + esc(s.name) + '</h3>' +
-      '<dl><dt>' + esc(U.spotRun) + '</dt><dd>' + esc(s.run) + '</dd><dt>' + esc(U.spotFish) + '</dt><dd>' + esc(s.fish) + '</dd><dt>' + esc(U.spotHow) + '</dt><dd>' + esc(s.how) + '</dd></dl><p>' + esc(s.note) + '</p>' +
-      (s.ok ? '<a class="btn btn-primary" href="' + esc(card.getAttribute('data-cta') || '#pick') + '">' + esc(U.spotCta) + '</a>' : '');
-    $$('.pin').forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-spot') === id); });
-    $$('.spot-list button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-spot') === id); });
-  }
-  $$('.pin, .spot-list button').forEach(function(p){
-    p.addEventListener('click', function(){ show(p.getAttribute('data-spot')); });
-    p.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(p.getAttribute('data-spot')); } });
-  });
-  show('racha-noi');
 })();

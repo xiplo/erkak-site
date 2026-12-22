@@ -22,8 +22,7 @@ export const nouns = {
 };
 
 export const ui = {
-  fishmap:{ aria:'Map of Thailand: fishing areas and spots' },
-  pay:{ cta:'Pay a {p}% deposit by card', note:'Secure payment via Stripe. The balance is paid on the day of the trip.', doneTitle:'Deposit received', doneText:'Thank you! Your concierge will confirm the date and send the trip details within 15 minutes during working hours.', doneBack:'Back to fishing' },
+  pay:{ cta:'Pay by card', note:'Secure payment via Stripe.', doneTitle:'Payment received', doneText:'Thank you! Your concierge will confirm the date and send the trip details within 15 minutes during working hours.', doneBack:'Back to fishing' },
   time:{ min:'{n} min', h:'{n} h' },
   from:'from', allYear:'Year-round', notFound:'Page not found',
   suggest:['This site is available in English', 'Switch'],
@@ -47,14 +46,14 @@ export const ui = {
     dirsTitle:'{n} disciplines of *men’s wellness*', topLede:'Starting prices as of {date}, flights excluded. Most requested first.', count:'Showing {n} of {m}' },
   meta:{ dirTitle:'{name} for men — {np} worldwide | ERKAK', dirDesc:'{short} {np}, an English-speaking concierge and vetted partners.',
     progTitle:'{title} — {where}, from {price} | ERKAK', progDesc:'{short} {dur}. From {price}. English-speaking concierge, vetted partners, early access.',
-    tourTitle:'{title} — fishing trip, {where}, from {price} | ERKAK', tourDesc:'{short} {dur}, {group}. From {price}. Licensed guide, transfers, tackle and insurance.',
+    tourTitle:'{title} — fishing trip, {where}, from {price} | ERKAK', tourDesc:'{short} {dur}, {group}. From {price}. Free cancellation up to 7 days before.',
     destTitle:'{title} | ERKAK', destDesc:'{name}: {np} for men — sport, health, recovery and adventure. English-speaking concierge.' },
   prog:{ fly:'Arrival', flyVal:'{a} · ~{t} to the venue', where:'Where', dur:'Duration', when:'Best time', price:'Price', about:'About the program', plan:'How it runs', stage:'Stage {n}', incl:'What’s included', inclNote:'We confirm the exact inclusions and partners in a proposal for your dates. Flights are not included.',
     best:'Best time to go', bestNote:'We choose dates around the weather, the season and partner availability.', who:'Who it’s for', how:'How it works', combine:'Pairs well with', faq:'Frequently asked questions',
     waitNote:'This discipline is getting ready to launch. Leave a request to get priority on dates, an early-bird price and a program built around your group.', waitCta:'Get early access', more:'More in this *discipline*' },
   quiz:{ back:'Back', next:'Next' },
-  fishing:{ segCta:'Tailor it for me', map:{ allowed:'Fishing allowed', banned:'Fishing prohibited', aria:'Andaman Sea map: permitted spots and no-fishing zones', phuket:'PHUKET', thailand:'THAILAND', sea:'ANDAMAN SEA', pier:'CHALONG' } },
-  tour:{ group:'Group', format:'Format', why:'Why this format', species:'Target species', day:'How the day runs', incl:'Included', excl:'Not included', where:'Where we fish', upsell:'Add-ons', deposit:'Deposit', cancel:'Cancellation', cancelVal:'free up to 7 days before', cta:'Check availability', relKicker:'Similar formats', relTitle:'You might also *like*' },
+  fishing:{ segCta:'Tailor it for me' },
+  tour:{ group:'Group', format:'Format', why:'Why this format', species:'Target species', day:'How the day runs', incl:'Included', excl:'Not included', where:'Where we fish', upsell:'Add-ons', deposit:'Paid up front', cancel:'Cancellation', cancelVal:'free up to 7 days before', cta:'Check availability', relKicker:'Similar formats', relTitle:'You might also *like*' },
   dest:{ programs:'Programs', dirs:'Disciplines', from:'Prices from', live:'Bookable now', seasonKicker:'Season', season:'When to go', accessKicker:'Logistics', access:'Getting there', listKicker:'Programs', listTitle:'{name}: *everything* you can do', why:'Why {name}', days:'How many days to plan', faqTitle:'Questions about {name}' },
   faq:{ kicker:'Questions' },
   legal:{ kicker:'Legal', updated:'Last updated' }
@@ -68,8 +67,7 @@ export const client = {
   failTitle:'One more step', failText:'Send your request by messenger — the text is ready.',
   planSummary:'Multi-program trip', planAdd:'Add to trip', planAdded:'In your trip', planRemove:'Remove from trip',
   livePeak:'peak season for {list}', liveGood:'good for {list}', liveFresh:'freshwater season', liveCalm:'calm seas', liveMonsoon:'monsoon, we fish the weather windows',
-  allowed:'Fishing allowed', banned:'Fishing prohibited', spotRun:'Getting there', spotFish:'Species', spotHow:'Method', spotCta:'I want to fish here',
-  payCancel:'The payment didn’t go through or was cancelled. You can send a request instead — your concierge will send a payment link.', consentText:'Allow analytics cookies? They help us understand what to improve on the site.', consentOk:'Allow', consentNo:'Not now', consentLink:'Cookie settings'
+    payCancel:'The payment didn’t go through or was cancelled. You can send a request instead — your concierge will send a payment link.', consentText:'Allow cookies for visit statistics?', consentOk:'Yes', consentNo:'No', consentLink:'Cookie settings'
 };
 
 export const goals = {

@@ -1,10 +1,9 @@
 // ERKAK · uz · страница «Рыбалка на Пхукете: цены лодок» (/fishing/prices/). Данные — BOATS в core.mjs.
 export default {
- "home": {"badge": "Phuket · 2026–27 mavsumi", "title": "Phuketda baliq ovi — *qayiq {min} dan*", "lede": "1–4 mehmon uchun kapitan va jamoasi bilan xususiy qayiq, mehmonxonadan transfer, anjom va tushlik. Umumiy chiqish kishi boshiga 4 900 THB dan.", "cta": "Qayiq narxlari"},
- "link": "Qayiq narxlari: qayiq uchun 27 800 THB dan →",
+ "home": {"badge": "Phuket · 2026–27 mavsumi", "title": "Phuketda baliq ovi — *qayiq {min} dan*", "lede": "1–4 mehmon uchun kapitan va jamoasi bilan xususiy qayiq, mehmonxonadan transfer, anjom va tushlik. Umumiy chiqish kishi boshiga {shared} dan.", "cta": "Qayiq narxlari"},
  "crumb": "Narxlar",
  "metaTitle": "Phuketda baliq ovi — narxlar 2026–27: qayiq {min} dan | ERKAK",
- "metaDesc": "Phuketda xususiy baliq ovi qayiqlari: Koral, Racha Yai, Racha Noi va ochiq dengiz. 1–4 mehmon uchun qayiq narxi {min} dan, umumiy chiqish kishi boshiga 4 900 THB dan. Mehmonxonadan transfer, anjom va tushlik kiradi.",
+ "metaDesc": "Puketda baliq ovi uchun qayiqlar narxi: xususiy qayiq {min} dan, umumiy chiqish kishi boshiga {shared} dan. Transfer, anjom va tushlik kiradi.",
  "title": "Phuketda baliq ovi: *qayiq narxlari 2026–27*",
  "lede": "Kapitan va jamoasi bilan xususiy qayiq — 1–4 mehmon uchun {min} dan, har bir qoʻshimcha mehmon {extra}. Chalong pirsidan chiqiladi, mehmonxonadan transfer, anjom va tushlik kiradi. Sanani yozing — qayiq va narxni tasdiqlaymiz.",
  "termsTitle": "Qanday bron qilish",

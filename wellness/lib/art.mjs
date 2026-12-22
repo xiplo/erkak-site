@@ -102,59 +102,6 @@ export const isFish = a => artId(a).startsWith('fish-');
 // Короткое место для карточки: «Пхукет, Сой Та-Иад» → «Пхукет»
 export const placeShort = where => String(where || '').split(/\s*[,·(（、،/]\s*|\s+(?:or|and|oder|und|или|и|yoki|va|أو)\s+|[或和]/)[0].trim();
 
-// ── Схема Андаманского моря ─────────────────────────────────────────────
-export function andamanMap(allSpots, names, I){
-  const spots = allSpots.filter(s => s.reg === 'andaman' || s.reg === 'khaosok');
-  // Подписи на карте (карта всегда LTR): арабский текст — отдельным RTL-фрагментом, чтобы «… وFAD» не переставлялось
-  const iso = s => I.dir === 'rtl' ? '\u2067' + esc(s) + '\u2069' : esc(s);
-  const B = { w0:97.45, w1:99.25, n:9.55, s:6.95 }, K = 300;
-  const W = (B.w1 - B.w0) * K, H = (B.n - B.s) * K;
-  const P = (lat, lon) => [((lon - B.w0) * K).toFixed(1), ((B.n - lat) * K).toFixed(1)];
-  const poly = pts => pts.map(([a, o], i) => (i ? 'L' : 'M') + P(a, o).join(',')).join('') + 'Z';
-  const main = [[9.6,98.47],[9.35,98.38],[9.2,98.32],[9.0,98.27],[8.85,98.27],[8.65,98.24],[8.45,98.23],[8.3,98.26],[8.2,98.29],[8.22,98.4],[8.3,98.5],[8.28,98.6],[8.15,98.7],[8.1,98.78],[8.05,98.82],[8.0,98.9],[7.95,99.0],[7.85,99.05],[7.75,99.1],[7.6,99.2],[7.45,99.3],[7.3,99.45],[6.9,99.7],[6.9,99.9],[9.6,99.9]];
-  const phuket = [[8.19,98.3],[8.1,98.28],[8.0,98.27],[7.95,98.28],[7.9,98.29],[7.84,98.29],[7.8,98.3],[7.76,98.31],[7.77,98.34],[7.81,98.36],[7.84,98.4],[7.88,98.41],[7.95,98.42],[8.05,98.43],[8.12,98.38],[8.19,98.33]];
-  const isl = [[[7.66,99.03],[7.55,99.02],[7.47,99.06],[7.55,99.1],[7.66,99.08]],[[8.12,98.6],[7.96,98.57],[7.9,98.62],[8.05,98.64]],[[7.78,98.75],[7.73,98.74],[7.68,98.77],[7.72,98.79],[7.77,98.78]],[[7.62,98.36],[7.59,98.355],[7.585,98.37],[7.61,98.38]],[[7.5,98.31],[7.48,98.305],[7.475,98.325],[7.495,98.33]],[[8.72,97.63],[8.6,97.63],[8.58,97.66],[8.7,97.66]],[[9.45,97.85],[9.38,97.85],[9.37,97.9],[9.44,97.91]],[[7.24,99.06],[7.2,99.05],[7.2,99.09],[7.23,99.09]]];
-  let grid = '';
-  for (let lat = 7; lat <= 9.5; lat += 0.5) { const [, y] = P(lat, B.w0); grid += `<line x1="0" x2="${W}" y1="${y}" y2="${y}"/><text x="10" y="${+y - 7}">${lat.toFixed(1)}°N</text>`; }
-  for (let lon = 97.5; lon <= 99.2; lon += 0.5) { const [x] = P(B.s, lon); grid += `<line y1="0" y2="${H}" x1="${x}" x2="${x}"/><text x="${+x + 7}" y="${H - 12}">${lon.toFixed(1)}°E</text>`; }
-  const pins = spots.map(s => { const [x, y] = P(s.lat, s.lon), n = names[s.id];
-    const tx = s.la === 'l' ? x - 16 : s.la === 't' ? x : +x + 16, ty = s.la === 't' ? y - 18 : +y + 5, anchor = s.la === 'l' ? 'end' : s.la === 't' ? 'middle' : 'start';
-    return `<g class="pin ${s.ok ? 'ok' : 'no'}" data-spot="${s.id}" tabindex="0" role="button" aria-label="${esc(n.name)}: ${esc(s.ok ? I.t('fishing.map.allowed') : I.t('fishing.map.banned'))}">${s.ok ? '' : `<circle class="zone" cx="${x}" cy="${y}" r="34"/>`}<circle class="ring" cx="${x}" cy="${y}" r="11"/><circle class="dot" cx="${x}" cy="${y}" r="4.5"/><text x="${tx}" y="${ty}" text-anchor="${anchor}">${iso(n.name)}</text></g>`; }).join('');
-  const [cx, cy] = P(7.82, 98.36);
-  const lbl = (lat, lon, s) => { const [x, y] = P(lat, lon); return `<text x="${x}" y="${y}">${iso(s)}</text>`; };
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(I.t('fishing.map.aria'))}">
-  <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="7" stroke="#E7E2D8" stroke-width="2"/></pattern></defs>
-  <rect width="${W}" height="${H}" fill="#EAF4F8"/>
-  <g class="grid">${grid}</g>
-  <path d="${poly(main)}" fill="#FBFAF7" stroke="#C9D3DC" stroke-width="1"/>
-  <path d="${poly(main)}" fill="url(#hatch)" opacity=".6"/>
-  <path d="${poly(phuket)}" fill="#F3F1EC" stroke="#B9C4CE" stroke-width="1"/>
-  ${isl.map(p => `<path d="${poly(p)}" fill="#F3F1EC" stroke="#B9C4CE"/>`).join('')}
-  <g class="geo">${lbl(8.0, 98.1, I.t('fishing.map.phuket'))}${lbl(8.5, 98.62, I.t('fishing.map.thailand'))}${lbl(7.1, 97.6, I.t('fishing.map.sea'))}</g>
-  <g class="pier"><circle cx="${cx}" cy="${cy}" r="3.5"/><text x="${cx - 10}" y="${+cy + 4}" text-anchor="end">${iso(I.t('fishing.map.pier'))}</text></g>
-  ${pins}
-  <g transform="translate(${W - 60},62)" class="rose"><circle r="24"/><path d="M0,-32V32M-32,0H32"/><path d="M0,-24L5,0 0,24 -5,0Z" class="needle"/><text y="-38" text-anchor="middle">N</text></g>
-</svg>`;
-}
-
-// ── Схема Таиланда: районы рыбалки (страница «Где можно рыбачить») ──
-// Контур упрощённый, масштаб условный — это навигация по районам, а не навигационная карта.
-const TH = [[20.45,99.9],[20.35,100.1],[19.6,100.5],[19.65,101.2],[18.4,101.1],[17.9,102.0],[17.88,102.75],[18.2,103.3],[18.4,103.95],[17.45,104.8],[16.5,104.75],[15.4,105.6],[14.35,105.2],[14.4,103.5],[14.25,102.4],[13.6,102.4],[12.7,102.35],[11.65,102.9],[12.2,102.3],[12.6,101.9],[12.65,101.3],[12.7,100.9],[13.1,100.9],[13.45,100.95],[13.5,100.6],[13.4,100.1],[12.8,99.97],[12.55,99.95],[11.8,99.8],[11.2,99.55],[10.5,99.2],[9.9,99.1],[9.3,99.3],[9.2,99.8],[8.6,100.0],[8.4,100.2],[7.6,100.4],[7.2,100.6],[6.9,101.2],[6.4,101.8],[6.1,102.1],[5.9,101.3],[6.4,100.9],[6.5,100.2],[6.8,99.8],[7.3,99.4],[7.8,99.05],[8.3,98.6],[8.1,98.3],[8.6,98.25],[9.4,98.4],[10.0,98.6],[10.9,99.4],[11.6,99.6],[12.2,99.3],[13.0,99.1],[13.9,99.0],[15.3,98.4],[16.0,98.6],[16.7,98.55],[17.5,97.8],[18.3,97.5],[19.2,97.8],[19.8,97.9],[20.1,98.8],[20.35,99.5]];
-export function thaiMap(regions, names, spots, I){
-  const B = { w0:96.2, w1:105.9, n:20.7, s:5.2 }, K = 44;
-  const W = (B.w1 - B.w0) * K, H = (B.n - B.s) * K;
-  const P = (lat, lon) => [((lon - B.w0) * K).toFixed(1), ((B.n - lat) * K).toFixed(1)];
-  const path = 'M' + TH.map(([a, o]) => P(a, o).join(',')).join('L') + 'Z';
-  const dots = spots.map(s => { const [x, y] = P(s.lat, s.lon); return `<circle class="${s.ok ? 'ok' : 'no'}" cx="${x}" cy="${y}" r="3"/>`; }).join('');
-  const regs = regions.map(r => { const [x, y] = P(r.lat, r.lon), n = names[r.id]; const left = r.id === 'andaman' || r.id === 'khaosok';
-    const below = r.id === 'andaman'; // длинная подпись у левого края — под меткой
-    return `<a class="reg" href="#reg-${r.id}"><circle cx="${x}" cy="${y}" r="15"/><text x="${below ? x : left ? +x - 22 : +x + 22}" y="${below ? +y + 38 : +y + 5}" text-anchor="${below ? 'middle' : left ? 'end' : 'start'}">${esc(n[0])}</text></a>`; }).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(I.t('fishmap.aria'))}"><rect width="${W}" height="${H}" fill="#EAF4F8"/>
-  <path d="${path}" fill="#FBFAF7" stroke="#C9D3DC" stroke-width="1.2" stroke-linejoin="round"/>
-  <g class="dots">${dots}</g><g class="regs">${regs}</g></svg>`;
-}
-
-
 // Кольцо ERKAK Ring: плоская иллюстрация в цветах бренда, знак «Λ» гравировкой на шинке
 export function ringArt(label){
   return `<svg class="ring-art" viewBox="0 0 400 320" role="img" aria-label="${label}"><defs><clipPath id="ring-hole"><ellipse cx="200" cy="164" rx="124" ry="80"/></clipPath></defs>

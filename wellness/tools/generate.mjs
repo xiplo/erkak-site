@@ -5,6 +5,7 @@
 //   pollinations — бесплатно, без ключа (image.pollinations.ai, модель Flux). По умолчанию.
 //   gemini       — Google Gemini API, нужен ключ в переменной окружения GEMINI_API_KEY
 //                  (aistudio.google.com → Get API key). Модель: GEMINI_IMAGE_MODEL, по умолчанию gemini-2.5-flash-image.
+//   kie          — kie.ai, та же модель, платно; нужен KIE_API_KEY. Четыре кадра одновременно.
 //
 // Запуск:
 //   node tools/generate.mjs                        — все слоты без готового файла
@@ -58,23 +59,44 @@ async function gemini(prompt, [, , ratio]){
   return Buffer.from(part.inlineData.data, 'base64');
 }
 
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function kie(prompt, [, , ratio]){
+  const key = process.env.KIE_API_KEY;
+  if (!key) throw new Error('Нет KIE_API_KEY');
+  const api = 'https://api.kie.ai/api/v1/jobs/', headers = { authorization:`Bearer ${key}`, 'content-type':'application/json' };
+  const task = await (await fetch(api + 'createTask', { method:'POST', headers, body:JSON.stringify({ model:'google/nano-banana', input:{ prompt, image_size:ratio, output_format:'jpeg' } }) })).json();
+  if (task.code !== 200) throw new Error(`kie: ${task.code} ${task.msg}`);
+  for (let i = 0; i < 80; i++) {
+    await wait(5000);
+    const d = (await (await fetch(`${api}recordInfo?taskId=${encodeURIComponent(task.data.taskId)}`, { headers })).json()).data || {};
+    if (d.state === 'fail') throw new Error(`kie: ${d.failMsg || 'не получилось'}`);
+    if (d.state !== 'success') continue;
+    const res = await fetch(JSON.parse(d.resultJson).resultUrls[0], { headers:{ 'user-agent':'Mozilla/5.0 (Macintosh)' } }); // без user-agent отдаёт 403
+    if (!res.ok) throw new Error(`kie: файл не скачался, HTTP ${res.status}`);
+    return Buffer.from(await res.arrayBuffer());
+  }
+  throw new Error('kie: не дождались картинки');
+}
+
 fs.mkdirSync(OUT, { recursive:true });
 const have = n => fs.readdirSync(OUT).some(f => f.replace(/\.\w+$/, '') === n);
 const todo = slots.filter(s => flag('force') || !have(s.name));
 console.log(`Провайдер: ${provider}. Слотов: ${slots.length}, к генерации: ${todo.length}`);
 let ok = 0; const failed = [];
-for (const [i, s] of todo.entries()) {
+async function one(s, i){
   const prompt = `${s.prompt} ${style}`, sz = size(s.name);
-  if (flag('dry')) { console.log(`\n${s.name} (${sz[2]}): ${prompt}`); continue; }
+  if (flag('dry')) { console.log(`\n${s.name} (${sz[2]}): ${prompt}`); return; }
   let buf, err;
   for (let attempt = 1; attempt <= 3 && !buf; attempt++) {
-    try { buf = await (provider === 'gemini' ? gemini(prompt, sz) : pollinations(prompt, sz, s.name)); }
-    catch (e) { err = e; if (attempt < 3) await new Promise(r => setTimeout(r, 8000 * attempt)); }
+    try { buf = await (provider === 'gemini' ? gemini(prompt, sz) : provider === 'kie' ? kie(prompt, sz) : pollinations(prompt, sz, s.name)); }
+    catch (e) { err = e; if (attempt < 3) await wait(8000 * attempt); }
   }
-  if (!buf) { failed.push(s.name); console.warn(`✗ ${s.name}: ${err.cause ? err.cause.code || err.cause.message : err.message}`); continue; }
+  if (!buf) { failed.push(s.name); console.warn(`✗ ${s.name}: ${err.cause ? err.cause.code || err.cause.message : err.message}`); return; }
   const ext = buf[0] === 0x89 ? 'png' : buf[0] === 0xFF ? 'jpg' : 'webp';
   fs.writeFileSync(path.join(OUT, `${s.name}.${ext}`), buf); ok++;
   console.log(`✓ ${i + 1}/${todo.length} ${s.name}.${ext} (${Math.round(buf.length / 1024)} КБ)`);
-  if (provider === 'pollinations') await new Promise(r => setTimeout(r, 4000)); // бесплатный лимит: не чаще раза в несколько секунд
+  if (provider === 'pollinations') await wait(4000); // бесплатный лимит: не чаще раза в несколько секунд
 }
+const queue = [...todo.entries()];
+await Promise.all(Array.from({ length:provider === 'kie' ? 4 : 1 }, async () => { for (let q; (q = queue.shift());) await one(q[1], q[0]); }));
 if (!flag('dry')) console.log(`\nГотово: ${ok}, не получилось: ${failed.length}${failed.length ? ` (${failed.join(', ')}) — запустите ещё раз, готовые пропустятся` : ''}.\nДальше: node tools/photos.mjs && node tools/og.mjs && node build.mjs`);

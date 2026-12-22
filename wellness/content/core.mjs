@@ -11,7 +11,8 @@ export const SITE = {
   analytics: { metrika:'', ga4:'G-83Z5HYT9SB' },
   // Оплата: stripe:true показывает кнопку предоплаты картой на страницах туров (сервер должен иметь STRIPE_SECRET_KEY,
   // иначе кнопка честно сообщит, что оплата недоступна, и отправит обычную заявку). deposit — доля предоплаты.
-  payments: { stripe:true, deposit:1 },
+  // Сейчас false: ключей на сервере нет.
+  payments: { stripe:false, deposit:1 },
   verify: { yandex:'', google:'', bing:'' },
   // Официальные страницы бренда (Instagram, YouTube, Telegram-канал, карточка Google Maps): полные адреса.
   // Попадают в разметку Organization (sameAs) — по ним поисковики и ИИ связывают сайт с брендом.
@@ -190,47 +191,24 @@ export const PROGRAMS = ALL;
 
 // ── Туры рыбалки (продаются сейчас) ─────────────────────────────────
 // price — THB «от»; per: boat | person | group
+// ph — общий кадр, пока нет своего photos-src/tour-<id>.jpg; ask — сначала ответ парка, потом деньги: без онлайн-оплаты, значок «С условиями»
 export const TOURS = [
-  { id:'first-strike',       cat:'sea',   tier:1, fish:'barracuda', tone:'navy',     hot:true,  price:4900,   per:'person', dur:'8h',     group:'≤6 angler', months:[1,2,3,4,10,11,12], spot:'racha-yai', dest:'phuket' },
-  { id:'family-half',        cat:'sea',   tier:2, fish:'mahi',      tone:'espresso',            price:26000,  per:'boat',   dur:'5h',     group:'≤6 guest',  months:[1,2,3,4,10,11,12], spot:'racha-yai', dest:'phuket' },
-  { id:'pro-gt',             cat:'sea',   tier:3, fish:'gt',        tone:'oxblood',  hot:true,  price:45000,  per:'boat',   dur:'9-10h',  group:'≤4 angler', months:[1,3,4,5,6,7,8,9,10,11,12], spot:'racha-noi', dest:'phuket' },
-  { id:'bigame-day',         cat:'sea',   tier:4, fish:'sailfish',  tone:'navy',     lux:true,  price:96000,  per:'boat',   dur:'10h',    group:'≤6 guest',  months:[10,11,12,1,2,3,4], spot:'shelf', dest:'phuket' },
-  { id:'overnight-shelf',    cat:'sea',   tier:4, fish:'marlin',    tone:'plum',     lux:true,  price:180000, per:'boat',   dur:'2d1n',   group:'≤6 guest',  months:[11,12,1,2,3,4], spot:'shelf', dest:'phuket' },
-  { id:'expedition-khaolak', cat:'sea',   tier:5, fish:'tuna',      tone:'bronze',   lux:true,  price:96000,  per:'person', dur:'4d3n',   group:'4-6 angler',months:[11,12,1,2,3,4], spot:'khaolak-fad', dest:'krabi' },
-  { id:'gulf-private',       cat:'sea',   tier:3, fish:'barracuda', tone:'slate',               price:32000,  per:'boat',   dur:'6-8h',   group:'≤6 guest',  months:[10,11,12,1,2,3,4,5], spot:null, dest:'gulf' },
+  { id:'first-strike',       cat:'sea',   tier:1, fish:'barracuda', tone:'navy',     hot:true,  price:3300,   per:'person', dur:'8h',     group:'≤15 angler', months:[1,2,3,4,10,11,12], spot:'racha-yai', dest:'phuket' },
+  { id:'family-half',        cat:'sea',   tier:2, fish:'mahi',      tone:'espresso',            price:22900,  per:'boat',   dur:'5h',     group:'≤6 guest',  months:[1,2,3,4,10,11,12], spot:'coral', dest:'phuket', ph:'dir/family' },
+  { id:'khaolak-longtail',   cat:'sea',   tier:2, fish:'mahi',      tone:'bronze',              price:11900,  per:'boat',   dur:'8h',     group:'1-4 angler', months:[11,12,1,2,3,4], spot:'khaolak-fad', dest:'krabi', ph:'dest/samui' },
+  { id:'pro-gt',             cat:'sea',   tier:3, fish:'gt',        tone:'oxblood',  hot:true,  price:45000,  per:'boat',   dur:'9-10h',  group:'≤4 angler', months:[1,2,3,4,5,6,7,8,9,10,11,12], spot:'racha-noi', dest:'phuket', ph:'dir/fishing' },
+  { id:'bigame-day',         cat:'sea',   tier:4, fish:'sailfish',  tone:'navy',     lux:true,  price:76000,  per:'boat',   dur:'10h',    group:'≤6 guest',  months:[10,11,12,1,2,3,4], spot:'shelf', dest:'phuket' },
+  { id:'overnight-shelf',    cat:'sea',   tier:4, fish:'marlin',    tone:'plum',     lux:true,  price:118000, per:'boat',   dur:'2d1n',   group:'≤6 guest',  months:[11,12,1,2,3,4], spot:'shelf', dest:'phuket' },
+  { id:'expedition-khaolak', cat:'sea',   tier:5, fish:'tuna',      tone:'bronze',   lux:true,  price:59000,  per:'person', dur:'4d3n',   group:'4-6 angler',months:[11,12,1,2,3,4], spot:'khaolak-fad', dest:'krabi' },
+  { id:'gulf-private',       cat:'sea',   tier:3, fish:'barracuda', tone:'slate',               price:22900,  per:'boat',   dur:'6-8h',   group:'≤6 guest',  months:[], spot:'bali-hai', dest:'gulf', ph:'dest/gulf' },
+  { id:'phuket-lake',        cat:'fresh', tier:1, fish:'carp',      tone:'forest',              price:4900,   per:'person', dur:'5h',     group:'1-4 angler', months:[], spot:'arapaima-park', dest:'phuket' },
   { id:'bangkok-monsters',   cat:'fresh', tier:2, fish:'catfish',   tone:'forest',              price:11900,  per:'person', dur:'12h',    group:'1-4 angler',months:[], spot:'bungsamran', dest:'bangkok' },
-  { id:'stingray',           cat:'fresh', tier:3, fish:'ray',       tone:'plum',                price:21000,  per:'person', dur:'10-12h', group:'1-3 angler',months:[], spot:'maeklong', dest:'bangkok' },
-  { id:'khaosok-jungle',     cat:'fresh', tier:3, fish:'snakehead', tone:'forest',              price:27000,  per:'person', dur:'2d1n',   group:'2-6 guest', months:[12,1,2,3,4,5], spot:'khaosok', dest:'krabi' },
-  { id:'tournament',         cat:'group', tier:5, fish:'sailfish',  tone:'bronze',   lux:true,  price:470000, per:'group',  dur:'2d',     group:'8-30 guest',months:[11,12,1,2,3,4], spot:'racha-noi', dest:'phuket' },
-  { id:'signature-week',     cat:'vip',   tier:5, fish:'marlin',    tone:'bronze',   lux:true,  price:1090000, per:'group',  dur:'7d',     group:'2-4 angler',months:[11,12,1,2,3,4], spot:'shelf', dest:'phuket' }
+  { id:'khaosok-jungle',     cat:'fresh', tier:3, fish:'snakehead', tone:'forest',              price:27000,  per:'person', dur:'2d1n',   group:'2-6 guest', months:[12,1,2,3,4,5], spot:'khaosok', dest:'krabi', ph:'dest/krabi', ask:true },
+  { id:'tournament',         cat:'group', tier:5, fish:'sailfish',  tone:'bronze',   lux:true,  price:470000, per:'group',  dur:'2d',     group:'8-30 guest',months:[11,12,1,2,3,4], spot:'racha-noi', dest:'phuket', ph:'dir/business' },
+  { id:'signature-week',     cat:'vip',   tier:5, fish:'marlin',    tone:'bronze',   lux:true,  price:1090000, per:'group',  dur:'7d',     group:'2-4 angler',months:[11,12,1,2,3,4], spot:'shelf', dest:'phuket', ph:'club' }
 ];
 
-// ── Споты карты (координаты ориентировочные). ok:false — рыбалка запрещена ──
-export const SPOTS = [
-  { id:'racha-yai',   reg:'andaman', lat:7.60, lon:98.37, ok:true },
-  { id:'racha-noi',   reg:'andaman', lat:7.49, lon:98.32, ok:true },
-  { id:'shelf',       reg:'andaman', lat:7.40, lon:97.95, ok:true },
-  { id:'khaolak-fad', reg:'andaman', lat:8.62, lon:98.08, ok:true },
-  { id:'phangnga',    reg:'andaman', lat:8.10, lon:98.52, ok:true },
-  { id:'similan',     reg:'andaman', lat:8.65, lon:97.64, ok:false },
-  { id:'surin',       reg:'andaman', lat:9.40, lon:97.90, ok:false },
-  { id:'phiphi',      reg:'andaman', lat:7.74, lon:98.77, ok:false },
-  { id:'shark',       reg:'andaman', lat:7.81, lon:98.51, ok:false, la:'t' },
-  { id:'lanta',       reg:'andaman', lat:7.20, lon:98.90, ok:false, la:'l' },
-  { id:'khaosok',     reg:'khaosok', lat:8.96, lon:98.78, ok:true,  la:'l' },
-  { id:'pattaya',     reg:'gulf',    lat:12.93, lon:100.78, ok:true },
-  { id:'samui-south', reg:'gulf',    lat:9.40, lon:99.95, ok:true },
-  { id:'angthong',    reg:'gulf',    lat:9.63, lon:99.67, ok:false },
-  { id:'bungsamran',  reg:'bangkok', lat:13.84, lon:100.70, ok:true },
-  { id:'maeklong',    reg:'bangkok', lat:13.41, lon:99.99, ok:true }
-];
-// Районы на общей карте Таиланда (страница /fishing/map/). tour — ближайший тур для кнопки
-export const FISH_REGIONS = [
-  { id:'andaman', lat:8.0,  lon:98.25, tour:'first-strike' },
-  { id:'gulf',    lat:11.2, lon:100.3, tour:'gulf-private' },
-  { id:'bangkok', lat:13.75, lon:100.5, tour:'bangkok-monsters' },
-  { id:'khaosok', lat:8.95, lon:98.8,  tour:'khaosok-jungle' }
-];
+// Места на карте рыбалки — content/spots.mjs
 
 // ── Календарь клёва: 0 нет · 1 бывает · 2 хорошо · 3 пик (янв…дек) ──
 export const SEASON = [
@@ -248,13 +226,22 @@ export const SEA_STATE = [3,3,3,3,1,1,1,1,1,2,3,3];
 // ── Гайды (тексты — в языковых файлах) ──────────────────────────────
 // sources — официальные страницы, по которым читатель может перепроверить правила и цены: [название, адрес].
 // Добавлять только страницы, которые открываются и относятся к теме гайда.
+// path — свой адрес вместо /guides/<slug>/ (так страница снятого с продажи тура сохраняет место в поиске).
 export const GUIDES = [
   { id:'muay-thai-phuket',  slug:'muay-thai-camps-phuket',            dir:'muaythai',  art:'glove',         tone:'oxblood', updated:'2026-09-28', related:['mt-phuket-week','mt-month','mt-private','mt-fight'],
     sources:[['Thailand e-Visa — Ministry of Foreign Affairs', 'https://www.thaievisa.go.th/'], ['Thailand Digital Arrival Card (TDAC) — Immigration Bureau', 'https://tdac.immigration.go.th/']] },
   { id:'checkup-bangkok',   slug:'bangkok-health-checkup-cost',       dir:'longevity', art:'pulse',         tone:'plum',    updated:'2026-09-28', related:['checkup-bkk','mens-health','heart-check','longevity-week'],
     sources:[['Bumrungrad International Hospital — packages', 'https://www.bumrungrad.com/en/packages'], ['Bangkok Hospital — packages', 'https://www.bangkokhospital.com/en/package'], ['Samitivej Hospitals — packages', 'https://www.samitivejhospitals.com/package']] },
-  { id:'fishing-legal',     slug:'phuket-fishing-legal-spots-seasons',dir:'fishing',   art:'fish-sailfish', tone:'navy',    updated:'2026-09-28', related:['pro-gt','bigame-day','first-strike','family-half'],
+  { id:'fishing-legal',     slug:'phuket-fishing-legal-spots-seasons',dir:'fishing',   art:'fish-sailfish', tone:'navy',    updated:'2026-12-22', related:['pro-gt','bigame-day','first-strike','family-half'],
     sources:[['Department of National Parks, Wildlife and Plant Conservation (Thailand)', 'https://www.dnp.go.th/'], ['Thai Meteorological Department', 'https://www.tmd.go.th/en']] },
+  { id:'fishing-rules',     slug:'fishing-rules-thailand',            dir:'fishing', ph:'dest/krabi',   art:'compass',       tone:'navy',    updated:'2026-12-22', related:['first-strike','phuket-lake','khaolak-longtail'],
+    sources:[['National Park Act B.E. 2562 (2019)', 'https://data.opendevelopmentmekong.net/dataset/f767fe1d-0a6e-464a-8521-bb98e61f5b90/resource/8cb1fcd0-625e-436a-97b0-4f087a00164d/download/national-park-act-b.e.-2562-2019.pdf'], ['Wildlife Conservation Act B.E. 2562 (2019)', 'https://portal.dnp.go.th/DNP/FileSystem/download?uuid=5de8b25b-4551-42f9-93a4-fed8fd1ba9ce.pdf'], ['Protected wildlife list 2024 (in Thai)', 'https://portal.dnp.go.th/DNP/FileSystem/download?uuid=3a572748-8a01-4516-8391-2b96bdc7724d.pdf'], ['Royal Gazette 2023: Racha Yai and Racha Noi (in Thai)', 'https://ratchakitcha.soc.go.th/documents/140D058S0000000002100.pdf'], ['Thai PBS: freshwater closed season 2026 (in Thai)', 'https://www.thaipbs.or.th/news/content/505948']] },
+  { id:'fishing-prices-th', slug:'fishing-thailand-prices',           dir:'fishing', ph:'dest/gulf',   art:'fish-tuna',     tone:'bronze',  updated:'2026-12-22', related:['first-strike','khaolak-longtail','family-half','phuket-lake'] },
+  { id:'phuket-parks',      slug:'phuket-fishing-parks',              dir:'fishing', ph:'tour/phuket-lake',   art:'fish-carp',     tone:'forest',  updated:'2026-12-22', related:['phuket-lake','bangkok-monsters','first-strike'] },
+  { id:'bungsamran',        slug:'bungsamran-fishing-park',           dir:'fishing', ph:'tour/bangkok-monsters',   art:'fish-catfish',  tone:'forest',  updated:'2026-12-22', related:['bangkok-monsters','phuket-lake'],
+    sources:[['Bungsamran Fishing Park', 'https://bungsamran.com/'], ['Thairath, 15 Oct 2026: flood at Bungsamran (in Thai)', 'https://www.thairath.co.th/news/local/central/2966465']] },
+  { id:'stingray',          slug:'giant-stingray-thailand', path:'fishing/stingray', dir:'fishing', ph:'dest/bangkok', art:'fish-ray', tone:'plum', updated:'2026-12-22', related:['bangkok-monsters','phuket-lake','khaosok-jungle'],
+    sources:[['Protected wildlife list 2024 (in Thai)', 'https://portal.dnp.go.th/DNP/FileSystem/download?uuid=3a572748-8a01-4516-8391-2b96bdc7724d.pdf'], ['Wildlife Conservation Act B.E. 2562 (2019)', 'https://portal.dnp.go.th/DNP/FileSystem/download?uuid=5de8b25b-4551-42f9-93a4-fed8fd1ba9ce.pdf'], ['Thai PBS, 2017: stingray tours stopped (in Thai)', 'https://www.thaipbs.or.th/news/content/263939']] },
   { id:'thailand-visa',     slug:'thailand-visa-2026-dtv-muay-thai',  dir:null,        art:'compass',       tone:'bronze',  updated:'2026-09-28', related:['mt-month','mt-fight','weight-reset'],
     sources:[['Thailand e-Visa — Ministry of Foreign Affairs', 'https://www.thaievisa.go.th/'], ['Thailand Digital Arrival Card (TDAC) — Immigration Bureau', 'https://tdac.immigration.go.th/'], ['Department of Consular Affairs — Ministry of Foreign Affairs of Thailand', 'https://consular.mfa.go.th/']] },
   { id:'thailand-by-month', slug:'thailand-for-men-by-month',         dir:null,        art:'globe',         tone:'espresso',updated:'2026-09-28', related:['bigame-day','golf-phuket','detox-samui','padi-ow'],
@@ -285,14 +272,14 @@ export const PRIVATE = { cur:'THB', tiers:[ { id:'weekend', price:29000 }, { id:
 // trips: [маршрут, half|full, время, цена за лодку для 1–4 гостей]. Каждый следующий гость — extraGuest.
 // Симиланы из прайса не выводим: это нацпарк, рыбалка там запрещена (см. споты).
 export const BOATS = {
-  season:'2026–27', extraGuest:1000,
+  season:'2026–27', extraGuest:700,
   boats:[
-    { id:'m1',  name:'M1 / M2', kind:'classic', guests:8,  size:'12 × 2.5 m', trips:[['coral','half','09:00–14:00',27800],['coral','full','09:00–17:00',29800],['racha-yai','full','09:00–17:00',31800],['racha-noi','full','08:30–17:30',39800]] },
-    { id:'m3',  name:'M3',      kind:'chair',   guests:8,  size:'13 × 3.8 m', trips:[['racha-yai','full','09:00–17:00',33800],['racha-noi','full','08:30–17:30',41800]] },
-    { id:'m5',  name:'M5',      kind:'deck',    guests:12, size:'14 × 4 m',   trips:[['racha-yai','full','09:00–17:00',39800],['racha-noi','full','08:30–17:30',47800]] },
-    { id:'m9',  name:'M9',      kind:'cabins',  guests:15, size:'23 × 4.5 m', trips:[['racha-yai','full','09:00–17:00',57800],['racha-noi','full','08:30–17:30',65800]] },
-    { id:'m10', name:'M10',     kind:'speed',   guests:5,  size:'',           trips:[['racha-yai','half','09:00–14:00',52000],['racha-noi','half','08:30–13:30',58000],['racha-yai','full','09:00–17:00',57800],['racha-noi','full','08:30–17:30',65800],['offshore','full','08:00–17:30',70000]] }
+    { id:'m1',  name:'M1 / M2', kind:'classic', guests:8,  size:'12 × 2.5 m', trips:[['coral','half','09:00–14:00',18800],['coral','full','09:00–17:00',20100],['racha-yai','full','09:00–17:00',21500],['racha-noi','full','08:30–17:30',25500]] },
+    { id:'m3',  name:'M3',      kind:'chair',   guests:8,  size:'13 × 3.8 m', trips:[['racha-yai','full','09:00–17:00',22800],['racha-noi','full','08:30–17:30',26900]] },
+    { id:'m5',  name:'M5',      kind:'deck',    guests:12, size:'14 × 4 m',   trips:[['racha-yai','full','09:00–17:00',26900],['racha-noi','full','08:30–17:30',30900]] },
+    { id:'m9',  name:'M9',      kind:'cabins',  guests:15, size:'23 × 4.5 m', trips:[['racha-yai','full','09:00–17:00',39000],['racha-noi','full','08:30–17:30',43100]] },
+    { id:'m10', name:'M10',     kind:'speed',   guests:5,  size:'',           trips:[['racha-yai','half','09:00–14:00',35100],['racha-noi','half','08:30–13:30',39200],['racha-yai','full','09:00–17:00',39000],['racha-noi','full','08:30–17:30',43100],['offshore','full','08:00–17:30',47300]] }
   ],
-  shared:{ route:'racha-yai', time:'09:00–16:30', guests:15, angler:4900, guest:3900 },
-  extras:[['guide',4000],['jig',3000],['reel',2000],['ac',6000],['transfer',[1000,3600]]]
+  shared:{ route:'racha-yai', time:'09:00–16:30', guests:15, angler:3300, guest:2600 },
+  extras:[['guide',2700],['jig',2000],['reel',1400],['ac',4000],['transfer',[700,2400]]]
 };

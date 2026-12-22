@@ -22,8 +22,7 @@ export const nouns = {
 };
 
 export const ui = {
-  fishmap:{ aria:'泰国地图：钓鱼区域与钓点' },
-  pay:{ cta:'刷卡支付 {p}% 定金', note:'通过 Stripe 安全支付，尾款在出海当天支付。', doneTitle:'定金已收到', doneText:'谢谢！工作时间内，礼宾顾问会在 15 分钟内确认日期并发送行程细节。', doneBack:'返回海钓' },
+  pay:{ cta:'刷卡支付', note:'通过 Stripe 安全支付。', doneTitle:'已收到付款', doneText:'谢谢！工作时间内，礼宾顾问会在 15 分钟内确认日期并发送行程细节。', doneBack:'返回海钓' },
   time:{ min:'{n} 分钟', h:'{n} 小时' },
   from:'起价', allYear:'全年', notFound:'页面不存在',
   suggest:['本站提供简体中文版', '切换'],
@@ -47,13 +46,13 @@ export const ui = {
     dirsTitle:'{n} 个*男士健康*方向', topLede:'起价参照 {date}的市场价格，不含机票。热门项目优先。', count:'显示 {n} 个，共 {m} 个' },
   meta:{ dirTitle:'{name}：全球 {n} 个男士项目 | ERKAK', dirDesc:'{short}共 {n} 个项目，英文礼宾服务，严选合作伙伴。',
     progTitle:'{title} · {where} · 起价 {price} | ERKAK', progDesc:'{short}时长 {dur}。起价 {price}。英文礼宾服务，严选合作伙伴，现可预约登记。',
-    tourTitle:'{title}：{where}钓鱼，起价 {price} | ERKAK', tourDesc:'{short}时长 {dur}，{group}。起价 {price}。含持证向导、接送、钓具和保险。',
+    tourTitle:'{title}：{where}钓鱼，起价 {price} | ERKAK', tourDesc:'{short}时长 {dur}，{group}。起价 {price}。提前 7 天可免费取消。',
     destTitle:'{title} | ERKAK', destDesc:'{name}：{n} 个男士项目，涵盖运动、健康管理、身心恢复与探险。英文礼宾服务。' },
   prog:{ fly:'抵达', flyVal:'{a} · 距目的地约 {t}', where:'地点', dur:'时长', when:'最佳时间', price:'价格', about:'项目介绍', plan:'行程安排', stage:'第 {n} 阶段', incl:'包含内容', inclNote:'具体内容和合作方以按您的日期出具的方案为准。不含机票。',
     best:'最佳时间', bestNote:'我们会根据天气、季节和合作方档期安排日期。', who:'适合人群', how:'服务流程', combine:'可以搭配', faq:'常见问题',
     waitNote:'该方向正在筹备上线。现在提交需求，可优先选择日期、享受早鸟价，并获得为您团队定制的项目。', waitCta:'优先登记', more:'该*方向*的更多项目' },
   quiz:{ back:'上一步', next:'下一步' },
-  fishing:{ segCta:'定制我的方案', map:{ allowed:'允许垂钓', banned:'禁止垂钓', aria:'安达曼海示意图：合法钓点与禁钓区', phuket:'普吉岛', thailand:'泰国', sea:'安达曼海', pier:'查龙码头' } },
+  fishing:{ segCta:'定制我的方案' },
   tour:{ group:'人数', format:'形式', why:'为什么选这种形式', species:'目标鱼种', day:'当天安排', incl:'费用包含', excl:'费用不含', where:'钓点', upsell:'可加选', deposit:'预付款', cancel:'取消政策', cancelVal:'提前 7 天免费取消', cta:'查询档期', relKicker:'相似行程', relTitle:'这些*也可能适合您*' },
   dest:{ programs:'项目数', dirs:'方向数', from:'起价', live:'现可预订', seasonKicker:'季节', season:'何时前往', accessKicker:'交通', access:'如何抵达', listKicker:'项目', listTitle:'{name}：*可以体验的一切*', why:'为什么选择{name}', days:'安排几天合适', faqTitle:'{name}常见问题' },
   faq:{ kicker:'常见问题' },
@@ -68,8 +67,7 @@ export const client = {
   failTitle:'还差一步', failText:'请通过 WhatsApp 或 Telegram 发送需求，内容已为您填好。',
   planSummary:'多项目组合行程', planAdd:'加入行程', planAdded:'已加入行程', planRemove:'从行程中移除',
   livePeak:'{list}正值旺季', liveGood:'可钓{list}', liveFresh:'淡水垂钓季', liveCalm:'海况平稳', liveMonsoon:'季风期，择机出海',
-  allowed:'允许垂钓', banned:'禁止垂钓', spotRun:'航程', spotFish:'鱼种', spotHow:'钓法', spotCta:'我想去这里',
-  payCancel:'支付未完成或已取消。您也可以提交需求，礼宾顾问会发送支付链接。', consentText:'是否允许分析类 Cookie？它们帮助我们了解网站哪里需要改进。', consentOk:'允许', consentNo:'暂不', consentLink:'Cookie 设置'
+    payCancel:'支付未完成或已取消。您也可以提交需求，礼宾顾问会发送支付链接。', consentText:'允许使用 Cookie 统计访问情况吗？', consentOk:'允许', consentNo:'拒绝', consentLink:'Cookie 设置'
 };
 
 export const goals = {

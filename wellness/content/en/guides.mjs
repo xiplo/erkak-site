@@ -107,23 +107,23 @@ export default {
     blocks:[
       ['p', 'The biggest mistake tourists make in Phuket is buying a “Similan fishing trip” or a “Phi Phi fishing trip”. These islands are marine national parks, and fishing there is banned. It isn’t only the captain who is liable: under Thailand’s national parks law, anglers themselves also face fines and legal liability. Here is where you can fish legally, when to go and what it costs.'],
       ['h2', 'Where fishing is banned'],
-      ['p', 'All fishing is banned year-round in Thailand’s marine national parks, including catch & release. Around Phuket, that means:'],
+      ['p', 'All fishing is banned in Thailand’s national parks all year round, even if you release the fish. Around Phuket, that means:'],
       ['ul', [
         '**Similan Islands**, including Koh Bon and Koh Tachai.',
         '**Surin** and Richelieu Rock.',
         '**Phi Phi** (Hat Noppharat Thara – Mu Ko Phi Phi National Park), including Bamboo Island and the “4 Islands”.',
         '**Mu Ko Lanta**: Koh Rok, Koh Haa, Hin Daeng and Hin Muang.',
-        '**Shark Point and Anemone Reef**, a marine sanctuary since 1992.'
+        '**Racha Yai and Racha Noi**: not a national park, but since March 2023 you can’t fish between the shore and the outer edge of the reef.'
       ]],
-      ['p', 'If an operator promises fishing in any of these places, that’s your cue not to book. A legal route always stays outside the parks.'],
+      ['p', 'If an operator promises fishing in any of these places, that’s your cue not to book. A legal route always stays outside the parks. The bans and fines are in our [guide to the rules](../fishing-rules-thailand/), and the main zones are marked on the [map](../../fishing/map/).'],
       ['h2', 'Where you can fish legally'],
       ['table', { head:['Spot', 'Getting there', 'What you catch', 'When'], rows:[
-        ['Racha Yai', '30–45 minutes from Chalong', 'Barracuda, mackerel, snapper, grouper', 'Year-round, best November–April'],
-        ['Racha Noi', 'about an hour', 'GT, yellowfin tuna, wahoo, amberjack', 'November–May'],
+        ['Beyond the Racha Yai reef', '30–45 minutes from Chalong', 'Barracuda, mackerel, wahoo, trevally', 'Best November–April'],
+        ['Beyond the Racha Noi reef', 'about an hour', 'GT, yellowfin tuna, wahoo, amberjack', 'November–May'],
         ['Shelf and FADs', '1.5–2.5 hours', 'Sailfish, marlin, wahoo, mahi-mahi', 'November–April'],
         ['Khao Lak FADs', 'from Tap Lamu pier', 'Mahi-mahi, wahoo, GT, sailfish', 'November–April, strictly outside the park boundary'],
         ['Phang Nga Bay', 'from Bang Rong', 'Barracuda, trevally, grouper', 'Year-round, the monsoon backup plan'],
-        ['Cheow Lan (Khao Sok)', '2.5 hours by road', 'Snakehead, hampala barb', 'Year-round, only with local boatmen']
+        ['Phuket fishing parks', 'Chalong and Rawai, about 30 minutes from Patong', 'Arapaima, Mekong catfish, Siamese carp', 'Year-round']
       ] }],
       ['h2', 'Seasons'],
       ['p', 'The Andaman Sea runs on the monsoon. November to April is the dry season: the sea is calm and long runs out to the shelf are possible. From May to October the southwest monsoon blows: waves reach 2–3 meters, offshore trips are often canceled, and sheltered spots and freshwater take over.'],
@@ -136,18 +136,19 @@ export default {
         '**Mackerel**: October to April, peaking November–January.'
       ]],
       ['h2', 'How much fishing in Phuket costs'],
+      ['p', 'Market prices, collected from captains’ websites on December 21–22, 2026.'],
       ['table', { head:['Format', 'Price, THB', 'Notes'], rows:[
-        ['Group trip', '2,300–2,900 per person', 'Large boats for 15–40 people, bottom fishing'],
-        ['Private boat for a day', '12,500–20,000 per boat', 'A longtail or small boat, 4–6 people'],
-        ['Speedboat for a day', '21,000–24,000 per boat', 'Faster to the distant spots'],
-        ['44 ft sportfisher', 'about 69,000 per boat', 'Big game, up to six anglers, professional crew'],
-        ['Overnight trip', 'from 59,000 per boat', 'Shelf and FADs, two days']
+        ['Seat on a shared boat', '1,700–3,000 per person', 'Racha Yai, usually 10–40 people, bottom fishing'],
+        ['Private boat for a day', '12,000–43,000 per boat', 'Mostly around 20,000; the price is usually for 1–4 guests'],
+        ['Speedboat for a day', '22,000–54,000 per boat', 'Faster to the distant spots'],
+        ['Sportfisher for a day', '31,000–77,000 per boat', 'Big fish, fighting chair, crew'],
+        ['Two days and a night', '46,000–83,000 per boat', 'Cabins, fishing at dawn']
       ] }],
-      ['p', 'The price difference comes down to the boat, the tackle and the crew. A cheap group trip is a boat ride with a rod. Trophy fishing takes a sportfisher, serious tackle and a skipper who knows where the fish are today.'],
+      ['p', 'The price difference comes down to the boat, the tackle and the crew. A shared trip is a boat ride with a rod. A trophy takes serious tackle and a captain who knows where the fish are today. We’ve compared other regions in our [price guide](../fishing-thailand-prices/).'],
       ['h2', 'How to check a boat before you pay'],
       ['ul', [
         'A TAT tour operator license and a contract with your name and date.',
-        'A licensed Thai guide on board: this is a legal requirement.',
+        'A Thai guide with a license: foreigners aren’t allowed to do this job.',
         'Passenger insurance and a life jacket for everyone.',
         'The route on a map, with every spot outside the national parks.',
         'Tackle suited to the target fish: reels, braid, lures.',
@@ -158,9 +159,247 @@ export default {
     ],
     faq:[
       ['Can you fish in the Similan Islands?', 'No. The Similan Islands are a national park, and fishing there is banned year-round, including around Koh Bon and Koh Tachai. Offering such a trip is against the law.'],
-      ['Do tourists need a fishing license?', 'For sea fishing from a licensed vessel, tourists don’t need a separate license: the operator handles the paperwork for the trip. On reservoirs and other freshwater, the rules depend on the location, and we check them for your date.'],
+      ['Do tourists need a fishing license?', 'We have not found a separate license for tourists, either in the fisheries law or on official websites. The company, the guide and the boat do need papers. There’s more in our [guide to the rules](../fishing-rules-thailand/).'],
       ['When is the best season for sailfish?', 'Sailfish are caught year-round, with a peak from December to March, when the sea is calm and long offshore runs are possible.'],
       ['Can I keep my catch?', 'Sailfish and marlin are always released. You can keep a reasonable amount of tuna, wahoo, mahi-mahi and barracuda: a restaurant by the pier will cook your catch the same evening.']
+    ]
+  },
+
+  'fishing-rules':{
+    title:'Fishing rules in Thailand: *license, bans and fines*',
+    metaTitle:'Do you need a fishing license in Thailand? Rules | ERKAK',
+    desc:'Fishing license for tourists, no-fishing zones, protected fish, the spawning season and the fines you can face in Thailand. With links to the laws.',
+    read:'7 min read',
+    blocks:[
+      ['p', '**In short:** we have not found a separate license for a tourist with a rod. But in national parks you can’t fish at all, the reefs of the Racha islands have a ban of their own, and several fish are protected nationwide. Here you’ll find only the rules that affect a visitor. Checked on December 22, 2026.'],
+      ['h2', 'Do you need a license?'],
+      ['p', 'We read the fisheries law with its 2025 amendments and the official websites. They mention no license that a tourist has to buy. But we have not found a direct statement that “no license is needed” either, so we’re telling you exactly how it stands. The people who take you out are the ones who need papers.'],
+      ['table', { head:['Where you fish', 'What you need', 'What the organizer needs'], rows:[
+        ['At sea, from a boat', 'We have not found any separate papers', 'A tour company license, a licensed guide, a boat permitted to carry anglers'],
+        ['Fishing park', 'A park ticket', 'The park has its own rules'],
+        ['River or lake', 'A rod is allowed; a longline in spawning season is not', 'A guide or a local boatman'],
+        ['National park', 'No fishing', 'No fishing']
+      ] }],
+      ['p', 'Only Thai citizens can work as guides in Thailand. In May 2026 a foreigner was detained in Chalong Bay while taking tourists fishing for 3,000 THB per person.'],
+      ['h2', 'Where you can’t fish'],
+      ['p', 'In national parks all fishing is banned, even if you release the fish right away. You can’t enter with tackle either. The ban covers the Similans, Surin, Phi Phi, Koh Hong, Mu Ko Lanta, Ang Thong, Koh Chang, Koh Samet and other parks. The main zones are marked in red on the [map](../../fishing/map/).'],
+      ['table', { head:['Offense', 'Penalty under the law'], rows:[
+        ['Fishing in a national park', 'Up to 5 years in prison or a fine of up to 500,000 THB, or both'],
+        ['Tackle inside a national park', 'A fine of up to 10,000 THB'],
+        ['Fishing over the reef at the Racha islands', 'Up to 2 years in prison or a fine of up to 200,000 THB, or both'],
+        ['Fishing for a protected species anywhere', 'Up to 10 years in prison or a fine of up to 1,000,000 THB, or both']
+      ] }],
+      ['p', 'These are the maximums; the court decides. Your tackle and the boat can be seized. Tourists are held liable just like the captain: in 2019 six people were detained near the Similans with 46.5 kg of fish, and two of them had come from Italy.'],
+      ['h2', 'The Racha islands'],
+      ['p', 'This isn’t a national park, but since March 2023 you can’t fish at Racha Yai and Racha Noi between the shore and the outer edge of the reef. You can’t anchor there either: boats tie up to mooring buoys. The rule is set to run for five years. Beyond the reef, in deep water, trolling and jigging are not banned.'],
+      ['h2', 'Which fish are protected'],
+      ['ul', [
+        '**Giant freshwater stingray.** Tours for it are illegal; [the details are here](../../fishing/stingray/).',
+        '**Manta and mobula rays.**',
+        '**Sharks:** whale shark, leopard shark and every species of hammerhead. The penalty for a whale shark is harsher: 3 to 15 years in prison or a fine of 300,000 to 1,500,000 THB, or both.',
+        '**Sawfish.**'
+      ]],
+      ['p', 'These are the ones you might come across while fishing; the official list is longer. If you hook one by accident, release it at once and don’t bring it on board for a photo. Sailfish, marlin, GT, mahseer and Mekong catfish are not on the list. We release sailfish and marlin all the same.'],
+      ['h2', 'Spawning season on rivers and lakes'],
+      ['table', { head:['When', 'Where'], rows:[
+        ['May 16 – August 15', '33 provinces: Phuket, Phang Nga, Krabi, Surat Thani, Kanchanaburi and others'],
+        ['June 1 – August 31', '39 provinces: Bangkok, Chonburi, Chachoengsao and others'],
+        ['September 1 – November 30', '5 provinces in the south']
+      ] }],
+      ['p', 'A rod and hook are allowed in these months. Longlines are banned, and so is snagging, which means hooking a fish in the side. The fine is from 5,000 to 50,000 THB or five times the value of the catch. Fishing parks stay open all year.'],
+      ['h2', 'From the shore and from piers'],
+      ['p', 'We have not found a general ban on fishing from the shore with a rod. There definitely is one inside national parks, for example on the Sirinat beaches in the northwest of Phuket. Some piers have signs of their own, so take a look at them.'],
+      ['h2', 'What to ask before you pay'],
+      ['ul', [
+        'The tour company’s license number.',
+        'The spots on a map: every one should be outside the parks.',
+        'Who the guide is and whether they have a license.',
+        'Whether there’s insurance, and a life jacket for everyone.',
+        'What happens in bad weather: another day or a refund.'
+      ]],
+      ['callout', 'We’re not lawyers, and the translations of Thai laws are unofficial. For anything serious, ask a Thai lawyer. If you find a mistake, write to us and we’ll fix it.']
+    ],
+    faq:[
+      ['Who gets fined, the tourist or only the captain?', 'It can be both. In 2022 at Phi Phi, both a foreign guest and the boat’s captain were charged.'],
+      ['Can you catch and release in a national park?', 'No. The law bans the catching itself, not just taking fish away.'],
+      ['Is spearfishing legal in Thailand?', 'Not in national parks. We couldn’t confirm whether it’s allowed anywhere else, so we don’t organize it.'],
+      ['Is fishing on Cheow Lan Lake legal?', 'The lake is in Khao Sok National Park, and we have not found any official permission to fish there. Before you pay, we ask the park office about your date.']
+    ]
+  },
+
+  'fishing-prices-th':{
+    title:'How much fishing in Thailand costs: *prices by region*',
+    metaTitle:'Fishing in Thailand: prices 2026–27, sea and lakes | ERKAK',
+    desc:'What a shared seat, a private boat, a night at sea and a day at a lake cost: Phuket, Khao Lak, Krabi, Samui, Pattaya, Hua Hin, Bangkok.',
+    read:'6 min read',
+    blocks:[
+      ['p', '**In short:** a seat on a shared boat costs from 1,300 to 3,000 THB, a private boat for a day mostly from 8,000 to 30,000 THB, and half a day at a lake from 1,290 THB. We collected the prices from the websites of captains and parks on December 21–22, 2026. These are market prices, not our own price list.'],
+      ['h2', 'Sea: private and shared boats'],
+      ['table', { head:['Where', 'Seat on a shared boat, THB', 'Private boat for a day, THB'], rows:[
+        ['Phuket', '1,700–3,000', '12,000–43,000'],
+        ['[Khao Lak](../../fishing/khao-lak/)', '—', 'longtail 5,500–8,500, speedboat 26,500–33,000'],
+        ['[Krabi](../../fishing/krabi/)', '—', '12,800–22,000, offshore trip 25,000–35,000'],
+        ['[Koh Samui](../../fishing/koh-samui/)', '1,450–1,800', '10,500–15,000, yacht from 29,900'],
+        ['Koh Phangan and Koh Tao', '—', 'Phangan 5,000–10,000, Tao 18,500'],
+        ['[Pattaya](../../fishing/pattaya/)', '2,500', '8,000–22,000, yacht from 25,000'],
+        ['Samae San and Rayong', '—', '3,500–8,000'],
+        ['[Hua Hin and Cha-am](../../fishing/hua-hin/)', '2,500–2,600', 'half day 6,000–9,800, full day 7,500'],
+        ['Koh Chang', '1,300', '3,000–11,000']
+      ] }],
+      ['p', 'Within one port, the difference is the boat itself. A wooden boat with a canopy and a sportfisher with a fighting chair for marlin can sit side by side, and one costs several times more than the other.'],
+      ['h2', 'Big game and a night at sea'],
+      ['table', { head:['Trip', 'Price per boat, THB'], rows:[
+        ['Sportfisher for a day, Phuket', '31,000–77,000'],
+        ['Two days and a night, Phuket', '46,000–83,000'],
+        ['24 hours at sea, Pattaya', '26,000–38,000']
+      ] }],
+      ['h2', 'Lakes and fishing parks'],
+      ['table', { head:['Where', 'Half day, THB', 'Full day, THB'], rows:[
+        ['[Phuket, three parks](../phuket-fishing-parks/)', '2,500', '3,100–4,500'],
+        ['Krabi', '1,290', '1,990'],
+        ['Koh Samui', '3,800–4,500', '7,000–7,500'],
+        ['Pattaya', '2,500', '1,400–3,900'],
+        ['Hua Hin and Cha-am', '2,200–3,800', '2,800–7,700'],
+        ['[Bungsamran near Bangkok](../bungsamran-fishing-park/)', '—', '6,000, night 6,500'],
+        ['Palm Tree Lagoon, Ratchaburi', '—', '4,500–5,500']
+      ] }],
+      ['p', 'This is usually the price for one angler, with a rod and bait. At Samui Fishing Club the price covers two people. Prices come from different parks and captains, so half a day in one place can cost more than a full day in another.'],
+      ['h2', 'What costs extra'],
+      ['ul', [
+        '**Guests beyond four.** Many boats quote their price for 1–4 people.',
+        '**Transfers.** In Phuket they’re often included from Patong, Kata, Karon and Chalong. From areas farther away you pay extra.',
+        '**An English-speaking guide, an electric reel, jigging lures.**',
+        '**Arapaima.** Bungsamran and Samui charge separately for it, and it’s expensive.'
+      ]],
+      ['h2', 'How not to overpay'],
+      ['ul', [
+        'If you’re alone or there are two of you, take a seat on a shared boat.',
+        'If there are four of you, work out what a private boat would cost. In Pattaya and Samae San it can cost no more than four seats on a shared one. Just check whether tackle and food are included.',
+        'Compare what’s included, not just the price: lunch, tackle, transfers, insurance.',
+        'A cheap “Similan fishing trip” is a reason to say no: [fishing is banned there](../fishing-rules-thailand/).'
+      ]],
+      ['h2', 'What our price includes'],
+      ['p', 'Our prices are public: [Phuket boats](../../fishing/prices/) and [all tours](../../fishing/#tours). They include the concierge’s work: we find the boat for your fish and date, arrange everything in your language, and refund your money if the captain cancels the trip because of the weather. If a shared boat is enough for you, we’ll tell you so.']
+    ],
+    faq:[
+      ['Is the price per person or per boat?', 'A private boat is priced for the whole boat, usually for up to four guests. A shared boat is priced per person.'],
+      ['Do I need to pay a deposit?', 'Almost everywhere, yes: from 1,000 THB to half the price. Ask whether you’ll get it back if the captain cancels the trip.'],
+      ['Why do some boats cost three times as much?', 'Because of the size, the engine, the tackle and the crew. For a first trip, a simple boat is enough. For marlin and sailfish you need a sportfisher.']
+    ]
+  },
+
+  'phuket-parks':{
+    title:'Phuket fishing parks: *prices and which one to choose*',
+    metaTitle:'Phuket fishing parks: prices, lakes, arapaima | ERKAK',
+    desc:'Phuket fishing parks compared: half-day, full-day and evening prices, fish, kids and what the ticket includes. Arapaima, Mekong catfish, Siamese carp.',
+    read:'5 min read',
+    blocks:[
+      ['p', 'Phuket has lakes stocked with arapaima, Mekong catfish and Siamese carp. You don’t need the sea, waves don’t get in the way, and the fish are bigger than on most sea trips. We compared four parks from their websites as of December 22, 2026.'],
+      ['h2', 'Prices and hours'],
+      ['table', { head:['Park', 'Half day, THB', 'Full day, THB', 'Evening, THB', 'Closed'], rows:[
+        ['Chalong Fishing Park, Rawai', '2,500', '3,100', '—', 'Sunday'],
+        ['Phuket Monster, Rawai', '2,500', '4,500; 7,800 for two', '4,500', 'Ask about Sunday'],
+        ['Arapaima Fishing Park, Chalong', '2,500', '4,000; 8,000 for two', '3,500, book ahead', 'Ask about Sunday'],
+        ['AC’s, Thalang', 'not published', 'not published', '—', 'Open every day']
+      ] }],
+      ['p', 'Prices are for one angler. At the first three parks they include rods, bait and a helper. Getting there is extra.'],
+      ['h2', 'Which one to choose'],
+      ['ul', [
+        '**You’re going for arapaima**: Arapaima Fishing Park or Phuket Monster.',
+        '**You want a full day at a low price**: Chalong, where a full day is cheapest.',
+        '**You don’t like the heat**: Monster and Arapaima have evening sessions.',
+        '**You’re staying in the north of the island**: AC’s is closer, but ask about the price first.',
+        '**You’re bringing kids**: check the age rules. At Chalong, children under ten can’t fish, and those aged 10 to 12 get 50% off.'
+      ]],
+      ['h2', 'Rules at the lakes'],
+      ['ul', [
+        'Fish are released. At Arapaima, photos are taken right in the water.',
+        'Chalong and Monster give you two rods per person; at Arapaima, a single angler gets three.',
+        '**Chalong is the strictest:** barbless hooks only, no trebles or lures. You can’t share a rod or bring food, and your own tackle will be checked.',
+        'We couldn’t find rules for Monster or AC’s, so ask when you book.'
+      ]],
+      ['h2', 'The fish you’ll meet'],
+      ['p', '**Arapaima** come from the Amazon. They breathe air, so they keep showing at the surface. **Mekong catfish** pull long and hard; they’re a test of stamina. **Siamese carp** are wary, and you wait for them over groundbait.'],
+      ['h2', 'When to go'],
+      ['p', 'Any month. Lakes come in handiest from May to October, when the sea is rough and the boats stay in. Mornings are cooler, so people book the first half of the day more often.'],
+      ['callout', 'Don’t feel like calling around? On our [Arapaima Lake](../../fishing/phuket-lake/) tour we choose the park, book your place and drive you there and back.']
+    ],
+    faq:[
+      ['Do I need any experience?', 'No. A helper sets up the tackle, casts and shows you how to play the fish.'],
+      ['Can I keep the fish?', 'No, big fish are released.'],
+      ['Half a day or a full day?', 'For a first try, half a day is enough: that’s four to five hours. For a big arapaima, a full day is better.']
+    ]
+  },
+
+  'bungsamran':{
+    title:'Bungsamran Fishing Park: *is it open*, prices and how to get there from Bangkok',
+    metaTitle:'Bungsamran Fishing Park: open now? Prices 2026–27 | ERKAK',
+    desc:'Flooding closed Bungsamran in October 2026. Is it open now, what does a day for Mekong catfish cost, how to get there from Bangkok, and where else to go.',
+    read:'5 min read',
+    blocks:[
+      ['p', '**As of December 22, 2026**, the park’s Google Maps listing shows it as open around the clock; the park confirmed those hours in November. We have not found any news of the reopening itself, so call them before you go. We only take our own guests there after a call.'],
+      ['h2', 'What happened in October'],
+      ['p', 'By mid-October the park had been under water for almost four weeks. The walkways, bungalows and restaurant were flooded, and the owner closed the park. More than 300 gar, two to three meters long, got out of the lakes, and at that point only 40–50 had been recovered.'],
+      ['h2', 'The address: it’s no longer in Bangkok'],
+      ['p', 'The old lake in the city is no longer open. The new Bungsamran opened in March 2017 in Bang Nam Priao district, Chachoengsao province. It’s 35 km from Suvarnabhumi Airport and about an hour and a half by taxi from Bangkok. Show the driver the spot on the [map](../../fishing/map/#s-bungsamran), not the name.'],
+      ['h2', 'How much it costs'],
+      ['table', { head:['Ticket', 'Price, THB', 'What’s included'], rows:[
+        ['Big fish, day: 08:00–20:00', '6,000', 'Tackle, bait, a guide for 8 hours'],
+        ['Big fish, night: 20:00–08:00', '6,500', 'The same'],
+        ['Second person', '+2,000', 'On the same ticket'],
+        ['Predators and arapaima, daytime only', '15,000', 'Fresh bait'],
+        ['Your own tackle, lure fishing', '8,000', 'Ticket from 06:00 to 18:00'],
+        ['Bungalow', '1,000–5,000', 'For one session']
+      ] }],
+      ['p', 'These are the park’s own prices for foreign guests, taken from its website. Transport isn’t included.'],
+      ['h2', 'What you fish for'],
+      ['p', 'The main fish here is the Mekong catfish. Siamese carp and Chao Phraya catfish live in the same lake. Arapaima, gar and redtail catfish come with the predator ticket.'],
+      ['h2', 'Park rules'],
+      ['ul', [
+        'One rod per person, no sharing.',
+        'You can’t bring your own food, drinks or bait.',
+        'Big fish are released. Small ones, such as tilapia, you can buy.'
+      ]],
+      ['h2', 'On your own or with us'],
+      ['p', '**On your own** is cheaper: a taxi there and back plus the ticket. Call the park in advance and arrange the ride back with the driver. **With us**, the hotel transfer, the ticket and a guide come in one price. If the park closes, we’ll suggest another lake or refund your money. See [Bangkok Monsters](../../fishing/bangkok-monsters/).'],
+      ['h2', 'Where to go if it’s closed'],
+      ['ul', [
+        '**Pilot 111**, about an hour from Bangkok. Snakehead and barramundi, lures and fly only.',
+        '**Palm Tree Lagoon** in Ratchaburi, up to two hours. Arapaima and Siamese carp, a guide all day.',
+        '**Giant Bang Len**, about an hour and a half. Mekong catfish and carp, with bungalows by the water.'
+      ]]
+    ],
+    faq:[
+      ['Is it suitable for beginners?', 'Yes. The guide sets up the tackle, puts out the groundbait and helps you land the fish.'],
+      ['Day or night?', 'It’s cooler at night, and the price is almost the same. In the daytime, getting there and taking photos is easier.'],
+      ['Can I fit it in before my flight?', 'Yes, if you fly late in the evening: it’s 35 km to Suvarnabhumi. Leave extra time for traffic.']
+    ]
+  },
+
+  'stingray':{
+    title:'Giant stingray in Thailand: *why we dropped this tour*',
+    metaTitle:'Giant stingray fishing in Thailand: why it’s banned | ERKAK',
+    desc:'The giant freshwater stingray is protected by law, even if you release it. The penalties, what happened to the Mae Klong tours, what to fish for instead.',
+    read:'3 min read',
+    blocks:[
+      ['p', 'We used to offer giant stingray fishing on the Mae Klong River. Then we checked the law and took the tour off sale. This stingray is protected, and “catch and release” doesn’t change that.'],
+      ['h2', 'What the law says'],
+      ['p', 'The giant freshwater stingray is on Thailand’s official list of protected animals. Hunting them is illegal, and the law counts both catching and luring as hunting. The penalty is up to 10 years in prison or a fine of up to 1,000,000 THB, or both.'],
+      ['p', 'Samut Songkhram province, where the Mae Klong flows, has also had its own ban on stingray fishing since 2010.'],
+      ['h2', 'What happened to the tours'],
+      ['p', 'In June 2017 four people were detained for taking foreigners out to fish for stingray. They explained that they released the fish after a photo. The Department of Fisheries called such tours illegal.'],
+      ['h2', 'What to fish for instead'],
+      ['ul', [
+        '**Mekong catfish and Siamese carp**: [Bangkok Monsters](../bangkok-monsters/), about an hour and a half from the city.',
+        '**Arapaima**: [Phuket’s fishing parks](../phuket-lake/), a half-day trip.',
+        '**Sailfish and marlin**: [a sportfisher from Chalong](../bigame-day/), best from December to March.'
+      ]],
+      ['callout', 'If someone offers you a stingray tour, now you know what the risk is. The main protected fish are listed in our [guide to the rules](../../guides/fishing-rules-thailand/).']
+    ],
+    faq:[
+      ['What if I take a photo and let it go?', 'That’s an offense too. The law bans the very act of catching or luring it.'],
+      ['What does a tourist risk?', 'The law makes no exception for tourists: whoever does the fishing is liable.'],
+      ['Can you fish for other rays?', 'Manta and mobula rays are protected too. We don’t run any tours for rays at all.']
     ]
   },
 

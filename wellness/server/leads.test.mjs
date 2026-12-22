@@ -64,6 +64,14 @@ test('заявка с сайта приходит в группу', async () => 
   assert.equal((await (await fetch(BASE + '/api/health')).json()).telegram, true);
 });
 
+test('в карточке заявки — кому звонить по этому туру', async () => {
+  fs.writeFileSync(path.join(TMP, 'partners.json'), JSON.stringify({ 'pro-gt': ['Лодка А · 21 000 ฿ · +66 1', 'Лодка <Б>'] }));
+  const id = (await lead({})).data.id, m = await saw('sendMessage', b => b.text.includes(`Заявка #${id}`));
+  assert.match(m.body.text, /Кому звонить<\/b>\n• Лодка А · 21 000 ฿ · \+66 1\n• Лодка &lt;Б&gt;$/);
+  const other = (await lead({ tour: 'bigame-day' })).data.id;
+  assert.doesNotMatch((await saw('sendMessage', b => b.text.includes(`Заявка #${other}`))).body.text, /Кому звонить/);
+});
+
 test('tg-resend досылает заявки, которые не дошли, с датой получения', async () => {
   db.prepare("insert into leads (type, tour, contact, lang, created_at) values ('waitlist', 'sober-retreat', '@old', 'ru', strftime('%Y-%m-%dT%H:%M:%fZ','now','-30 days'))").run();
   const r = await cli(['tg-resend']);
