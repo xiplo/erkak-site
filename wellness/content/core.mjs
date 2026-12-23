@@ -271,10 +271,11 @@ export const PRIVATE = { cur:'THB', tiers:[ { id:'weekend', price:29000 }, { id:
 // ── Цены лодок на Пхукете, сезон 2026–27 (прайс оператора, THB). Страница /fishing/prices/ ──
 // trips: [маршрут, half|full, время, цена за лодку для 1–4 гостей]. Каждый следующий гость — extraGuest.
 // Симиланы из прайса не выводим: это нацпарк, рыбалка там запрещена (см. споты).
+// Коралловый остров отдельной лодкой не продаём (решение владельца, 23.12.2026): туда — только тур family-half.
 export const BOATS = {
   season:'2026–27', extraGuest:700,
   boats:[
-    { id:'m1',  name:'M1 / M2', kind:'classic', guests:8,  size:'12 × 2.5 m', trips:[['coral','half','09:00–14:00',18800],['coral','full','09:00–17:00',20100],['racha-yai','full','09:00–17:00',21500],['racha-noi','full','08:30–17:30',25500]] },
+    { id:'m1',  name:'M1 / M2', kind:'classic', guests:8,  size:'12 × 2.5 m', trips:[['racha-yai','full','09:00–17:00',21500],['racha-noi','full','08:30–17:30',25500]] },
     { id:'m3',  name:'M3',      kind:'chair',   guests:8,  size:'13 × 3.8 m', trips:[['racha-yai','full','09:00–17:00',22800],['racha-noi','full','08:30–17:30',26900]] },
     { id:'m5',  name:'M5',      kind:'deck',    guests:12, size:'14 × 4 m',   trips:[['racha-yai','full','09:00–17:00',26900],['racha-noi','full','08:30–17:30',30900]] },
     { id:'m9',  name:'M9',      kind:'cabins',  guests:15, size:'23 × 4.5 m', trips:[['racha-yai','full','09:00–17:00',39000],['racha-noi','full','08:30–17:30',43100]] },

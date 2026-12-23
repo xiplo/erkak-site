@@ -24,7 +24,6 @@ export default {
   "speed": "Ikki motorli tezyurar kater · ochiq dengizga chiqish"
  },
  "routes": {
-  "coral": "Koral",
   "racha-yai": "Racha Yai",
   "racha-noi": "Racha Noi",
   "offshore": "Ochiq dengiz (drop-off)"
@@ -44,7 +43,7 @@ export default {
   "Qutqaruv nimchalari va baxtsiz hodisadan sugʻurta.",
   "Kata, Karon, Patong va Chalong mehmonxonalaridan borib-kelish transferi. Rawai va boshqa hududlar — oldindan soʻrang."
  ],
- "note": "Barcha chiqishlar Chalong pirsidan. Koralda faqat tubdan ovlanadi. Odatda orolga tushilmaydi. Ov kafolatlanmaydi.",
+ "note": "Barcha chiqishlar Chalong pirsidan. Odatda orolga tushilmaydi. Ov kafolatlanmaydi.",
  "extrasTitle": "Qoʻshimcha",
  "extras": {
   "guide": "Ingliz yoki xitoy tilida soʻzlashuvchi gid",

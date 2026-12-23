@@ -3,7 +3,7 @@ export default {
  "home": {"badge": "Phuket · Saison 2026–27", "title": "Angeln auf Phuket — *Boote ab {min}*", "lede": "Privates Boot mit Kapitän und Crew für 1–4 Gäste, Hoteltransfer, Ausrüstung und Mittagessen. Geteilte Ausfahrt ab {shared} pro Person.", "cta": "Bootspreise ansehen"},
  "crumb": "Preise",
  "metaTitle": "Angeln auf Phuket – Preise 2026–27: Boote ab {min} | ERKAK",
- "metaDesc": "Private Angelboote auf Phuket: Coral Island, Racha Yai, Racha Noi, Offshore. Ab {min} pro Boot für 1–4 Gäste, geteilte Ausfahrt ab {shared}.",
+ "metaDesc": "Private Angelboote auf Phuket: Racha Yai, Racha Noi, Offshore. Ab {min} pro Boot für 1–4 Gäste, geteilte Ausfahrt ab {shared}.",
  "title": "Angeln auf Phuket: *Bootspreise 2026–27*",
  "lede": "Privates Boot mit Kapitän und Crew ab {min} pro Boot für 1–4 Gäste, jeder weitere Gast {extra}. Abfahrt am Chalong Pier, Hoteltransfer, Ausrüstung und Mittagessen inklusive. Nennen Sie uns Ihr Datum – wir bestätigen Boot und Preis.",
  "termsTitle": "So buchen Sie",
@@ -24,7 +24,6 @@ export default {
   "speed": "Zweimotoriges Speedboot · Offshore-Touren"
  },
  "routes": {
-  "coral": "Coral Island",
   "racha-yai": "Racha Yai",
   "racha-noi": "Racha Noi",
   "offshore": "Offshore Drop-off"
@@ -44,7 +43,7 @@ export default {
   "Schwimmwesten und Unfallversicherung.",
   "Hoteltransfer hin und zurück: Kata, Karon, Patong, Chalong. Rawai und andere Orte – bitte vorher fragen."
  ],
- "note": "Abfahrt immer am Chalong Pier. Bei Coral Island nur Grundangeln. Standardmäßig kein Landgang. Kein Fang garantiert.",
+ "note": "Abfahrt immer am Chalong Pier. Standardmäßig kein Landgang. Kein Fang garantiert.",
  "extrasTitle": "Extras",
  "extras": {
   "guide": "Englisch- oder chinesischsprachiger Guide",

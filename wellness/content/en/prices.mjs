@@ -3,7 +3,7 @@ export default {
  "home": {"badge": "Phuket · 2026–27 season", "title": "Phuket fishing trips — *boats from {min}*", "lede": "A private boat with captain and crew for 1–4 guests, hotel transfer, gear and lunch. Shared trips from {shared} per person.", "cta": "See boat prices"},
  "crumb": "Prices",
  "metaTitle": "Phuket Fishing Trip Prices 2026–27: Boats from {min} | ERKAK",
- "metaDesc": "Phuket boat prices from {min} for 1–4 guests: Coral Island, Racha Yai, Racha Noi, offshore. Shared trips from {shared}. Transfer, gear and lunch included.",
+ "metaDesc": "Phuket boat prices from {min} for 1–4 guests: Racha Yai, Racha Noi, offshore. Shared trips from {shared}. Transfer, gear and lunch included.",
  "title": "Phuket fishing trips: *boat prices 2026–27*",
  "lede": "A private boat with captain and crew from {min} per boat for 1–4 guests; each additional guest {extra}. Departures from Chalong Pier, hotel transfer, gear and lunch included. Send us your date and we will confirm the boat and price.",
  "termsTitle": "How to book",
@@ -24,7 +24,6 @@ export default {
   "speed": "Twin-engine speedboat · offshore trips"
  },
  "routes": {
-  "coral": "Coral Island",
   "racha-yai": "Racha Yai",
   "racha-noi": "Racha Noi",
   "offshore": "Offshore drop-off"
@@ -44,7 +43,7 @@ export default {
   "Life jackets and accident insurance.",
   "Return hotel transfer for Kata, Karon, Patong and Chalong. Rawai and other areas — ask first."
  ],
- "note": "All trips depart from Chalong Pier. Coral Island trips offer bottom fishing only. No island landing by default. Catch is not guaranteed.",
+ "note": "All trips depart from Chalong Pier. No island landing by default. Catch is not guaranteed.",
  "extrasTitle": "Optional extras",
  "extras": {
   "guide": "English- or Chinese-speaking guide",

@@ -3,7 +3,7 @@ export default {
  "home": {"badge": "普吉岛 · 2026–27 季", "title": "普吉岛海钓 — *包船 {min} 起*", "lede": "1–4 人私人包船，含船长和船员、酒店接送、钓具和午餐。拼船每人 {shared} 起。", "cta": "查看船只价格"},
  "crumb": "价格",
  "metaTitle": "普吉岛海钓价格 2026–27：包船 {min} 起 | ERKAK",
- "metaDesc": "普吉岛私人海钓包船：珊瑚岛、皇帝岛（Racha Yai）、Racha Noi 及外海。1–4 人包船价 {min} 起，拼船每人 {shared} 起。含酒店接送、钓具和午餐。",
+ "metaDesc": "普吉岛私人海钓包船：皇帝岛（Racha Yai）、Racha Noi 及外海。1–4 人包船价 {min} 起，拼船每人 {shared} 起。含酒店接送、钓具和午餐。",
  "title": "普吉岛海钓：*2026–27 船只价格*",
  "lede": "含船长和船员的私人包船，1–4 人 {min} 起，每增加一人 {extra}。从查龙码头出发，含酒店接送、钓具和午餐。告诉我们日期，我们确认船只和价格。",
  "termsTitle": "如何预订",
@@ -24,7 +24,6 @@ export default {
   "speed": "双引擎快艇 · 可出外海"
  },
  "routes": {
-  "coral": "珊瑚岛",
   "racha-yai": "皇帝岛 Racha Yai",
   "racha-noi": "Racha Noi",
   "offshore": "外海 Drop-off"
@@ -44,7 +43,7 @@ export default {
   "救生衣和意外保险。",
   "卡塔、卡伦、芭东、查龙酒店往返接送。拉威及其他区域请先咨询。"
  ],
- "note": "均从查龙码头出发。珊瑚岛仅限底钓。默认不登岛。不保证渔获。",
+ "note": "均从查龙码头出发。默认不登岛。不保证渔获。",
  "extrasTitle": "可选项目",
  "extras": {
   "guide": "英语或中文向导",
