@@ -11,7 +11,7 @@ export const T = (C, s) => inline(typo(s, C.code)); // строка контен
 
 // Заголовок секции: заголовок и подзаголовок. Надписи-«надзаголовки» не выводим — это шум.
 export function sh(C, no, kick, title, lede, cls = ''){
-  return `<header class="sh ${cls} rv"><h2 class="h2">${title}</h2>${lede ? `<p class="lede">${T(C, lede)}</p>` : ''}</header>`;
+  return `<header class="sh ${cls}"><h2 class="h2">${title}</h2>${lede ? `<p class="lede">${T(C, lede)}</p>` : ''}</header>`;
 }
 
 // Цена: основная в валюте продукта + «≈» во вторичной валюте (клиент пересчитывает при смене валюты)
@@ -57,7 +57,7 @@ export const iconTile = (tone, art, cls = '') => `<span class="itile t-${tone} $
 // ph — с фото: только там, где в сетке одни туры
 export function card(C, p, { ph, wide } = {}){
   const d = C.dir[p.dir];
-  return `<article class="card rv${ph ? ' has-ph' : ''}${wide ? ' wide' : ''}" data-d="${p.dir}" data-cat="${p.cat || ''}" data-goals="${d.goals.join(' ')}" data-reg="${p.reg}" data-hot="${p.hot ? 1 : 0}" data-usd="${p.usdEq}" data-m="${(p.months || []).join(' ')}" data-q="${esc((p.title + ' ' + p.where + ' ' + d.name + ' ' + (p.dest ? C.dest[p.dest].name : '')).toLowerCase())}">
+  return `<article class="card${ph ? ' has-ph' : ''}${wide ? ' wide' : ''}" data-d="${p.dir}" data-cat="${p.cat || ''}" data-goals="${d.goals.join(' ')}" data-reg="${p.reg}" data-hot="${p.hot ? 1 : 0}" data-usd="${p.usdEq}" data-m="${(p.months || []).join(' ')}" data-q="${esc((p.title + ' ' + p.where + ' ' + d.name + ' ' + (p.dest ? C.dest[p.dest].name : '')).toLowerCase())}">
   <a class="card-a" href="${p.href}">${ph ? `<span class="card-ph">${photo(p.photo, { sizes:`(max-width:760px) 104px, (max-width:1000px) ${wide ? 60 : 50}vw, ${wide ? 640 : 380}px`, max:wide ? 1200 : 800 })}</span>` : ''}
     <div class="card-top"><span class="card-k">${esc(d.name)}</span>${badge(C, p)}</div>
     <h3>${T(C, p.title)}</h3><p class="card-s">${T(C, p.short)}</p>
@@ -66,15 +66,15 @@ export function card(C, p, { ph, wide } = {}){
 </article>`;
 }
 
-// Направление: фото, поверх — название и число программ
+// Направление: фото, поверх — название и число программ. Плитка на телефоне 40vw; пишем 36, иначе он берёт кадр 800 px вместо 480
 export function dirTile(C, d, i){
   const n = C.items.filter(p => p.dir === d.id).length;
-  return `<a class="dir rv" href="${C.path('dir:' + d.id)}">${photo('dir/' + d.id, { sizes:'(max-width:760px) 44vw, (max-width:1100px) 24vw, 170px', max:800 })}<span class="dir-t"><strong>${esc(d.name)}</strong><span>${esc(C.I.count(n, C.L.nouns.program))}</span></span></a>`;
+  return `<a class="dir" href="${C.path('dir:' + d.id)}">${photo('dir/' + d.id, { sizes:'(max-width:760px) 36vw, (max-width:1100px) 24vw, 156px', max:800 })}<span class="dir-t"><strong>${esc(d.name)}</strong><span>${esc(C.I.count(n, C.L.nouns.program))}</span></span></a>`;
 }
 
 // Место: фото и подпись под ним
 export function placeCard(C, d, n = d.count){
-  return `<a class="place rv" href="${C.path('dest:' + d.id)}"><span class="place-ph">${photo('dest/' + d.id, { sizes:'(max-width:760px) 70vw, 280px', max:800 })}</span><strong>${esc(d.name)}</strong><span>${esc(C.I.count(n, C.L.nouns.program))}</span></a>`;
+  return `<a class="place" href="${C.path('dest:' + d.id)}"><span class="place-ph">${photo('dest/' + d.id, { sizes:'(max-width:760px) 70vw, 280px', max:800 })}</span><strong>${esc(d.name)}</strong><span>${esc(C.I.count(n, C.L.nouns.program))}</span></a>`;
 }
 
 export function row(C, p){
@@ -84,7 +84,7 @@ export function row(C, p){
 export function gcard(C, g, { h = 'h3', list } = {}){
   const G = C.L.guides[g.id];
   const k = g.ph || (g.dir ? 'dir/' + g.dir : '');
-  return `<a class="gcard rv${k ? ' has-ph' : ''}" href="${C.path('guide:' + g.id)}">${k ? `<span class="gcard-ph">${photo(k, { sizes:`(max-width:640px) ${list ? '104px' : '100vw'}, (max-width:1000px) 50vw, 400px`, max:1200 })}</span>` : ''}<div class="card-top"><span class="card-k">${esc(G.kicker || (g.dir ? C.dir[g.dir].name : C.I.t('guides.kicker')))}</span><span class="badge soft">${esc(G.read)}</span></div><${h} class="gcard-h">${T(C, G.title)}</${h}><p class="card-s">${T(C, G.desc)}</p></a>`;
+  return `<a class="gcard${k ? ' has-ph' : ''}" href="${C.path('guide:' + g.id)}">${k ? `<span class="gcard-ph">${photo(k, { sizes:`(max-width:640px) ${list ? '104px' : '100vw'}, (max-width:1000px) 50vw, 400px`, max:800 })}</span>` : ''}<div class="card-top"><span class="card-k">${esc(G.kicker || (g.dir ? C.dir[g.dir].name : C.I.t('guides.kicker')))}</span><span class="badge soft">${esc(G.read)}</span></div><${h} class="gcard-h">${T(C, G.title)}</${h}><p class="card-s">${T(C, G.desc)}</p></a>`;
 }
 
 // ── Формы ────────────────────────────────────────────────────────────
@@ -189,7 +189,7 @@ function footer(C, key){
   const m = C.messengers;
   return `<footer class="foot">
   <div class="wrap">
-    <div class="foot-cta rv">${photo('club', { sizes:'(max-width:1240px) 100vw, 1200px', cls:'foot-ph' })}<div><h2 class="h2">${T(C, I.t('foot.title'))}</h2></div><div class="btns">${btn(I.t('cta.pick'), C.path('hub') + '#pick', 'btn-light')}${m[0] ? btn(m[0].label, m[0].href, 'btn-glass', 'target="_blank" rel="noopener"') : ''}</div></div>
+    <div class="foot-cta">${photo('club', { sizes:'(max-width:1240px) 100vw, 1200px', cls:'foot-ph' })}<div><h2 class="h2">${T(C, I.t('foot.title'))}</h2></div><div class="btns">${btn(I.t('cta.pick'), C.path('hub') + '#pick', 'btn-light')}${m[0] ? btn(m[0].label, m[0].href, 'btn-glass', 'target="_blank" rel="noopener"') : ''}</div></div>
     <div class="foot-cols">
       <div class="foot-brand"><a class="brand" href="${C.path('hub')}">${use('logo', 'mark')}<span class="word">ERKAK</span></a><p>${T(C, I.t('foot.about'))}</p>
         <div class="foot-langs">${C.langs.map(l => `<a href="${C.pathIn(l.code, key)}" hreflang="${l.hreflang}" lang="${l.htmlLang}"${l.code === C.code ? ' aria-current="true"' : ''}>${esc(l.name)}</a>`).join('')}</div></div>
@@ -221,13 +221,16 @@ function chrome(C){
 // Секция с aria-labelledby="h-…": id получает её первый заголовок h2 (sh() id не знает)
 const labelSections = html => html.replace(/(<section\b[^>]*aria-labelledby="(h-[\w-]+)"[^>]*>)((?:(?!<section\b)[\s\S])*?)<h2\b(?![^>]*\sid=)/g, (m, open, id, mid) => mid.includes(`id="${id}"`) ? m : `${open}${mid}<h2 id="${id}"`);
 
+// Навели на ссылку или коснулись её — браузер заранее загружает страницу (Chrome, Edge); магазин живёт отдельно
+const PREFETCH = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/shop/*"}}]},"eagerness":"moderate"}]}</script>';
+
 // cta: [текст, ссылка] — главное действие страницы для кнопки в шапке и нижней панели на телефоне
 export function page(C, { key, title, desc, body, lds = [], og, nav = 'eco', scripts = [], mbar, cta, noindex = false }){
   const I = C.I;
   body = labelSections(body);
   const mb = mbar || cta || (nav === 'fish' ? [I.t('cta.pickTour'), C.path('dir:fishing') + '#pick'] : [I.t('cta.pick'), C.path('hub') + '#pick']);
   return `${head(C, { key, title, desc, og, ld:lds, noindex })}
-<body class="no-js">
+<body>
 ${header(C, key, nav, cta)}
 <main id="main">
 ${body}
@@ -238,6 +241,7 @@ ${chrome(C)}
 <script src="${C.asset('data')}" defer></script>
 <script src="${C.asset('core')}" defer></script>
 ${scripts.map(s => `<script src="${C.asset(s)}" defer></script>`).join('\n')}
+${PREFETCH}
 </body>
 </html>
 `;

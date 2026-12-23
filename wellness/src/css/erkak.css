@@ -509,7 +509,7 @@ main:has(> :is(.soft,.stone):last-child) + .foot{padding-block-start:0}
 
 /* ── Статья ─────────────────────────────────────────────────── */
 .article{display:grid;grid-template-columns:240px minmax(0,720px);gap:clamp(24px,5vw,64px)}
-.prose > :first-child,.prose > .rv:first-child > :first-child{margin-block-start:0}
+.prose > :first-child,.prose > div:first-child > :first-child{margin-block-start:0}
 .toc{position:sticky;inset-block-start:calc(var(--hdr) + 20px);align-self:start;display:grid;gap:4px;font-size:14px}
 .toc p{font-weight:600;color:var(--ink-3);margin-block-end:6px}
 .toc a{padding:6px 10px;border-radius:8px;color:var(--ink-2)}
@@ -610,11 +610,6 @@ main:has(> :is(.soft,.stone):last-child) + .foot{padding-block-start:0}
 .root-langs strong{font-size:18px}
 .root-langs span{font-size:13px;color:var(--ink-3)}
 @media(max-width:560px){.root-langs{grid-template-columns:1fr 1fr}}
-
-/* ── Появление ──────────────────────────────────────────────── */
-.rv{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.no-js .rv{opacity:1;transform:none}
 
 /* ════ Раздел рыбалки ════════════════════════════════════════ */
 .subnav{position:sticky;inset-block-start:var(--hdr);z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-block-end:1px solid var(--line)}

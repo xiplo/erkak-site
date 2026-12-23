@@ -23,7 +23,7 @@ export function decode(hash, w = 32, h = 20){
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     let r = 0, g = 0, b = 0;
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-      const basis = Math.cos(Math.PI * x * i / w) * Math.cos(Math.PI * y * j / h), c = colors[i + j * nx];
+      const basis = Math.cos(Math.PI * (x + .5) * i / w) * Math.cos(Math.PI * (y + .5) * j / h), c = colors[i + j * nx];
       r += c[0] * basis; g += c[1] * basis; b += c[2] * basis;
     }
     const o = (y * w + x) * 3; px[o] = toSrgb(r); px[o + 1] = toSrgb(g); px[o + 2] = toSrgb(b);

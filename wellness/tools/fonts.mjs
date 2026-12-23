@@ -43,7 +43,8 @@ for (const set of SETS) {
     const family = body.match(/font-family:\s*'([^']+)'/)[1];
     const style = body.match(/font-style:\s*(\w+)/)[1];
     const weight = body.match(/font-weight:\s*([\d ]+)/)[1].trim();
-    const range = body.match(/unicode-range:\s*([^;]+);/)[1].trim();
+    // Знаки валют рисует системный шрифт, как и ฿: ради одного ₽ на русских страницах грузился бы весь latin-ext
+    const range = body.match(/unicode-range:\s*([^;]+);/)[1].trim().replace(/U\+20A0-20AB, ?U\+20AD-20C[0-9A-F], ?/, '');
     if (!files.has(url)) {
       const buf = Buffer.from(await (await fetch(url, { headers:{ 'user-agent':UA } })).arrayBuffer());
       // Имя с хешем содержимого: файлы можно кэшировать «навсегда»

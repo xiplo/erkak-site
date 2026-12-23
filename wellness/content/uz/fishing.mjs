@@ -4,7 +4,7 @@ export default {
   metaDesc:'Puket, Khao Lak va Bangkokda trofey baliq ovi: yelkanbaliq, marlin, GT. Xususiy qayiq, litsenziyali gid, oʻzbek va rus tillarida konsyerj. Narxi {shared} dan.',
   chip:'Mavsum ochiq · Andaman dengizi',
   title:'Tailandda trofey baliq ovi. *Qonuniy, oʻz tilingizda, hammasi tayyor.*',
-  lede:'Andaman dengizida yelkanbaliq, marlin, GT va tunets. Xususiy qayiqlar, litsenziyali gid va hamma narsani hal qiladigan konsyerj.',
+  lede:'Andaman dengizida oilaviy baliq ovi, yelkanbaliq, marlin va tunets. Xususiy qayiqlar, litsenziyali gid va hamma narsani hal qiladigan konsyerj.',
   proof:[['0','taqiqlangan hududlarda baliq ovi'],['100%','boʻron boʻlsa, pul qaytariladi'],['{spots}','{spot}: baliq ovlash mumkin boʻlgan joylar xaritasi'],['24/7','konsyerj aloqada']],
   subnav:[['Turlar','tours'],['Kimlar uchun','who'],['Konsyerj','concierge'],['Xarita','map'],['Mavsum','season'],['Savollar','faq']],
   pains:{ kicker:'Nega baliq ovi koʻngilni qoldiradi', title:'Dengizdagi kun nima sababdan behuda ketadi. *Har bir sababning oldini oldik.*', items:[

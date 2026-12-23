@@ -1,4 +1,4 @@
-// ERKAK · общее ядро страницы: шапка, меню, язык и валюта, анимации, «Мой маршрут», формы заявок.
+// ERKAK · общее ядро страницы: шапка, меню, язык и валюта, «Мой маршрут», формы заявок.
 (function(){
   'use strict';
   var E = window.ERK || {}, U = E.ui || {};
@@ -6,7 +6,6 @@
   var store = { get:function(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set:function(k, v){ try { localStorage.setItem(k, v); } catch (e) {} } };
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
   var fill = function(s, v){ return String(s || '').replace(/\{(\w+)\}/g, function(m, k){ return v[k] != null ? v[k] : m; }); };
-  document.body.classList.remove('no-js'); document.body.classList.add('js');
 
   // ── Фото: если кадр не загрузился (CDN недоступен), оставляем размытую подложку без значка «битой» картинки ──
   var broken = function(img){ img.classList.add('ph-x'); };
@@ -68,13 +67,6 @@
       }
     }
   })();
-
-  // ── Появление блоков ──
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -6% 0px' });
-    $$('.rv').forEach(function(el){ io.observe(el); });
-    window.ERK_reveal = function(el){ io.observe(el); };
-  } else { $$('.rv').forEach(function(el){ el.classList.add('in'); }); window.ERK_reveal = function(el){ el.classList.add('in'); }; }
 
   // ── Нижняя панель и мессенджеры прячутся у форм ──
   var mbar = $('#mbar'), dock = $('#dock'), zones = $$('#pick, #book, .foot' + (innerWidth <= 760 ? ', .fm-card' : '')); // на телефоне и под карточкой места на карте

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { PHOTOS as BASE } from '../content/photos.mjs';
 import { blurUri } from './blurhash.mjs';
 
-export const WIDTHS = [480, 800, 1200, 1800];
+export const WIDTHS = [320, 480, 800, 1200, 1800];
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src/img/photos');
 const LOCAL = new Set(fs.existsSync(DIR) ? fs.readdirSync(DIR) : []);
 // Свои кадры (tools/photos.mjs из photos-src/): их размер и BlurHash важнее данных Unsplash
@@ -30,7 +30,7 @@ const attr = s => String(s).replace(/\*/g, '').replace(/&/g, '&amp;').replace(/"
 export function photo(key, { sizes = '100vw', cls = '', eager = false, max = 1800, alt = '' } = {}){
   const p = PHOTOS[key];
   if (!p) return '';
-  if (!blur.has(key)) blur.set(key, blurUri(p.hash, 32, Math.max(12, Math.round(32 * p.h / p.w))));
+  if (!blur.has(key)) blur.set(key, blurUri(p.hash, 7, Math.max(3, Math.round(7 * p.h / p.w))));
   const ws = WIDTHS.filter(w => w <= max);
-  return `<img class="ph ${cls}" src="${photoUrl(key, ws[Math.min(1, ws.length - 1)])}" srcset="${ws.map(w => `${photoUrl(key, w)} ${w}w`).join(', ')}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${attr(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="background-image:url(${blur.get(key)})${p.pos ? `;object-position:${p.pos}` : ''}">`;
+  return `<img class="ph ${cls}" src="${photoUrl(key, ws[Math.min(2, ws.length - 1)])}" srcset="${ws.map(w => `${photoUrl(key, w)} ${w}w`).join(', ')}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${attr(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="background-image:url(${blur.get(key)})${p.pos ? `;object-position:${p.pos}` : ''}">`;
 }

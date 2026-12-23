@@ -1,4 +1,4 @@
-// ERKAK · фото для сайта → src/img/photos/<ключ>-<ширина>.webp (480, 800, 1200, 1800).
+// ERKAK · фото для сайта → src/img/photos/<ключ>-<ширина>.webp (320, 480, 800, 1200, 1800).
 //
 // Свои или сгенерированные кадры: положите файл в wellness/photos-src/ с именем ключа,
 // где «/» заменён на «-»: hero.jpg, dir-fishing.png, dest-phuket.webp… (список — content/PHOTO-PROMPTS.md).
@@ -40,7 +40,7 @@ function cutLocal(file){
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'erkak-ph-'));
   const [w, h] = run('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', file]).toString().match(/\d+$/gm).map(Number);
   const out = {};
-  for (const W of WIDTHS) { const f = path.join(tmp, `${W}.webp`); run('cwebp', ['-quiet', '-q', '80', '-resize', String(Math.min(W, w)), '0', file, '-o', f]); out[W] = fs.readFileSync(f).toString('base64'); }
+  for (const W of WIDTHS) { const f = path.join(tmp, `${W}.webp`); run('cwebp', ['-quiet', '-q', '72', '-resize', String(Math.min(W, w)), '0', file, '-o', f]); out[W] = fs.readFileSync(f).toString('base64'); }
   const tw = 32, th = Math.max(8, Math.round(32 * h / w)), bmp = path.join(tmp, 't.bmp');
   run('sips', ['-z', String(th), String(tw), '-s', 'format', 'bmp', file, '--out', bmp]);
   const b = fs.readFileSync(bmp), off = b.readUInt32LE(10), up = b.readInt32LE(22) > 0, n = b.readUInt16LE(28) / 8, row = Math.ceil(tw * n / 4) * 4, px = [];
@@ -63,7 +63,7 @@ async function cut(file){
       const cw = Math.min(w, img.naturalWidth), ch = Math.round(cw * img.naturalHeight / img.naturalWidth);
       const c = document.createElement('canvas'); c.width = cw; c.height = ch;
       const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, cw, ch);
-      out[w] = c.toDataURL('image/webp', 0.8).split(',')[1];
+      out[w] = c.toDataURL('image/webp', 0.72).split(',')[1];
     }
     const t = document.createElement('canvas'); t.width = 32; t.height = Math.max(8, Math.round(32 * img.naturalHeight / img.naturalWidth));
     const tx = t.getContext('2d'); tx.drawImage(img, 0, 0, t.width, t.height);

@@ -4,7 +4,7 @@ export default {
   metaDesc:'Trophäenangeln auf Phuket, in Khao Lak und Bangkok: Segelfisch, Marlin, GT, Thun, Mekong-Riesenwels. Private Boote, lizenzierter Guide, Concierge. Ab {shared}.',
   chip:'Saison eröffnet · Andamanensee',
   title:'Trophäenangeln in Thailand. *Legal. Privat. Alles aus einer Hand.*',
-  lede:'Segelfisch, Marlin, GT und Thunfisch in der Andamanensee. Private Boote, ein lizenzierter Guide und ein Concierge, der alles regelt.',
+  lede:'Angeln mit der Familie, Segelfisch, Marlin und Thunfisch in der Andamanensee. Private Boote, ein lizenzierter Guide und ein Concierge, der alles regelt.',
   proof:[['0','Angeltouren in Verbotszonen'],['100 %','Geld zurück bei Sturm'],['{spots}','{spot} auf der Karte, an denen Sie angeln können'],['24/7','Concierge erreichbar']],
   subnav:[['Touren','tours'],['Für wen','who'],['Concierge','concierge'],['Karte','map'],['Saison','season'],['Fragen','faq']],
   pains:{ kicker:'Warum Angelausflüge enttäuschen', title:'Was einen Tag auf dem Meer verdirbt. *Wir haben jeden Punkt ausgeschlossen.*', items:[

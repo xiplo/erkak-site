@@ -4,7 +4,7 @@ export default {
   metaDesc:'Fishing in Phuket, Khao Lak and Bangkok: sailfish, marlin, GT, tuna, Mekong catfish. Private boats, licensed guide, English-speaking concierge. From {shared}.',
   chip:'Season open · Andaman Sea',
   title:'Trophy fishing in Thailand. *Legal, in plain English, fully arranged.*',
-  lede:'Sailfish, marlin, GT and tuna in the Andaman Sea. Private boats, a licensed guide and an English-speaking concierge.',
+  lede:'Family fishing, sailfish, marlin and tuna in the Andaman Sea. Private boats, a licensed guide and an English-speaking concierge.',
   proof:[['0','fishing trips in no-fishing zones'],['100%','refund if there’s a storm'],['{spots}','{spot} on our map where you can fish'],['24/7','concierge on call']],
   subnav:[['Tours','tours'],['Who it’s for','who'],['Concierge','concierge'],['Map','map'],['Season','season'],['FAQ','faq']],
   pains:{ kicker:'Why fishing trips disappoint', title:'What ruins a day at sea. *We’ve ruled out every one.*', items:[
